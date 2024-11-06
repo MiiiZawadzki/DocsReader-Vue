@@ -1,0 +1,15 @@
+<script setup>
+import { HomeIcon, DocumentIcon, CogIcon } from '@heroicons/vue/24/outline'
+</script>
+
+<template>
+	<a href="#" class="flex items-center py-2 md:justify-center text-neutral-300 hover:bg-neutral-700">
+		<HomeIcon class="h-4 md:h-6 me-2 md:me-0" /><span class="md:hidden">{{ $t('menu.items.home') }}</span>
+	</a>
+	<a href="#" class="flex items-center mt-8 py-2 md:justify-center text-neutral-300 hover:bg-neutral-700">
+		<DocumentIcon class="h-4 md:h-6 me-2 md:me-0" /><span class="md:hidden">{{ $t('menu.items.documents') }}</span>
+	</a>
+	<a href="#" class="flex items-center mt-8 py-2 md:justify-center text-neutral-300 hover:bg-neutral-700">
+		<CogIcon class="h-4 md:h-6 me-2 md:me-0" /><span class="md:hidden">{{ $t('menu.items.settings') }}</span>
+	</a>
+</template>

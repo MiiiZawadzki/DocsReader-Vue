@@ -1,0 +1,17 @@
+{
+    "app_name": "DocsReader",
+    "menu": {
+        "items": {
+            "home": "Home",
+            "documents": "Documents",
+            "settings": "Settings"
+        }
+    },
+    "views": {
+        "welcome": {
+            "app_description": "A document management application that allows sharing important content with users and tracking their engagement with the materials.",
+            "details_button": "More details",
+            "sign_in": "Sign in"
+        }
+    }
+}
