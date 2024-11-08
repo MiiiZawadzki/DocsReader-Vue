@@ -4,7 +4,8 @@ import { computed } from 'vue';
 
 import Menu from '@/components/Menu.vue';
 import ResponsiveMenu from '@/components/ResponsiveMenu.vue'
-import LocaleChanger from './components/LocaleChanger.vue';
+import LocaleChanger from '@/components/LocaleChanger.vue';
+import LogoutButton from '@/components/LogoutButton.vue'
 
 const route = useRoute()
 const showHeader = computed(() => route.path !== '/')
@@ -22,9 +23,10 @@ const showHeader = computed(() => route.path !== '/')
         <div v-if="showHeader" class="flex flex-col flex-1 overflow-y-auto">
             <ResponsiveMenu />
 
-            <div class="min-w-full">
+            <div class="min-w-full h-screen">
                 <div class="hidden justify-end md:flex">
                     <LocaleChanger />
+                    <LogoutButton />
                 </div>
                 <RouterView />
             </div>

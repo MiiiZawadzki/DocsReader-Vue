@@ -3,7 +3,8 @@
         "items": {
             "home": "Strona główna",
             "documents": "Dokumenty",
-            "settings": "Ustawienia"
+            "settings": "Ustawienia",
+            "logout": "Wyloguj"
         }
     },
     "views": {
@@ -11,6 +12,9 @@
             "app_description": "Aplikacja do zarządzania dokumentami umożliwiająca udostępnianie użytkownikom istotnych treści i śledzenie ich interakcji z materiałami.",
             "details_button": "Zobacz więcej",
             "sign_in": "Logowanie"
+        },
+        "home": {
+            "message": "Witaj, {name}"
         }
     }
 }
