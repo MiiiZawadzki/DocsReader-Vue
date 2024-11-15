@@ -1,5 +1,8 @@
 {
     "app_name": "DocsReader",
+    "general": {
+        "back": "Back"
+    },
     "menu": {
         "items": {
             "home": "Home",
@@ -12,6 +15,28 @@
         "welcome": {
             "app_description": "A document management application that allows sharing important content with users and tracking their engagement with the materials.",
             "details_button": "More details",
+            "sign_in": "Sign in"
+        },
+        "login": {
+            "email": "Email",
+            "email_help": "Please enter the email address you selected during registration",
+            "password": "Password",
+            "password_help": "Please enter the password you selected during registration",
+            "sign_in_button": "Sign in",
+            "register_text": "Don't have an account?",
+            "sign_up": "Sign up"
+        },
+        "register": {
+            "name": "Name",
+            "name_help": "Please enter the name you want to use in the application",
+            "email": "Email",
+            "email_help": "Please enter your email address",
+            "password": "Password",
+            "password_help": "Please enter a secure password that you will use to log in",
+            "password_confirmation": "Password confirmation",
+            "password_confirmation_help": "Please confirm password",
+            "sign_up_button": "Sign up",
+            "login_text": "Already have an account?",
             "sign_in": "Sign in"
         },
         "home": {

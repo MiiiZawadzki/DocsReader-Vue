@@ -8,7 +8,7 @@ import LocaleChanger from '@/components/LocaleChanger.vue';
 import LogoutButton from '@/components/LogoutButton.vue'
 
 const route = useRoute()
-const showHeader = computed(() => route.path !== '/')
+const showHeader = computed(() => !route.meta.guestPage)
 
 </script>
 

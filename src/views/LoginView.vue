@@ -1,0 +1,81 @@
+<script setup>
+import lines from '@/assets/lines.svg';
+import BackButton from '@/components/BackButton.vue';
+import LocaleChanger from '@/components/LocaleChanger.vue';
+import { ref } from 'vue';
+import { useAuthStore } from '@/stores/auth.store';
+
+const authStore = useAuthStore();
+const email = ref('');
+const password = ref('');
+
+const handleLogin = () => {
+  authStore.login({ email: email.value, password: password.value });
+};
+</script>
+
+<template>
+  <div class="flex header justify-between bg-color thin-paper">
+    <BackButton to="/" />
+    <LocaleChanger />
+  </div>
+  <div class="flex flex-col items-center content bg-color thin-paper">
+    <div class="flex flex-col h-full justify-start lg:justify-center">
+
+      <div class="border border-4 rounded-xl bg-white p-10 m-1">
+        <div class="w-full flex flex-col items-start mb-4">
+          <div>
+            <h1 class="text-md font-bold mb-1 xl:mb-0">{{ $t('app_name') }}</h1>
+            <img :src="lines" alt="" class="h-2 mt-2" />
+          </div>
+        </div>
+
+        <h1 class="text-2xl font-bold mb-2 text-center">{{ $t('views.login.sign_in_button') }}</h1>
+        <form @submit.prevent="handleLogin" class="flex flex-col">
+          <div class="flex flex-col m-3">
+            <label for="email" class="mx-3 text-neutral-800 mb-1">{{ $t('views.login.email') }}</label>
+            <input id="email" type="email" class="border rounded-lg mx-3 px-3 py-2" v-model="email"
+              :placeholder="$t('views.login.email')" required />
+            <small class="mx-3 text-neutral-600">{{ $t('views.login.email_help') }}</small>
+          </div>
+  
+          <div class="flex flex-col m-3">
+            <label for="password" class="mx-3 text-neutral-800 mb-1">{{ $t('views.login.password') }}</label>
+            <input id="password" type="password" class="border rounded-lg mx-3 px-3 py-2" v-model="password"
+              :placeholder="$t('views.login.password')" required />
+            <small class="mx-3 text-neutral-600">{{ $t('views.login.password_help') }}</small>
+          </div>
+  
+          <button type="submit" class="border rounded-lg p-3 m-6 bg-neutral-200 hover:bg-neutral-300">{{
+            $t('views.login.sign_in_button') }}
+          </button>
+  
+          <div class="w-full flex flex-row justify-center items-center">
+            <h6>{{ $t('views.login.register_text') }} <RouterLink class="text-blue-600" to="/register">{{
+              $t('views.login.sign_up') }} </RouterLink>
+            </h6>
+          </div>
+  
+        </form>
+      </div>
+    </div>
+  </div>
+</template>
+
+<style scoped>
+.bg-color {
+  background-color: #ededed;
+}
+
+.content {
+  height: 90vh;
+}
+
+.thin-paper {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill-rule='evenodd'%3E%3Cg fill='%23D9D9D9' fill-opacity='0.4'%3E%3Cpath opacity='.5' d='M96 95h4v1h-4v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4h-9v4h-1v-4H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15v-9H0v-1h15V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h9V0h1v15h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9h4v1h-4v9zm-1 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm9-10v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-10 0v-9h-9v9h9zm-9-10h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9zm10 0h9v-9h-9v9z'/%3E%3Cpath d='M6 5V0H5v5H0v1h5v94h1V6h94V5H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.header {
+  height: 10vh;
+}
+</style>

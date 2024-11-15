@@ -1,4 +1,7 @@
 {
+    "general": {
+        "back": "Wróć"
+    },
     "menu": {
         "items": {
             "home": "Strona główna",
@@ -12,6 +15,28 @@
             "app_description": "Aplikacja do zarządzania dokumentami umożliwiająca udostępnianie użytkownikom istotnych treści i śledzenie ich interakcji z materiałami.",
             "details_button": "Zobacz więcej",
             "sign_in": "Logowanie"
+        },
+        "login": {
+            "email": "Email",
+            "email_help": "Proszę wpisać adres e-mail wybrany podczas rejestracji",
+            "password": "Hasło",
+            "password_help": "Proszę wpisać hasło wybrane podczas rejestracji",
+            "sign_in_button": "Zaloguj",
+            "register_text": "Nie masz jeszcze konta?",
+            "sign_up": "Zarejestruj się"
+        },
+        "register": {
+            "name": "Nazwa",
+            "name_help": "Proszę wpisać nazwę, której chcesz używać w aplikacji",
+            "email": "Email",
+            "email_help": "Proszę wpisać swój adres e-mail",
+            "password": "Hasło",
+            "password_help": "Proszę podać bezpieczne hasło, którego będziesz używać do logowania",
+            "password_confirmation": "Potwierdzenie hasła",
+            "password_confirmation_help": "Proszę potwierdzić hasło",
+            "sign_up_button": "Zarejestruj",
+            "login_text": "Masz już konto?",
+            "sign_in": "Zaloguj się"
         },
         "home": {
             "message": "Witaj, {name}"
