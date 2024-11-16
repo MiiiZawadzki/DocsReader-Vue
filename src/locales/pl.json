@@ -40,6 +40,16 @@
         },
         "home": {
             "message": "Witaj, {name}"
+        },
+        "documents": {
+            "title": "Dokumenty",
+            "filters": {
+                "title": "Nazwa",
+                "description": "Opis",
+                "uploaded_by": "Wgrany przez",
+                "date": "Data"
+            },
+            "search_button": "Szukaj"
         }
     }
 }

@@ -41,6 +41,16 @@
         },
         "home": {
             "message": "Welcome, {name}"
+        },
+        "documents": {
+            "title": "Documents",
+            "filters": {
+                "title": "Title",
+                "description": "Description",
+                "uploaded_by": "Uploaded by",
+                "date": "Date"
+            },
+            "search_button": "Search"
         }
     }
 }
