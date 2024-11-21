@@ -51,6 +51,11 @@
                 "date": "Date"
             },
             "search_button": "Search"
+        },
+        "manage_documents": {
+            "title": "Manage Documents",
+            "create_button": "Create new",
+            "statistics_button": "Statistics"
         }
     }
 }

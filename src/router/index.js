@@ -5,6 +5,7 @@ import { useAuthStore } from '@/stores/auth.store';
 import LoginView from '@/views/LoginView.vue';
 import RegisterView from '@/views/RegisterView.vue';
 import DocumentsView from '@/views/DocumentsView.vue';
+import ManageDocumentsView from '@/views/ManageDocumentsView.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -39,6 +40,12 @@ const router = createRouter({
       component: DocumentsView,
       meta: { requiresAuth: true }
     },
+    {
+      path: '/manage/documents',
+      name: 'manage_documents',
+      component: ManageDocumentsView,
+      meta: { requiresAuth: true, requiresPermission: 'manage-documents' }
+    },
   ]
 })
 
@@ -50,6 +57,10 @@ router.beforeEach(async (to, from, next) => {
   }
 
   if (to.meta.guestPage && authStore.isAuthenticated) {
+    return next('/home')
+  }
+  if (to.meta.requiresPermission && !authStore.user.permissions.includes(to.meta.requiresPermission)) {
+    console.log('err');
     return next('/home')
   }
 

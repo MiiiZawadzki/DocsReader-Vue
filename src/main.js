@@ -10,6 +10,8 @@ import router from './router'
 import en from './locales/en.json';
 import pl from './locales/pl.json';
 
+import vCan from './directives/can';
+
 const messages = { en, pl };
 
 const i18n = createI18n({
@@ -23,5 +25,6 @@ const app = createApp(App)
 app.use(createPinia())
 app.use(router)
 app.use(i18n)
+app.use(vCan)
 
 app.mount('#app')

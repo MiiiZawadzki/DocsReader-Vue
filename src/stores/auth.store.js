@@ -4,7 +4,11 @@ import router from '@/router';
 export const useAuthStore = defineStore({
     id: 'auth',
     state: () => ({
-        user: null,
+        user: {
+            'name': '',
+            'email': '',
+            'permissions': [] 
+        },
         isAuthenticated: null
     }),
     actions: {
@@ -12,7 +16,8 @@ export const useAuthStore = defineStore({
             this.isAuthenticated = true;
             this.user = {
                 'name': 'Username',
-                'email': 'user@user.com'
+                'email': 'user@user.com',
+                'permissions': ['manage-documents']
             };
             console.log('Login');
             router.push('/home');

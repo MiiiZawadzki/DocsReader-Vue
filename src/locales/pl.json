@@ -50,6 +50,11 @@
                 "date": "Data"
             },
             "search_button": "Szukaj"
+        },
+        "manage_documents": {
+            "title": "Zarządzaj Dokumentami",
+            "create_button": "Utwórz nowy",
+            "statistics_button": "Statystyki"
         }
     }
 }

@@ -1,0 +1,42 @@
+<script setup>
+import { EyeIcon, PencilIcon, ChartPieIcon, TrashIcon } from '@heroicons/vue/24/outline';
+import UserTag from './tags/UserTag.vue'
+import DateTag from './tags/DateTag.vue'
+import DocumentActionButton from './DocumentActionButton.vue'
+
+const props = defineProps({
+	document: Object
+})
+</script>
+
+<template>
+	<div
+		class="border border-neutral-300 rounded-xl bg-neutral-200 p-5 flex flex-col md:flex-row justify-between shadow-lg">
+		<div>
+			<div class="flex flex-col xl:flex-row justify-between">
+				<h3 class="text-2xl">{{ document.name }}</h3>
+			</div>
+
+			<div class="flex flex-row my-2 gap-2">
+				<UserTag :user="document.userTag" />
+				<DateTag :date="document.dateTag" />
+			</div>
+		</div>
+		<div class="flex justify-center">
+			<div class="flex flex-col md:flex-row items-center h-full w-full">
+				<DocumentActionButton>
+					<EyeIcon class="h-6" />
+				</DocumentActionButton>
+				<DocumentActionButton>
+					<PencilIcon class="h-6" />
+				</DocumentActionButton>
+				<DocumentActionButton>
+					<ChartPieIcon class="h-6" />
+				</DocumentActionButton>
+				<DocumentActionButton>
+					<TrashIcon class="h-6" />
+				</DocumentActionButton>
+			</div>
+		</div>
+	</div>
+</template>
