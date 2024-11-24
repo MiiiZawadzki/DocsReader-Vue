@@ -21,7 +21,7 @@ const toggle = () => { isOpen.value = !isOpen.value };
 	</div>
 
 	<div
-		:class="[isOpen ? 'block p-5 rounded mt-14' : 'hidden', 'fixed w-80 lg:w-auto bg-neutral-800 md:hidden opacity-98']">
+		:class="[isOpen ? 'block p-5 rounded mt-14' : 'hidden', 'fixed w-80 lg:w-auto bg-neutral-800 md:hidden opacity-98 z-50']">
 		<MenuItems />
 		<hr class="my-4">
 		<div class="flex flex-col justify-between">
