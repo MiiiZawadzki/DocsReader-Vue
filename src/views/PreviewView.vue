@@ -1,0 +1,46 @@
+<script setup>
+import { reactive, onMounted } from 'vue';
+
+import documentData from '@/document.json';
+import pdf from '@/DocsReader.pdf';
+
+import PdfViewer from '@/components/PdfViewer.vue'
+import UserTag from '@/components/tags/UserTag.vue';
+import DateTag from '@/components/tags/DateTag.vue';
+import DocumentStatus from '@/components/DocumentStatus.vue';
+
+const state = reactive({
+  document: {
+    status: {}
+  }
+});
+
+onMounted(async () => {
+  try {
+    const response = documentData;
+    state.document = response;
+  } catch (error) {
+    console.error('Error loading data', error);
+  }
+});
+
+</script>
+
+<template>
+  <div class="p-10">
+    <div class="flex flex-col xl:flex-row xl:items-center items-start xl:justify-between">
+      <h1 class="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-extralight">
+        {{ $t('views.preview.document') }}:
+        <span class="font-normal">{{ state.document.name }}</span>
+      </h1>
+      <DocumentStatus class="mt-2 xl:mt-0" :read="state.document.status.read" :readDate="state.document.status.date" />
+    </div>
+    <hr class="my-3">
+    <div class="flex flex-row mb-2 gap-2">
+      <UserTag :user="state.document.userTag" />
+      <DateTag :date="state.document.dateTag" />
+    </div>
+    <hr class="my-3">
+    <PdfViewer :pdf="pdf" />
+  </div>
+</template>

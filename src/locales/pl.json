@@ -55,6 +55,14 @@
             "title": "Zarządzaj Dokumentami",
             "create_button": "Utwórz nowy",
             "statistics_button": "Statystyki"
+        },
+        "preview": {
+            "document": "Dokument"
         }
+    },
+    "pdf_viewer": {
+        "page": "Strona",
+        "declaration": "Oświadczenie o zapoznaniu się z dokumentem",
+        "confirm_button": "Potwierdzam"
     }
 }

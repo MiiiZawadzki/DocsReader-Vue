@@ -56,6 +56,14 @@
             "title": "Manage Documents",
             "create_button": "Create new",
             "statistics_button": "Statistics"
+        },
+        "preview": {
+            "document": "Document"
         }
+    },
+    "pdf_viewer": {
+        "page": "Page",
+        "declaration": "Declaration of Familiarization with the Document",
+        "confirm_button": "Confirm"
     }
 }

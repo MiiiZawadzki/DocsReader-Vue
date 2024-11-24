@@ -22,11 +22,11 @@ const props = defineProps({
 		<div>
 			{{ document.description }}
 		</div>
-		<div class="w-full lg:w-fit">
-			<button class="border bg-neutral-300 hover:bg-neutral-400 rounded py-1 px-3 mt-2 w-full">
+		<div class="w-full lg:w-fit mt-2">
+			<RouterLink :to="'/documents/'+document.id" class="flex justify-center border bg-neutral-300 hover:bg-neutral-400 rounded py-1 px-3 w-full">
 				&rarr;
 				{{ document.buttonText }}
-			</button>
+			</RouterLink>
 		</div>
 	</div>
 </template>

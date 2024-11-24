@@ -6,6 +6,7 @@ import LoginView from '@/views/LoginView.vue';
 import RegisterView from '@/views/RegisterView.vue';
 import DocumentsView from '@/views/DocumentsView.vue';
 import ManageDocumentsView from '@/views/ManageDocumentsView.vue';
+import PreviewView from '@/views/PreviewView.vue';
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -45,6 +46,12 @@ const router = createRouter({
       name: 'manage_documents',
       component: ManageDocumentsView,
       meta: { requiresAuth: true, requiresPermission: 'manage-documents' }
+    },
+    {
+      path: '/documents/:uuid',
+      name: 'document_preview',
+      component: PreviewView,
+      meta: { requiresAuth: true }
     },
   ]
 })
