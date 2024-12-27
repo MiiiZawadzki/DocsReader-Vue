@@ -1,12 +1,16 @@
 <script setup>
 import { NewspaperIcon, DocumentTextIcon, ClockIcon } from '@heroicons/vue/24/outline';
 import WelcomeCard from '@/components/WelcomeCard.vue'
+import { useAuthStore } from '@/stores/auth.store';
+
+const authStore = useAuthStore();
+
 </script>
 
 <template>
   <div class="flex col flex-col justify-center items-center mt-24">
     <div>
-      <h1 class="text-5xl font-thin"> {{ $t('views.home.message', { name: 'Username' }) }}</h1>
+      <h1 class="text-5xl font-thin"> {{ $t('views.home.message', { name: authStore.user.name }) }}</h1>
     </div>
 
     <div class="flex grid grid-cols-auto md:grid-cols-2 xl:grid-cols-3 my-4 mx-10 mt-16">

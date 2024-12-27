@@ -7,6 +7,10 @@
         "name": "Read",
         "date": "11:11 2024-11-11"
     },
+    "fileUrl": "/src/DocsReader.pdf",
+    "hasDeclaration": true,
+    "declaration": "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Necessitatibus nesciunt numquam fugiat aut. Illo ab, placeat veniam quasi quaerat est, similique nulla veritatis adipisci eligendi perspiciatis pariatur autem sapiente aut.",
+    "delay": 5,
     "userTag": "John Smith",
     "dateTag": "2024-11-11",
     "buttonText": "Go to document"

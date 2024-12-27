@@ -1,15 +1,18 @@
 <script setup>
 import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/vue/24/outline'
-
 import { onMounted, ref, onUnmounted } from 'vue';
 import { usePdf } from '@/composables/usePdf';
+
 const { loadPdf, renderPage } = usePdf();
 const props = defineProps({
-	pdf: String
+	pdf: Object
 })
+
 const actualPage = ref(1);
 const totalPageNumber = ref(null);
-const nextPageDelay = ref(1);
+const nextPageDelay = ref(null);
+const hasDeclaration = ref(false);
+const declaration = ref('');
 const confirmButtonDisabled = ref(true);
 let intervalId = null;
 let pdf = null;
@@ -27,7 +30,10 @@ const startButtonDelay = () => {
 
 onMounted(async () => {
 	canvas = document.getElementById('the-canvas');
-	pdf = await loadPdf(props.pdf);
+	pdf = await loadPdf(props.pdf.fileUrl);
+	nextPageDelay.value = props.pdf.delay;
+	declaration.value = props.pdf.declaration;
+	hasDeclaration.value = props.pdf.hasDeclaration;
 	totalPageNumber.value = pdf.numPages;
 	startButtonDelay();
 
@@ -42,7 +48,7 @@ const nextPage = async () => {
 	if (actualPage.value < totalPageNumber.value) {
 		actualPage.value++;
 		clearInterval(intervalId);
-		nextPageDelay.value = 1;
+		nextPageDelay.value = props.pdf.delay;
 		startButtonDelay();
 		if (actualPage.value === totalPageNumber.value) confirmButtonDisabled.value = false;
 		await renderPage(pdf, actualPage.value, canvas);
@@ -70,17 +76,17 @@ const prevPage = async () => {
 				<ArrowRightIcon :class="[nextPageDelay > 0 ? 'hidden' : 'flex', 'h-5']" />
 				<span :class="[nextPageDelay > 0 ? 'flex' : 'hidden', 'text-sm']">( {{ nextPageDelay }} )</span>
 			</button>
-			<p class="font-thin text-neutral-600">{{ $t('pdf_viewer.page') }}: {{ actualPage }} / {{ totalPageNumber }}</p>
+			<p class="font-thin text-neutral-600">
+				{{ $t('pdf_viewer.page') }}: {{ actualPage }} / {{ totalPageNumber }}
+			</p>
 		</div>
 		<canvas id="the-canvas" class="max-w-full"></canvas>
 	</div>
-	<div class="mt-10 flex flex-col gap-3">
+	<div class="mt-10 flex flex-col gap-3" v-if="hasDeclaration">
 		<h3 class="text-lg md:text-xl text-neutral-600"><u>{{ $t('pdf_viewer.declaration') }}</u></h3>
 		<p class="font-thin text-sm md:text-lg ">
 			<i>
-				Lorem ipsum dolor, sit amet consectetur adipisicing elit. Necessitatibus nesciunt numquam fugiat aut.
-				Illo ab, placeat veniam quasi quaerat est, similique nulla veritatis adipisci eligendi perspiciatis
-				pariatur autem sapiente aut.
+				{{ declaration }}
 			</i>
 		</p>
 		<button class="border rounded bg-neutral-200 px-3 py-2 w-fit hover:bg-neutral-300"

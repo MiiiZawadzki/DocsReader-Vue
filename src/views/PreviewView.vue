@@ -1,9 +1,6 @@
 <script setup>
 import { reactive, onMounted } from 'vue';
-
 import documentData from '@/document.json';
-import pdf from '@/DocsReader.pdf';
-
 import PdfViewer from '@/components/PdfViewer.vue'
 import UserTag from '@/components/tags/UserTag.vue';
 import DateTag from '@/components/tags/DateTag.vue';
@@ -11,7 +8,17 @@ import DocumentStatus from '@/components/DocumentStatus.vue';
 
 const state = reactive({
   document: {
-    status: {}
+    id: null,
+    name: null,
+    description: null,
+    status: {},
+    fileUrl: null,
+    hasDeclaration: null,
+    declaration: null,
+    delay: null,
+    userTag: null,
+    dateTag: null,
+    buttonText: null
   }
 });
 
@@ -41,6 +48,7 @@ onMounted(async () => {
       <DateTag :date="state.document.dateTag" />
     </div>
     <hr class="my-3">
-    <PdfViewer :pdf="pdf" />
+    <PdfViewer v-if="state.document.fileUrl" :pdf="state.document" />
+    <p v-else>Loading...</p>
   </div>
 </template>
