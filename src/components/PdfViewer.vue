@@ -2,7 +2,7 @@
 import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/vue/24/outline'
 
 import { onMounted, ref, onUnmounted } from 'vue';
-import { usePdf } from '@/composables/usePDF';
+import { usePdf } from '@/composables/usePdf';
 const { loadPdf, renderPage } = usePdf();
 const props = defineProps({
 	pdf: String
