@@ -13,7 +13,6 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      name: 'welcome',
       component: WelcomeView,
       meta: { guestPage: true }
     },

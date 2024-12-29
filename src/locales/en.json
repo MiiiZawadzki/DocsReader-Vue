@@ -8,7 +8,11 @@
             "home": "Home",
             "documents": "Documents",
             "settings": "Settings",
-            "logout": "Sign out"
+            "logout": "Sign out",
+            "login": "Login",
+            "register": "Register",
+            "document_preview": "Document Preview",
+            "manage_documents": "Manage Documents"
         }
     },
     "errors": {

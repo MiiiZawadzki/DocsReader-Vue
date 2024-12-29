@@ -7,7 +7,11 @@
             "home": "Strona główna",
             "documents": "Dokumenty",
             "settings": "Ustawienia",
-            "logout": "Wyloguj"
+            "logout": "Wyloguj",
+            "login": "Logowanie",
+            "register": "Rejestracja",
+            "document_preview": "Podgląd Dokumentu",
+            "manage_documents": "Zarządzaj Dokumentami"
         }
     },
     "errors": {

@@ -24,4 +24,16 @@ await authStore.user();
 app.use(router);
 app.use(vCan);
 
-app.mount('#app')
+app.mount('#app');
+
+router.afterEach((to) => {
+    const titleKey = to.name;
+
+    if (titleKey) {
+        const translatedTitle = i18nInstance.global.t(`menu.items.${titleKey}`);
+        document.title = `${i18nInstance.global.t(`app_name`)} - ${translatedTitle}`;
+    }
+    else {
+        document.title = i18nInstance.global.t(`app_name`);
+    }
+});

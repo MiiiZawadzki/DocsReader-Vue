@@ -17,7 +17,7 @@ const isActive = (routePath) => useRoute().path === routePath;
 	</RouterLink>
 	<RouterLink to="/manage/documents" v-can="'manage-documents'"
 		:class="[isActive('/manage/documents') ? 'bg-neutral-700' : '', 'mt-8 flex items-center p-2 rounded-md md:justify-center text-neutral-300 hover:bg-neutral-600']">
-		<PencilSquareIcon class="h-4 md:h-6 me-2 md:me-0" /><span class="md:hidden">{{ $t('menu.items.documents') }}</span>
+		<PencilSquareIcon class="h-4 md:h-6 me-2 md:me-0" /><span class="md:hidden">{{ $t('menu.items.manage_documents') }}</span>
 	</RouterLink>
 	<a href="#" class="flex items-center mt-8 p-2 rounded-md md:justify-center text-neutral-300 hover:bg-neutral-700">
 		<CogIcon class="h-4 md:h-6 me-2 md:me-0" /><span class="md:hidden">{{ $t('menu.items.settings') }}</span>
