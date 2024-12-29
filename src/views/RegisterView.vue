@@ -2,12 +2,23 @@
 import lines from '@/assets/lines.svg';
 import BackButton from '@/components/BackButton.vue';
 import LocaleChanger from '@/components/LocaleChanger.vue';
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
+import { useAuthStore } from '@/stores/auth.store';
+
+const authStore = useAuthStore();
 
 const name = ref('');
 const email = ref('');
 const password = ref('');
 const password_confirmation = ref('');
+
+const handleRegister = () => {
+  authStore.register({ name: name.value, email: email.value, password: password.value, password_confirmation: password_confirmation.value });
+};
+
+onMounted(async () => {
+    authStore.clearErrors();
+});
 
 </script>
 
@@ -28,7 +39,10 @@ const password_confirmation = ref('');
         </div>
 
       <h1 class="text-2xl font-bold mb-2 text-center">{{ $t('views.register.sign_up_button') }}</h1>
-      <form @submit.prevent="handleLogin"
+      <div :class="[authStore.errors.value ? 'block' : 'hidden', 'bg-red-100 border rounded-xl m-6 p-5']">
+          <p class="text-neutral-700" v-for="error in authStore.errors.value" :key="error">{{ error }}</p>
+        </div>
+      <form @submit.prevent="handleRegister"
         class="grid grid-cols-1 xl:grid-cols-2 mb-4">
         <div class="flex flex-col m-3">
           <label for="name" class="mx-3 text-neutral-800 mb-1">{{ $t('views.register.name') }}</label>

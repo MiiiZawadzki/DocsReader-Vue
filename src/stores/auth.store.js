@@ -1,32 +1,74 @@
 import { defineStore } from 'pinia';
 import router from '@/router';
+import axios from 'axios';
+import { i18n } from '@/utils/i18n';
 
-export const useAuthStore = defineStore({
-    id: 'auth',
+export const useAuthStore = defineStore('auth', {
     state: () => ({
         user: {
             'name': '',
             'email': '',
-            'permissions': [] 
+            'permissions': []
         },
-        isAuthenticated: null
+        isAuthenticated: false,
+        flash: '',
+        errors: {}
     }),
     actions: {
         async login(credentials) {
-            this.isAuthenticated = true;
-            this.user = {
-                'name': 'Username',
-                'email': 'user@user.com',
-                'permissions': ['manage-documents']
-            };
-            console.log('Login');
-            router.push('/home');
+            try {
+                await axios.get('/sanctum/csrf-cookie');
+                const response = await axios.post('/api/login', credentials);
+
+                if (response.data.user) {
+                    this.user = response.data.user;
+                    this.isAuthenticated = true;
+                    router.push('/home');
+                }
+
+            } catch (error) {
+                if (error.hasOwnProperty('response')) {
+                    this.errors.value = { message: error.response.data.message };
+                } else {
+                    this.errors.value = { message: i18n.t("errors.auth") };
+                }
+            }
         },
-        logout() {
+        async register(credentials) {
+            try {
+                await axios.get('/sanctum/csrf-cookie');
+                const response = await axios.post('/api/register', credentials);
+                this.flash = response.data.message;
+
+                router.push('/login');
+            } catch (error) {
+                if (error.hasOwnProperty('response')) {
+                    this.errors.value = { message: error.response.data.message };
+                } else {
+                    this.errors.value = { message: i18n.t("errors.auth") };
+                }
+            }
+        },
+        async user() {
+            try {
+                const response = await axios.get('/api/user');
+                this.user = response.data;
+                this.isAuthenticated = true;
+            } catch (error) {
+                this.user = null;
+                this.isAuthenticated = false;
+            }
+        },
+        async logout() {
+            const response = await axios.post('/api/logout');
             this.user = null;
             this.isAuthenticated = false;
-            console.log('Logout');
+            this.flash = response.data.message;
+            
             router.push('/login');
+        },
+        clearErrors() {
+            this.errors = {};
         }
     }
 });

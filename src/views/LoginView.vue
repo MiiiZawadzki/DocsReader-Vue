@@ -2,7 +2,7 @@
 import lines from '@/assets/lines.svg';
 import BackButton from '@/components/BackButton.vue';
 import LocaleChanger from '@/components/LocaleChanger.vue';
-import { ref } from 'vue';
+import { ref, onMounted } from 'vue';
 import { useAuthStore } from '@/stores/auth.store';
 
 const authStore = useAuthStore();
@@ -12,6 +12,11 @@ const password = ref('');
 const handleLogin = () => {
   authStore.login({ email: email.value, password: password.value });
 };
+
+onMounted(async () => {
+    authStore.clearErrors();
+});
+
 </script>
 
 <template>
@@ -31,6 +36,12 @@ const handleLogin = () => {
         </div>
 
         <h1 class="text-2xl font-bold mb-2 text-center">{{ $t('views.login.sign_in_button') }}</h1>
+        <div :class="[authStore.flash !== '' ? 'block' : 'hidden', 'bg-green-100 border rounded-xl m-6 p-5']">
+          <p class="text-neutral-700">{{ authStore.flash }}</p>
+        </div>
+        <div :class="[authStore.errors.value ? 'block' : 'hidden', 'bg-red-100 border rounded-xl m-6 p-5']">
+          <p class="text-neutral-700" v-for="error in authStore.errors.value" :key="error">{{ error }}</p>
+        </div>
         <form @submit.prevent="handleLogin" class="flex flex-col">
           <div class="flex flex-col m-3">
             <label for="email" class="mx-3 text-neutral-800 mb-1">{{ $t('views.login.email') }}</label>
@@ -38,24 +49,24 @@ const handleLogin = () => {
               :placeholder="$t('views.login.email')" required />
             <small class="mx-3 text-neutral-600">{{ $t('views.login.email_help') }}</small>
           </div>
-  
+
           <div class="flex flex-col m-3">
             <label for="password" class="mx-3 text-neutral-800 mb-1">{{ $t('views.login.password') }}</label>
             <input id="password" type="password" class="border rounded-lg mx-3 px-3 py-2" v-model="password"
               :placeholder="$t('views.login.password')" required />
             <small class="mx-3 text-neutral-600">{{ $t('views.login.password_help') }}</small>
           </div>
-  
+
           <button type="submit" class="border rounded-lg p-3 m-6 bg-neutral-200 hover:bg-neutral-300">{{
             $t('views.login.sign_in_button') }}
           </button>
-  
+
           <div class="w-full flex flex-row justify-center items-center">
             <h6>{{ $t('views.login.register_text') }} <RouterLink class="text-blue-600" to="/register">{{
               $t('views.login.sign_up') }} </RouterLink>
             </h6>
           </div>
-  
+
         </form>
       </div>
     </div>

@@ -5,7 +5,10 @@ export default {
         app.directive('can', {
             mounted(el, binding) {
                 const userStore = useAuthStore();
-                if (!userStore.user.permissions.includes(binding.value)) {
+                if (!userStore.user) {
+                    el.style.display = 'none';
+                }
+                else if (userStore.user.permissions && !userStore.user.permissions.includes(binding.value)) {
                     el.style.display = 'none';
                 }
             },

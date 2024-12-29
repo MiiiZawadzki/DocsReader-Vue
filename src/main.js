@@ -2,29 +2,26 @@ import './assets/main.css'
 
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
-import { createI18n } from 'vue-i18n'
+import i18nInstance from './utils/i18n.js'
+import axios from 'axios';
+import { useAuthStore } from './stores/auth.store';
 
 import App from './App.vue'
 import router from './router'
 
-import en from './locales/en.json';
-import pl from './locales/pl.json';
-
 import vCan from './directives/can';
 
-const messages = { en, pl };
-
-const i18n = createI18n({
-    locale: 'en',
-    fallbackLocale: 'en',
-    messages
-  })
+axios.defaults.baseURL = import.meta.env.VITE_API_URL;
+axios.defaults.withCredentials = true;
+axios.defaults.withXSRFToken = true;
 
 const app = createApp(App)
 
-app.use(createPinia())
-app.use(router)
-app.use(i18n)
-app.use(vCan)
+app.use(i18nInstance);
+app.use(createPinia());
+const authStore = useAuthStore();
+await authStore.user();
+app.use(router);
+app.use(vCan);
 
 app.mount('#app')

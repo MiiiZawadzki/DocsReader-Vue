@@ -10,6 +10,9 @@
             "logout": "Wyloguj"
         }
     },
+    "errors": {
+        "auth": "Błąd uwierzytelniania"
+    },
     "views": {
         "welcome": {
             "app_description": "Aplikacja do zarządzania dokumentami umożliwiająca udostępnianie użytkownikom istotnych treści i śledzenie ich interakcji z materiałami.",
