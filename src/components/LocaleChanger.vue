@@ -14,7 +14,7 @@ const setLocale = function (event) {
 
 <template>
 	<div class="locale-changer flex m-3 h-fit">
-		<select v-model="$i18n.locale" class="p-2 min-w-full rounded-md border" @change="setLocale($event)">
+		<select v-model="$i18n.locale" class="p-2 min-w-full rounded-md border cursor-pointer hover:border-gray-300" @change="setLocale($event)">
 			<option v-for="locale in $i18n.availableLocales" :key="`locale-${locale}`" :value="locale">{{ locale }}
 			</option>
 		</select>
