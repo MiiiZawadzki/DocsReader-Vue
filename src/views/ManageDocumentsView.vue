@@ -15,10 +15,10 @@ const documents = ref(documentsData)
     <h1 class="text-5xl font-extralight"> {{ $t('views.manage_documents.title') }}</h1>
 
     <div class="mt-10 flex flex-col lg:flex-row gap-10 w-fit">
-      <button class="flex flex-row justify-center items-center w-full border-neutral-500 border-b-2 p-2 text-nowrap">
+      <RouterLink to="/manage/documents/create" class="flex flex-row justify-center items-center w-full border-neutral-500 border-b-2 p-2 text-nowrap hover:bg-neutral-300">
         <PlusIcon class="h-5 me-2" />
         {{ $t('views.manage_documents.create_button') }}
-      </button>
+      </RouterLink>
 
       <button class="flex flex-row justify-center items-center w-full border-neutral-500 border-b-2 p-2 text-nowrap">
         <ChartPieIcon class="h-5 me-2" />

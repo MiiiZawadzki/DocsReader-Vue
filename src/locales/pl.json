@@ -11,10 +11,14 @@
             "login": "Logowanie",
             "register": "Rejestracja",
             "document_preview": "Podgląd Dokumentu",
-            "manage_documents": "Zarządzaj Dokumentami"
+            "manage_documents": "Zarządzaj Dokumentami",
+            "manage_documents_create": "Utwórz Dokument"
         }
     },
     "errors": {
+        "defaultTitle": "Wystąpił błąd",
+        "defaultSubtitle": "Spróbuj odświeżyć stronę lub spróbuj później.",
+        "reloadButtonText": "Odswież Stronę",
         "auth": "Błąd uwierzytelniania"
     },
     "views": {
@@ -62,6 +66,49 @@
             "title": "Zarządzaj Dokumentami",
             "create_button": "Utwórz nowy",
             "statistics_button": "Statystyki"
+        },
+        "manage_documents_create": {
+            "title": "Utwórz Dokument",
+            "fields": {
+                "title": {
+                    "name": "Tytuł",
+                    "placeholder": "Tytuł Dokumentu",
+                    "help": "Wprowadź tytuł, pod którym dokument będzie widoczny w systemie"
+                },
+                "description": {
+                    "name": "Opis",
+                    "placeholder": "Opis Dokumentu",
+                    "help": "Wprowadź opis Dokumentu"
+                },
+                "declaration": {
+                    "name": "Deklaracja",
+                    "placeholder": "Deklaracja Dokumentu",
+                    "help": "Wprowadź deklarację Dokumentu"
+                },
+                "delay": {
+                    "name": "Opóźnienie strony [s]",
+                    "placeholder": "Opóźnienie strony",
+                    "help": "Wprowadź opóźnienie strony (minimalny czas odczytu strony w sekundach)"
+                },
+                "date_from": {
+                    "name": "Data od",
+                    "placeholder": "Data od",
+                    "help": "Wprowadź datę, od której Dokument będzie widoczny w systemie"
+                },
+                "date_to": {
+                    "name": "Data do",
+                    "placeholder": "Data do",
+                    "help": "Wprowadź datę, do której Dokument będzie widoczny w systemie (pozostaw puste dla braku ograniczenia)"
+                },
+                "file": {
+                    "name": "Plik",
+                    "click": "Kliknij tutaj, aby wybrać plik",
+                    "change": "Kliknij ponownie, aby zmienić plik",
+                    "help": "Proszę wybrać plik PDF Dokumentu"
+                }
+            },
+            "create_button": "Utwórz",
+            "discard_button": "Odrzuć"
         },
         "preview": {
             "document": "Dokument"

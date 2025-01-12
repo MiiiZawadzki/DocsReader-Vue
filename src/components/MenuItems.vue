@@ -2,7 +2,7 @@
 import { HomeIcon, DocumentIcon, CogIcon, PencilSquareIcon } from '@heroicons/vue/24/outline'
 import { useRoute } from 'vue-router';
 
-const isActive = (routePath) => useRoute().path === routePath;
+const isActive = (routePath) => useRoute().path.startsWith(routePath);
 
 </script>
 

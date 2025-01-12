@@ -12,10 +12,14 @@
             "login": "Login",
             "register": "Register",
             "document_preview": "Document Preview",
-            "manage_documents": "Manage Documents"
+            "manage_documents": "Manage Documents",
+            "manage_documents_create": "Create Document"
         }
     },
     "errors": {
+        "defaultTitle": "An error has occurred",
+        "defaultSubtitle": "Please try reload page or try again later.",
+        "reloadButtonText": "Reload Page",
         "auth": "Authorization error"
     },
     "views": {
@@ -63,6 +67,49 @@
             "title": "Manage Documents",
             "create_button": "Create new",
             "statistics_button": "Statistics"
+        },
+        "manage_documents_create": {
+            "title": "Create Document",
+            "fields": {
+                "title": {
+                    "name": "Title",
+                    "placeholder": "Document title",
+                    "help": "Please enter the title under which the Document will be visible in the system"
+                },
+                "description": {
+                    "name": "Description",
+                    "placeholder": "Document description",
+                    "help": "Please enter the description of the Document"
+                },
+                "declaration": {
+                    "name": "Declaration",
+                    "placeholder": "Document declaration",
+                    "help": "Please enter the declaration of the Document"
+                },
+                "delay": {
+                    "name": "Page delay [s]",
+                    "placeholder": "Document delay",
+                    "help": "Please enter the page delay (minimum page read time in seconds)"
+                },
+                "date_from": {
+                    "name": "Date from",
+                    "placeholder": "Date from",
+                    "help": "Please enter the date from which the document will be visible in the system"
+                },
+                "date_to": {
+                    "name": "Date to",
+                    "placeholder": "Date to",
+                    "help": "Please enter the date until which the document will be visible in the system (leave empty for unlimited)"
+                },
+                "file": {
+                    "name": "File",
+                    "click": "Click here to select a file",
+                    "change": "Click again to change the file",
+                    "help": "Please select the PDF Document file"
+                }
+            },
+            "create_button": "Create",
+            "discard_button": "Discard"
         },
         "preview": {
             "document": "Document"
