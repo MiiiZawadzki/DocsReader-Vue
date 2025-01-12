@@ -7,7 +7,7 @@ export function usePdf() {
 
     const loadPdf = async (pdf) => {
         try {
-            return await pdfjsLib.getDocument(pdf).promise;
+            return await pdfjsLib.getDocument({url: pdf, withCredentials: true}).promise;
         } catch (error) {
             console.error('Loading pdf error', error);
         } finally { }

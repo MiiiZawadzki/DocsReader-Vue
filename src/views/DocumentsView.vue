@@ -1,11 +1,24 @@
 <script setup>
+import { reactive, onMounted } from 'vue';
+import axios from 'axios';
+
 import ListFilter from '@/components/ListFilter.vue';
 import DocumentCard from '@/components/DocumentCard.vue';
-import documentsData from '@/documents.json'
-import { ref } from 'vue';
 import SearchButton from '@/components/SearchButton.vue'
+import EmptyDataScreen from '@/components/EmptyDataScreen.vue';
 
-const documents = ref(documentsData)
+const state = reactive({
+    documents: {}
+});
+
+onMounted(async () => {
+  try {
+    const response = await axios.get(`/api/documents`);
+    state.documents = response.data.documents
+  } catch (error) {
+    console.error('Error fetching documents', error);
+  }
+});
 </script>
 
 <template>
@@ -24,7 +37,8 @@ const documents = ref(documentsData)
     </div>
 
     <div class="mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-      <DocumentCard v-for="document in documents" :key="document.id" :document="document" />
+      <EmptyDataScreen :visible="state.documents.length === 0" />
+      <DocumentCard v-for="document in state.documents" :key="document.id" :document="document" />
     </div>
   </div>
 </template>

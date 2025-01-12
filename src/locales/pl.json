@@ -16,10 +16,18 @@
         }
     },
     "errors": {
-        "defaultTitle": "Wystąpił błąd",
-        "defaultSubtitle": "Spróbuj odświeżyć stronę lub spróbuj później.",
-        "reloadButtonText": "Odswież Stronę",
         "auth": "Błąd uwierzytelniania"
+    },
+    "screens": {
+        "empty": {
+            "title": "Brak danych",
+            "subtitle": "Nie znaleziono żadnych wyników spełniających kryteria wyszukiwania"
+        },
+        "error": {
+            "title": "Wystąpił błąd",
+            "subtitle": "Spróbuj odświeżyć stronę lub spróbuj później",
+            "reloadButtonText": "Odśwież Stronę"
+        }
     },
     "views": {
         "welcome": {

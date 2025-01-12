@@ -1,10 +1,15 @@
 <script setup>
 import { reactive, onMounted } from 'vue';
-import documentData from '@/document.json';
+import { useRoute } from 'vue-router';
+import axios from 'axios';
+
 import PdfViewer from '@/components/PdfViewer.vue'
 import UserTag from '@/components/tags/UserTag.vue';
 import DateTag from '@/components/tags/DateTag.vue';
 import DocumentStatus from '@/components/DocumentStatus.vue';
+
+const route = useRoute();
+const documentId = route.params.uuid;
 
 const state = reactive({
   document: {
@@ -24,12 +29,13 @@ const state = reactive({
 
 onMounted(async () => {
   try {
-    const response = documentData;
-    state.document = response;
+    const response = await axios.get(`/api/documents/${documentId}`);
+    state.document = response.data.document
   } catch (error) {
-    console.error('Error loading data', error);
+    console.error('Error fetching document', error);
   }
 });
+
 
 </script>
 

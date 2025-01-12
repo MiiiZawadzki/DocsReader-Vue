@@ -17,10 +17,18 @@
         }
     },
     "errors": {
-        "defaultTitle": "An error has occurred",
-        "defaultSubtitle": "Please try reload page or try again later.",
-        "reloadButtonText": "Reload Page",
         "auth": "Authorization error"
+    },
+    "screens": {
+        "empty": {
+            "title": "No data",
+            "subtitle": "No results found matching the search criteria"
+        },
+        "error": {
+            "title": "An error has occurred",
+            "subtitle": "Please try reload page or try again later",
+            "reloadButtonText": "Reload Page"
+        }
     },
     "views": {
         "welcome": {
