@@ -25,7 +25,7 @@ onMounted(async () => {
   <div class="p-10">
     <h1 class="text-5xl font-extralight">{{ $t('views.documents.title') }}</h1>
 
-    <div class="mt-10 grid grid-cols-1 md:grid-cols-2  xl:grid-cols-5 gap-5">
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-5">
       <ListFilter type="text" name="title" :placeholder="$t('views.documents.filters.title')" />
       <ListFilter type="text" name="description" :placeholder="$t('views.documents.filters.description')" />
       <ListFilter type="text" name="uploaded_by" :placeholder="$t('views.documents.filters.uploaded_by')" />
@@ -36,7 +36,7 @@ onMounted(async () => {
       </div>
     </div>
 
-    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
       <EmptyDataScreen :visible="state.documents.length === 0" />
       <DocumentCard v-for="document in state.documents" :key="document.id" :document="document" />
     </div>
