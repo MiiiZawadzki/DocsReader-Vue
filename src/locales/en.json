@@ -28,6 +28,10 @@
             "title": "An error has occurred",
             "subtitle": "Please try reload page or try again later",
             "reloadButtonText": "Reload Page"
+        },
+        "loading": {
+            "title": "Loading data",
+            "subtitle": "Depending on the amount of data, this may take a while."
         }
     },
     "views": {

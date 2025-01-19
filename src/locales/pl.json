@@ -27,6 +27,10 @@
             "title": "Wystąpił błąd",
             "subtitle": "Spróbuj odświeżyć stronę lub spróbuj później",
             "reloadButtonText": "Odśwież Stronę"
+        },
+        "loading": {
+            "title": "Ładowanie danych",
+            "subtitle": "W zależności od ilości danych może to chwilę potrwać"
         }
     },
     "views": {
