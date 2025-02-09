@@ -1,13 +1,14 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import WelcomeView from '@/views/WelcomeView.vue'
 import HomeView from '@/views/HomeView.vue'
-import { useAuthStore } from '@/stores/auth.store';
-import LoginView from '@/views/LoginView.vue';
-import RegisterView from '@/views/RegisterView.vue';
-import DocumentsView from '@/views/DocumentsView.vue';
-import ManageDocumentsView from '@/views/ManageDocumentsView.vue';
-import PreviewView from '@/views/PreviewView.vue';
-import CreateDocumentView from '@/views/CreateDocumentView.vue';
+import { useAuthStore } from '@/stores/auth.store'
+import LoginView from '@/views/LoginView.vue'
+import RegisterView from '@/views/RegisterView.vue'
+import DocumentsView from '@/views/DocumentsView.vue'
+import ManageDocumentsView from '@/views/ManageDocumentsView.vue'
+import PreviewView from '@/views/PreviewView.vue'
+import CreateDocumentView from '@/views/CreateDocumentView.vue'
+import ManagePreviewView from '@/views/manage/PreviewView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -15,55 +16,61 @@ const router = createRouter({
     {
       path: '/',
       component: WelcomeView,
-      meta: { guestPage: true }
+      meta: { guestPage: true },
     },
     {
       path: '/login',
       name: 'login',
       component: LoginView,
-      meta: { guestPage: true }
+      meta: { guestPage: true },
     },
     {
       path: '/register',
       name: 'register',
       component: RegisterView,
-      meta: { guestPage: true }
+      meta: { guestPage: true },
     },
     {
       path: '/home',
       name: 'home',
       component: HomeView,
-      meta: { requiresAuth: true }
+      meta: { requiresAuth: true },
     },
     {
       path: '/documents',
       name: 'documents',
       component: DocumentsView,
-      meta: { requiresAuth: true }
+      meta: { requiresAuth: true },
     },
     {
       path: '/manage/documents',
       name: 'manage_documents',
       component: ManageDocumentsView,
-      meta: { requiresAuth: true, requiresPermission: 'manage-documents' }
+      meta: { requiresAuth: true, requiresPermission: 'manage-documents' },
     },
     {
       path: '/manage/documents/create',
       name: 'manage_documents_create',
       component: CreateDocumentView,
-      meta: { requiresAuth: true, requiresPermission: 'manage-documents' }
+      meta: { requiresAuth: true, requiresPermission: 'manage-documents' },
+    },
+    {
+      path: '/manage/documents/:uuid',
+      name: 'manage_documents_preview',
+      component: ManagePreviewView,
+      meta: { requiresAuth: true, requiresPermission: 'manage-documents' },
     },
     {
       path: '/documents/:uuid',
       name: 'document_preview',
       component: PreviewView,
-      meta: { requiresAuth: true }
+      meta: { requiresAuth: true },
     },
-  ]
+  ],
 })
 
 router.beforeEach(async (to, from, next) => {
-  const authStore = useAuthStore();
+  const authStore = useAuthStore()
 
   if (to.meta.requiresAuth && !authStore.isAuthenticated) {
     return next('/login')
@@ -72,12 +79,15 @@ router.beforeEach(async (to, from, next) => {
   if (to.meta.guestPage && authStore.isAuthenticated) {
     return next('/home')
   }
-  if (to.meta.requiresPermission && !authStore.user.permissions.includes(to.meta.requiresPermission)) {
-    console.log('err');
+  if (
+    to.meta.requiresPermission &&
+    !authStore.user.permissions.includes(to.meta.requiresPermission)
+  ) {
+    console.log('err')
     return next('/home')
   }
 
   next()
-});
+})
 
 export default router
