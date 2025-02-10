@@ -1,7 +1,7 @@
 <script setup>
 import ListFilter from '@/components/ListFilter.vue'
 import { PlusIcon, ChartPieIcon } from '@heroicons/vue/24/outline'
-import DocumentManagementCard from '@/components/DocumentManagementCard.vue'
+import DocumentManagementCard from '@/components/manage/DocumentManagementCard.vue'
 import { reactive, onMounted } from 'vue'
 import SearchButton from '@/components/SearchButton.vue'
 import LoadingScreen from '@/components/LoadingScreen.vue'

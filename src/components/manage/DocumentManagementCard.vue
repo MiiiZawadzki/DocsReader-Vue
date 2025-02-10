@@ -5,9 +5,9 @@ import {
   ChartPieIcon,
   TrashIcon,
 } from '@heroicons/vue/24/outline'
-import UserTag from './tags/UserTag.vue'
-import DateTag from './tags/DateTag.vue'
-import DocumentActionButton from './DocumentActionButton.vue'
+import UserTag from '@/components/tags/UserTag.vue'
+import DateTag from '@/components/tags/DateTag.vue'
+import DocumentActionButton from '@/components/manage/DocumentActionButton.vue'
 
 const props = defineProps({
   document: Object,
@@ -30,7 +30,7 @@ const props = defineProps({
     </div>
     <div class="flex justify-center">
       <div class="flex flex-col md:flex-row items-center h-full w-full">
-        <DocumentActionButton>
+        <DocumentActionButton :to="`/manage/documents/${document.id}`">
           <EyeIcon class="h-6" />
         </DocumentActionButton>
         <DocumentActionButton>

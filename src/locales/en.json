@@ -13,7 +13,8 @@
             "register": "Register",
             "document_preview": "Document Preview",
             "manage_documents": "Manage Documents",
-            "manage_documents_create": "Create Document"
+            "manage_documents_create": "Create Document",
+            "manage_documents_preview": "Document Preview Mode"
         }
     },
     "errors": {
@@ -79,6 +80,7 @@
             "title": "Manage Documents",
             "create_button": "Create new",
             "statistics_button": "Statistics",
+            "edit_button": "Edit",
             "create": {
                 "title": "Create Document",
                 "fields": {
@@ -121,6 +123,10 @@
                 },
                 "create_button": "Create",
                 "discard_button": "Discard"
+            },
+            "preview": {
+                "title": "Document",
+                "preview_mode": "Preview mode"
             }
         },
         "preview": {

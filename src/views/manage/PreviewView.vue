@@ -2,13 +2,13 @@
 import { reactive, onMounted } from 'vue'
 import { useRoute } from 'vue-router'
 import axios from 'axios'
-
-import PdfViewer from '@/components/PdfViewer.vue'
 import UserTag from '@/components/tags/UserTag.vue'
 import DateTag from '@/components/tags/DateTag.vue'
 import DocumentStatus from '@/components/DocumentStatus.vue'
 import LoadingScreen from '@/components/LoadingScreen.vue'
 import ErrorScreen from '@/components/ErrorScreen.vue'
+import ManagerPdfViewer from '@/components/manage/ManagerPdfViewer.vue'
+import PreviewModeBar from '@/components/manage/PreviewModeBar.vue'
 
 const route = useRoute()
 const documentId = route.params.uuid
@@ -33,7 +33,7 @@ const state = reactive({
 
 onMounted(async () => {
   try {
-    const response = await axios.get(`/api/documents/${documentId}`)
+    const response = await axios.get(`/api/manage/documents/${documentId}`)
     state.document = response.data.document
   } catch (error) {
     state.isError = true
@@ -46,11 +46,12 @@ onMounted(async () => {
 
 <template>
   <div class="p-10">
+    <PreviewModeBar />
     <div
       class="flex flex-col xl:flex-row xl:items-center items-start xl:justify-between"
     >
       <h1 class="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-extralight">
-        {{ $t('views.manage.preview.document') }}:
+        {{ $t('views.manage_documents.preview.title') }}:
         <span class="font-normal">{{ state.document.name }}</span>
       </h1>
       <DocumentStatus
@@ -65,7 +66,7 @@ onMounted(async () => {
       <DateTag :date="state.document.dateTag" />
     </div>
     <hr class="my-3" />
-    <PdfViewer v-if="state.document.fileUrl" :pdf="state.document" />
+    <ManagerPdfViewer v-if="state.document.fileUrl" :pdf="state.document" />
     <LoadingScreen v-if="state.isLoading" />
     <ErrorScreen v-if="state.isError" />
   </div>
