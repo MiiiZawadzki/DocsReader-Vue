@@ -65,9 +65,7 @@ const prevPage = async () => {
           class="border rounded p-2 hover:bg-neutral-300"
           @click="nextPage"
         >
-          <ArrowRightIcon
-            :class="[nextPageDelay > 0 ? 'hidden' : 'flex', 'h-5']"
-          />
+          <ArrowRightIcon class="flex h-5" />
         </button>
         <p class="font-thin text-neutral-600">
           {{ $t('pdf_viewer.page') }}: {{ actualPage }} / {{ totalPageNumber }}
