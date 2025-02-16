@@ -14,7 +14,8 @@
             "document_preview": "Document Preview",
             "manage_documents": "Manage Documents",
             "manage_documents_create": "Create Document",
-            "manage_documents_preview": "Document Preview Mode"
+            "manage_documents_preview": "Document Preview Mode",
+            "manage_documents_edit": "Document Edit"
         }
     },
     "errors": {
@@ -125,8 +126,18 @@
                 "discard_button": "Discard"
             },
             "preview": {
-                "title": "Document",
-                "preview_mode": "Preview mode"
+                "title": "Document preview",
+                "document": "Document"
+            },
+            "edit": {
+                "title": "Edit Document",
+                "fields": {
+                   "actual_file": {
+                        "name": "Actual file",
+                        "annotation": "If you want to change Document file, select new file below [ Note: the previous file will be overwritten ]"
+                   } 
+                },
+                "save_button": "Save"
             }
         },
         "preview": {

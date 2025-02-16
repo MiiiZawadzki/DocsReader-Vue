@@ -46,12 +46,12 @@ onMounted(async () => {
 
 <template>
   <div class="p-10">
-    <PreviewModeBar />
+    <PreviewModeBar :uuid="state.document.id" />
     <div
       class="flex flex-col xl:flex-row xl:items-center items-start xl:justify-between"
     >
       <h1 class="text-xl sm:text-2xl lg:text-3xl xl:text-4xl font-extralight">
-        {{ $t('views.manage_documents.preview.title') }}:
+        {{ $t('views.manage_documents.preview.document') }}:
         <span class="font-normal">{{ state.document.name }}</span>
       </h1>
       <DocumentStatus

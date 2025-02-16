@@ -1,12 +1,12 @@
 <script setup>
 defineProps({
-  to: String,
+  url: Object,
 })
 </script>
 
 <template>
   <RouterLink
-    :to="to"
+    :to="url"
     class="flex flex-row justify-center items-center w-fit text-neutral-500 border-neutral-500 border-b-2 p-2 text-nowrap hover:bg-neutral-300"
   >
     <slot></slot>

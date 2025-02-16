@@ -2,7 +2,7 @@
 import { RouterLink } from 'vue-router'
 
 defineProps({
-  url: String,
+  url: Object,
 })
 </script>
 

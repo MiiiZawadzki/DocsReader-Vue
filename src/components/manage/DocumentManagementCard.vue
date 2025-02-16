@@ -30,16 +30,26 @@ const props = defineProps({
     </div>
     <div class="flex justify-center">
       <div class="flex flex-col md:flex-row items-center h-full w-full">
-        <DocumentActionButton :to="`/manage/documents/${document.id}`">
+        <DocumentActionButton
+          :url="{
+            name: 'manage_documents_preview',
+            params: { uuid: document.id },
+          }"
+        >
           <EyeIcon class="h-6" />
         </DocumentActionButton>
-        <DocumentActionButton>
+        <DocumentActionButton
+          :url="{
+            name: 'manage_documents_edit',
+            params: { uuid: document.id },
+          }"
+        >
           <PencilIcon class="h-6" />
         </DocumentActionButton>
-        <DocumentActionButton>
+        <DocumentActionButton :url="{}">
           <ChartPieIcon class="h-6" />
         </DocumentActionButton>
-        <DocumentActionButton>
+        <DocumentActionButton :url="{}">
           <TrashIcon class="h-6" />
         </DocumentActionButton>
       </div>

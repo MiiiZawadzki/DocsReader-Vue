@@ -30,9 +30,6 @@ const handleFileUpload = async () => {
 
 <template>
   <label for="file" class="text-neutral-800 mb-1 flex flex-col" @click="log">
-    <p class="me-2 mb-1">
-      {{ $t('views.manage_documents.create.fields.file.name') }}
-    </p>
     <p
       :class="[
         file === null ? '' : 'border-green-300',
@@ -47,7 +44,7 @@ const handleFileUpload = async () => {
       </span>
       <span
         id="selected-file-name"
-        :class="[file === null ? 'hidden' : '', 'flex items-center']"
+        :class="[file === null ? 'hidden' : '', 'flex items-center break-all']"
       >
         <DocumentTextIcon class="h-5 me-1" /> {{ file ? file.name : '' }}
       </span>

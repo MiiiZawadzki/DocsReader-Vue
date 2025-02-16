@@ -122,6 +122,9 @@ const reset = () => {
     </div>
 
     <div class="flex flex-col">
+      <p class="me-2 mb-1">
+        {{ $t('views.manage_documents.create.fields.file.name') }}
+      </p>
       <FileUpload @file-selected="onFileSelected" :root-file="document.file" />
     </div>
 
