@@ -1,5 +1,9 @@
 <script setup>
-import { ArrowLeftIcon, PencilIcon } from '@heroicons/vue/24/outline'
+import {
+  ArrowLeftIcon,
+  PencilIcon,
+  UserPlusIcon,
+} from '@heroicons/vue/24/outline'
 import PreviewActionButton from './PreviewActionButton.vue'
 
 defineProps({
@@ -30,6 +34,15 @@ defineProps({
       >
         <PencilIcon class="p-0 m-0 w-h h-5 me-1" />
         <p>{{ $t('views.manage_documents.edit_button') }}</p>
+      </PreviewActionButton>
+      <PreviewActionButton
+        :url="{
+          name: 'manage_documents_users',
+          params: { uuid: uuid },
+        }"
+      >
+        <UserPlusIcon class="p-0 m-0 w-h h-5 me-1" />
+        <p>{{ $t('views.manage_documents.users_button') }}</p>
       </PreviewActionButton>
     </div>
   </div>

@@ -4,6 +4,7 @@ import {
   PencilIcon,
   ChartPieIcon,
   TrashIcon,
+  UserPlusIcon,
 } from '@heroicons/vue/24/outline'
 import UserTag from '@/components/tags/UserTag.vue'
 import DateTag from '@/components/tags/DateTag.vue'
@@ -45,6 +46,14 @@ const props = defineProps({
           }"
         >
           <PencilIcon class="h-6" />
+        </DocumentActionButton>
+        <DocumentActionButton
+          :url="{
+            name: 'manage_documents_users',
+            params: { uuid: document.id },
+          }"
+        >
+          <UserPlusIcon class="h-6" />
         </DocumentActionButton>
         <DocumentActionButton :url="{}">
           <ChartPieIcon class="h-6" />

@@ -81,6 +81,8 @@
             "create_button": "Utwórz nowy",
             "statistics_button": "Statystyki",
             "edit_button": "Edytuj",
+            "preview_button": "Podgląd",
+            "users_button": "Użytkownicy",
             "create": {
                 "title": "Utwórz Dokument",
                 "fields": {
@@ -137,6 +139,9 @@
                    } 
                 },
                 "save_button": "Zapisz"
+            },
+            "users": {
+                "title": "Przypisywanie Użytkowników"
             }
         },
         "preview": {

@@ -1,6 +1,10 @@
 <script setup>
-import { ArrowLeftIcon } from '@heroicons/vue/24/outline'
+import { ArrowLeftIcon, EyeIcon, UserPlusIcon } from '@heroicons/vue/24/outline'
 import PreviewActionButton from './PreviewActionButton.vue'
+
+defineProps({
+  uuid: String,
+})
 </script>
 
 <template>
@@ -17,6 +21,24 @@ import PreviewActionButton from './PreviewActionButton.vue'
       >
         <ArrowLeftIcon class="p-0 m-0 w-h h-5 me-1" />
         <p>{{ $t('general.back') }}</p>
+      </PreviewActionButton>
+      <PreviewActionButton
+        :url="{
+          name: 'manage_documents_preview',
+          params: { uuid: uuid },
+        }"
+      >
+        <EyeIcon class="p-0 m-0 w-h h-5 me-1" />
+        <p>{{ $t('views.manage_documents.preview_button') }}</p>
+      </PreviewActionButton>
+      <PreviewActionButton
+        :url="{
+          name: 'manage_documents_users',
+          params: { uuid: uuid },
+        }"
+      >
+        <UserPlusIcon class="p-0 m-0 w-h h-5 me-1" />
+        <p>{{ $t('views.manage_documents.users_button') }}</p>
       </PreviewActionButton>
     </div>
   </div>

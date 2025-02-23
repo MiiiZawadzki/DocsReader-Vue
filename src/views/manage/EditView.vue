@@ -45,7 +45,7 @@ onMounted(async () => {
 
 <template>
   <div class="p-10">
-    <EditBar />
+    <EditBar :uuid="documentId" />
     <LoadingScreen v-if="state.isLoading" />
     <EditDocumentForm v-else :document="state.document" />
     <ErrorScreen v-if="state.isError" />

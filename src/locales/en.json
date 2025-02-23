@@ -82,6 +82,8 @@
             "create_button": "Create new",
             "statistics_button": "Statistics",
             "edit_button": "Edit",
+            "preview_button": "Preview",
+            "users_button": "Users",
             "create": {
                 "title": "Create Document",
                 "fields": {
@@ -138,6 +140,9 @@
                    } 
                 },
                 "save_button": "Save"
+            },
+            "users": {
+                "title": "Users Assignment"
             }
         },
         "preview": {
