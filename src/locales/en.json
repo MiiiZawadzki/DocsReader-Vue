@@ -15,7 +15,8 @@
             "manage_documents": "Manage Documents",
             "manage_documents_create": "Create Document",
             "manage_documents_preview": "Document Preview Mode",
-            "manage_documents_edit": "Document Edit"
+            "manage_documents_edit": "Document Edit",
+            "manage_documents_users": "Users Assignment"
         }
     },
     "errors": {

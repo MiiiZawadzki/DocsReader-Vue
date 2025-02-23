@@ -14,7 +14,8 @@
             "manage_documents": "Zarządzaj Dokumentami",
             "manage_documents_create": "Utwórz Dokument",
             "manage_documents_preview": "Tryb Podglądu Dokumentu",
-            "manage_documents_edit": "Edycja Dokumentu"
+            "manage_documents_edit": "Edycja Dokumentu",
+            "manage_documents_users": "Przypisywanie Użytkowników"
         }
     },
     "errors": {
