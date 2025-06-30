@@ -147,6 +147,34 @@
         },
         "preview": {
             "document": "Dokument"
+        },
+        "settings": {
+            "title": "Ustawienia",
+            "profile": {
+                "created": "Konto założone:"
+            },
+            "fields": {
+                "name": {
+                    "name": "Nazwa",
+                    "description": "Nazwa, która będzie używana w aplikacji"
+                },
+                "email": {
+                    "name": "Email",
+                    "description": "Email, który będzie używany w aplikacji"
+                },
+                "password": {
+                    "name": "Hasło",
+                    "description": "Hasło, które będzie używane w aplikacji"
+                },
+                "save": "Zapisz"
+            },
+            "authorization": {
+                "title": "Wymagana autoryzacja",
+                "password_name": "Hasło",
+                "password_description": "Wprowadź bieżące hasło, aby autoryzować żądanie",
+                "authorize": "Autoryzuj",
+                "cancel": "Anuluj"
+            }
         }
     },
     "pdf_viewer": {

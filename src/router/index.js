@@ -11,6 +11,7 @@ import CreateDocumentView from '@/views/CreateDocumentView.vue'
 import ManagePreviewView from '@/views/manage/PreviewView.vue'
 import ManageEditView from '@/views/manage/EditView.vue'
 import ManageUsersView from '@/views/manage/UsersView.vue'
+import SettingsView from '@/views/SettingsView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -78,6 +79,12 @@ const router = createRouter({
       path: '/documents/:uuid',
       name: 'document_preview',
       component: PreviewView,
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/settings',
+      name: 'settings',
+      component: SettingsView,
       meta: { requiresAuth: true },
     },
   ],
