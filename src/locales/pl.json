@@ -65,7 +65,24 @@
             "sign_in": "Zaloguj się"
         },
         "home": {
-            "message": "Witaj, {name}"
+            "message": "Witaj, {name}",
+            "cards": {
+                "statistics": {
+                    "title": "Statystyki",
+                    "total": "Dokumenty łącznie:",
+                    "total_description": "Całkowita liczba dokumentów, do których zostałeś przypisany.",
+                    "read": "Dokumenty przeczytane:",
+                    "read_description": "Całkowita liczba przeczytanych przez Ciebie dokumentów."
+                },
+                "documents": {
+                    "title": "Dokumenty",
+                    "description": "Lista dokumentów, z którymi musisz się zapoznać. Wyświetlone dokumenty zostały Ci przypisane, a osoba, która je udostępniła, może śledzić różne wskaźniki zaangażowania."
+                },
+                "history": {
+                    "title": "Historia",
+                    "description": "Historia przejrzanych dokumentów. Ta lista zawiera wszystkie dokumenty, które przeczytałeś w przeszłości, umożliwiając łatwe śledzenie materiałów z którymi już się zapoznałeś."
+                }
+            }
         },
         "documents": {
             "title": "Dokumenty",

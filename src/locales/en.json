@@ -66,7 +66,24 @@
             "sign_in": "Sign in"
         },
         "home": {
-            "message": "Welcome, {name}"
+            "message": "Welcome, {name}",
+            "cards": {
+                "statistics": {
+                    "title": "Statistics",
+                    "total": "Total Documents:",
+                    "total_description": "Total number of documents you have been assigned to.",
+                    "read": "Read Documents:",
+                    "read_description": "Total number of documents you have read. "
+                },
+                "documents": {
+                    "title": "Documents",
+                    "description": "List of documents you are required to review. The documents shown have been assigned to you, and the person who shared them may track various engagement metrics."
+                },
+                "history": {
+                    "title": "History",
+                    "description": "History of reviewed documents. This list contains a record of all documents you have read in the past, allowing you to easily track which materials you’ve already reviewed."
+                }
+            }
         },
         "documents": {
             "title": "Documents",
