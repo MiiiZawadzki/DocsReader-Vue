@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, onMounted } from 'vue'
+import { reactive, onMounted, ref } from 'vue'
 import { useRoute } from 'vue-router'
 import axios from 'axios'
 
@@ -26,22 +26,31 @@ const state = reactive({
     userTag: null,
     dateTag: null,
     buttonText: null,
+    isRead: null,
+    readDate: null,
   },
   isLoading: true,
   isError: false,
 })
 
+const componentKey = ref(0)
+
 onMounted(async () => {
+  reloadPdf()
+})
+
+const reloadPdf = async () => {
   try {
     const response = await axios.get(`/api/documents/${documentId}`)
     state.document = response.data.document
+    componentKey.value++
   } catch (error) {
     state.isError = true
     console.error('Error fetching document', error)
   } finally {
     state.isLoading = false
   }
-})
+}
 </script>
 
 <template>
@@ -65,7 +74,12 @@ onMounted(async () => {
       <DateTag :date="state.document.dateTag" />
     </div>
     <hr class="my-3" />
-    <PdfViewer v-if="state.document.fileUrl" :pdf="state.document" />
+    <PdfViewer
+      v-if="state.document.fileUrl"
+      :pdf="state.document"
+      :key="componentKey"
+      @reload-pdf="reloadPdf"
+    />
     <LoadingScreen v-if="state.isLoading" />
     <ErrorScreen v-if="state.isError" />
   </div>

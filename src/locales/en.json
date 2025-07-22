@@ -198,6 +198,8 @@
     "pdf_viewer": {
         "page": "Page",
         "declaration": "Declaration of Familiarization with the Document",
-        "confirm_button": "Confirm"
+        "confirm_button": "Confirm",
+        "document_confirmed": "Familiarization with the Document confirmed",
+        "confirmed_at": "Confirmation date:"
     }
 }

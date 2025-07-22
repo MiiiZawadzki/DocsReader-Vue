@@ -1,8 +1,13 @@
 <script setup>
-import { ArrowLeftIcon, ArrowRightIcon } from '@heroicons/vue/24/outline'
+import {
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  DocumentCheckIcon,
+} from '@heroicons/vue/24/outline'
 import { onMounted, ref } from 'vue'
 import { usePdf } from '@/composables/usePdf'
 import ErrorScreen from '@/components/ErrorScreen.vue'
+import ConfirmSection from '../pdf/ConfirmSection.vue'
 
 const { loadPdf, renderPage } = usePdf()
 const props = defineProps({
@@ -73,22 +78,23 @@ const prevPage = async () => {
       </div>
       <canvas id="the-canvas" class="max-w-full"></canvas>
     </div>
-    <div class="mt-10 flex flex-col gap-3" v-if="hasDeclaration">
-      <h3 class="text-lg md:text-xl text-neutral-600">
-        <u>{{ $t('pdf_viewer.declaration') }}</u>
-      </h3>
-      <p class="font-thin text-sm md:text-lg">
-        <i>
-          {{ declaration }}
-        </i>
-      </p>
-      <button
-        class="border rounded bg-neutral-200 px-3 py-2 w-fit hover:bg-neutral-300"
-        disabled
-      >
-        {{ $t('pdf_viewer.confirm_button') }}
-      </button>
+    <div v-if="isRead" class="border rounded mt-4 p-4 w-full bg-green-50">
+      <div class="flex items-center text-green-800">
+        <DocumentCheckIcon class="h-6 mr-2" />
+        <h2 class="text-xl">
+          {{ $t('pdf_viewer.document_confirmed') }}
+        </h2>
+      </div>
+      <small class="text-neutral-900">
+        {{ $t('pdf_viewer.confirmed_at') }}
+        <strong>{{ readDate }}</strong>
+      </small>
     </div>
+    <ConfirmSection
+      v-if="hasDeclaration && !isRead"
+      :declaration="declaration"
+      :confirmButtonDisabled="confirmButtonDisabled"
+    />
   </div>
 </template>
 

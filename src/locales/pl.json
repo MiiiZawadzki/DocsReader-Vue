@@ -197,6 +197,8 @@
     "pdf_viewer": {
         "page": "Strona",
         "declaration": "Oświadczenie o zapoznaniu się z dokumentem",
-        "confirm_button": "Potwierdzam"
+        "confirm_button": "Potwierdzam",
+        "document_confirmed": "Potwierdzono zapoznanie się z Dokumentem",
+        "confirmed_at": "Data potwierdzenia:"
     }
 }
