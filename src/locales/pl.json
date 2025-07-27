@@ -165,6 +165,16 @@
         "preview": {
             "document": "Dokument"
         },
+        "history": {
+            "title": "Historia",
+            "filters": {
+                "title": "Nazwa",
+                "description": "Opis",
+                "uploaded_by": "Wgrany przez",
+                "date": "Data"
+            },
+            "search_button": "Search"
+        },
         "settings": {
             "title": "Ustawienia",
             "profile": {

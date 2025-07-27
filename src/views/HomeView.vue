@@ -102,7 +102,7 @@ onMounted(async () => {
           {{ $t('views.home.cards.documents.description') }}
         </p>
       </WelcomeCard>
-      <WelcomeCard cardLink="/history">
+      <WelcomeCard cardLink="/documents/history">
         <h2 class="flex items-center text-3xl font-light">
           <ClockIcon class="h-8 w-8 me-4" />
           {{ $t('views.home.cards.history.title') }}

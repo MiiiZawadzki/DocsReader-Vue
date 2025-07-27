@@ -166,6 +166,16 @@
         "preview": {
             "document": "Document"
         },
+        "history": {
+            "title": "History",
+            "filters": {
+                "title": "Title",
+                "description": "Description",
+                "uploaded_by": "Uploaded by",
+                "date": "Date"
+            },
+            "search_button": "Search"
+        },
         "settings": {
             "title": "Settings",
             "profile": {

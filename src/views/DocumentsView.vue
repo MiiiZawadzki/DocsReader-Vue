@@ -8,6 +8,8 @@ import SearchButton from '@/components/SearchButton.vue'
 import EmptyDataScreen from '@/components/EmptyDataScreen.vue'
 import LoadingScreen from '@/components/LoadingScreen.vue'
 import ErrorScreen from '@/components/ErrorScreen.vue'
+import { ClockIcon } from '@heroicons/vue/24/outline'
+import AppLink from '@/components/AppLink.vue'
 
 const state = reactive({
   documents: {},
@@ -31,8 +33,13 @@ onMounted(async () => {
 <template>
   <div class="p-10">
     <h1 class="text-5xl font-extralight">{{ $t('views.documents.title') }}</h1>
-
-    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-5">
+    <div class="mt-5">
+      <AppLink :to="'/documents/history'">
+        <ClockIcon class="h-5 me-2" />
+        {{ $t('views.home.cards.history.title') }}
+      </AppLink>
+    </div>
+    <div class="mt-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-5">
       <ListFilter
         type="text"
         name="title"

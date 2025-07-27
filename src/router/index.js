@@ -12,6 +12,7 @@ import ManagePreviewView from '@/views/manage/PreviewView.vue'
 import ManageEditView from '@/views/manage/EditView.vue'
 import ManageUsersView from '@/views/manage/UsersView.vue'
 import SettingsView from '@/views/SettingsView.vue'
+import HistoryView from '@/views/HistoryView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -74,6 +75,12 @@ const router = createRouter({
       name: 'manage_documents_users',
       component: ManageUsersView,
       meta: { requiresAuth: true, requiresPermission: 'manage-documents' },
+    },
+    {
+      path: '/documents/history',
+      name: 'document_history',
+      component: HistoryView,
+      meta: { requiresAuth: true },
     },
     {
       path: '/documents/:uuid',
