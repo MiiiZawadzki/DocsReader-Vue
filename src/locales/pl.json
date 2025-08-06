@@ -11,6 +11,7 @@
             "login": "Logowanie",
             "register": "Rejestracja",
             "document_preview": "Podgląd Dokumentu",
+            "document_history": "Historia Przeglądanych Dokumentów",
             "manage_documents": "Zarządzaj Dokumentami",
             "manage_documents_create": "Utwórz Dokument",
             "manage_documents_preview": "Tryb Podglądu Dokumentu",

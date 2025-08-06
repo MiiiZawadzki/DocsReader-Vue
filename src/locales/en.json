@@ -12,6 +12,7 @@
             "login": "Login",
             "register": "Register",
             "document_preview": "Document Preview",
+            "document_history": "Document Reviewed History",
             "manage_documents": "Manage Documents",
             "manage_documents_create": "Create Document",
             "manage_documents_preview": "Document Preview Mode",
