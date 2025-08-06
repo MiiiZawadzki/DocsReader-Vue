@@ -35,7 +35,7 @@ onMounted(async () => {
       <LoadingScreen v-if="state.isLoading" />
       <ErrorScreen v-if="state.isError" />
       <SettingsPanel
-        v-if="!state.isError"
+        v-if="!state.isError && !state.isLoading"
         :user="state.user"
         :isLoading="state.isLoading"
       />
