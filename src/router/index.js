@@ -13,6 +13,7 @@ import ManageEditView from '@/views/manage/EditView.vue'
 import ManageUsersView from '@/views/manage/UsersView.vue'
 import SettingsView from '@/views/SettingsView.vue'
 import HistoryView from '@/views/HistoryView.vue'
+import StatisticsView from '@/views/StatisticsView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -92,6 +93,12 @@ const router = createRouter({
       path: '/settings',
       name: 'settings',
       component: SettingsView,
+      meta: { requiresAuth: true },
+    },
+    {
+      path: '/statistics',
+      name: 'statistics',
+      component: StatisticsView,
       meta: { requiresAuth: true },
     },
   ],

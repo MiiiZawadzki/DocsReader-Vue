@@ -16,7 +16,8 @@
             "manage_documents_create": "Utwórz Dokument",
             "manage_documents_preview": "Tryb Podglądu Dokumentu",
             "manage_documents_edit": "Edycja Dokumentu",
-            "manage_documents_users": "Przypisywanie Użytkowników"
+            "manage_documents_users": "Przypisywanie Użytkowników",
+            "statistics": "Statystyki"
         }
     },
     "errors": {
@@ -35,6 +36,9 @@
         "loading": {
             "title": "Ładowanie danych",
             "subtitle": "W zależności od ilości danych może to chwilę potrwać"
+        },
+        "chart_loader": {
+            "title": "Ładowanie danych wykresów"
         }
     },
     "views": {
@@ -203,6 +207,9 @@
                 "authorize": "Autoryzuj",
                 "cancel": "Anuluj"
             }
+        },
+        "user_statistics": {
+            "title": "Statystyki"
         }
     },
     "pdf_viewer": {

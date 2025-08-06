@@ -17,7 +17,8 @@
             "manage_documents_create": "Create Document",
             "manage_documents_preview": "Document Preview Mode",
             "manage_documents_edit": "Document Edit",
-            "manage_documents_users": "Users Assignment"
+            "manage_documents_users": "Users Assignment",
+            "statistics": "Statistics"
         }
     },
     "errors": {
@@ -36,6 +37,9 @@
         "loading": {
             "title": "Loading data",
             "subtitle": "Depending on the amount of data, this may take a while."
+        },
+        "chart_loader": {
+            "title": "Loading chart data"
         }
     },
     "views": {
@@ -204,6 +208,9 @@
                 "authorize": "Authorize",
                 "cancel": "Cancel"
             }
+        },
+        "user_statistics": {
+            "title": "Statistics"
         }
     },
     "pdf_viewer": {
