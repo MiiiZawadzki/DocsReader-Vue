@@ -19,7 +19,7 @@ const setLocale = function (event) {
   >
     <select
       v-model="$i18n.locale"
-      class="appearance-none w-full h-fit bg-neutral-100 border-b-2 border-neutral-500 px-3 py-2 pr-10 text-nowrap cursor-pointer"
+      class="appearance-none w-full h-fit bg-neutral-100 hover:bg-neutral-300 border-b-2 border-neutral-500 px-3 py-2 pr-10 text-nowrap cursor-pointer"
       @change="setLocale($event)"
     >
       <option
