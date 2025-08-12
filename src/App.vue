@@ -21,7 +21,7 @@ const showHeader = computed(() => !route.meta.guestPage)
       <ResponsiveMenu />
 
       <div class="min-w-full h-screen">
-        <div class="hidden items-baseline justify-end md:flex">
+        <div class="hidden items-center justify-end md:flex">
           <LocaleChanger />
           <LogoutButton />
         </div>

@@ -5,7 +5,7 @@ import { ArrowRightStartOnRectangleIcon } from '@heroicons/vue/24/outline'
 </script>
 
 <template>
-  <div class="flex header bg-color justify-end items-baseline paper">
+  <div class="flex header bg-color justify-end items-center paper">
     <LocaleChanger />
     <RouterLink
       to="/login"

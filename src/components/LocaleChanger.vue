@@ -15,11 +15,11 @@ const setLocale = function (event) {
 
 <template>
   <div
-    class="relative justify-center md:w-fit h-fit m-3 text-neutral-200 md:text-neutral-800"
+    class="flex flex-row items-center md:w-fit h-fit m-3 md:mx-0 text-neutral-800"
   >
     <select
       v-model="$i18n.locale"
-      class="appearance-none w-full h-fit bg-transparent border-b-2 border-neutral-500 px-3 py-1 pr-10 text-nowrap cursor-pointer hover:bg-neutral-600 md:hover:bg-neutral-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-neutral-800 md:focus:ring-offset-neutral-100 focus:ring-blue-500 rounded-sm"
+      class="appearance-none w-full h-fit bg-neutral-100 border-b-2 border-neutral-500 px-3 py-2 pr-10 text-nowrap cursor-pointer"
       @change="setLocale($event)"
     >
       <option
@@ -32,7 +32,7 @@ const setLocale = function (event) {
       </option>
     </select>
 
-    <div class="absolute right-2 top-2">
+    <div class="" style="position: relative; right: 20px">
       <ChevronDownIcon class="h-4 w-4" />
     </div>
   </div>
