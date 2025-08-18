@@ -1,22 +1,14 @@
 <script setup>
-import { computed } from 'vue'
+import { ref, reactive, onMounted, onUnmounted, computed } from 'vue'
 import * as d3 from 'd3'
 import axios from 'axios'
-import { onMounted, reactive } from 'vue'
 import ChartLoader from './ChartLoader.vue'
 import ChartErrorScreen from './ChartErrorScreen.vue'
 
 const props = defineProps({
   url: {
     type: String,
-  },
-  width: {
-    type: Number,
-    default: 700,
-  },
-  height: {
-    type: Number,
-    default: 450,
+    required: true,
   },
 })
 
@@ -26,6 +18,11 @@ const state = reactive({
   isError: false,
 })
 
+const chartContainer = ref(null)
+const width = ref(700)
+const height = ref(450)
+
+let resizeObserver
 onMounted(async () => {
   try {
     const response = await axios.get(props.url)
@@ -36,34 +33,55 @@ onMounted(async () => {
   } finally {
     state.isLoading = false
   }
+
+  if (chartContainer.value) {
+    resizeObserver = new ResizeObserver((entries) => {
+      const entry = entries[0]
+      if (entry) {
+        width.value = entry.contentRect.width
+        height.value = entry.contentRect.height
+      }
+    })
+    resizeObserver.observe(chartContainer.value)
+  }
 })
 
-const radius = Math.min(props.width, props.height) / 2
+onUnmounted(() => {
+  if (resizeObserver) {
+    resizeObserver.disconnect()
+  }
+})
+
+const radius = computed(() => Math.min(width.value, height.value) / 2)
+
 const colorScale = d3
   .scaleOrdinal()
   .range(['#DC6ACF', '#745C97', '#39375B', '#F5B0CB', '#C4BBB8', '#88D18A'])
 
 const arcs = computed(() => {
+  if (!state.stats.length || width.value === 0) {
+    return []
+  }
+
   const pieGenerator = d3
     .pie()
     .value((d) => d.value)
     .sort(null)
+
   const arcGenerator = d3
     .arc()
     .innerRadius(0)
-    .outerRadius(radius * 0.8)
+    .outerRadius(radius.value * 0.8)
 
   const labelArcGenerator = d3
     .arc()
-    .innerRadius(radius * 0.9)
-    .outerRadius(radius * 0.9)
+    .innerRadius(radius.value * 0.9)
+    .outerRadius(radius.value * 0.9)
 
-  console.log('state.stats', state.stats)
   const pieData = pieGenerator(state.stats)
 
   return pieData.map((d) => {
     const midAngle = d.startAngle + (d.endAngle - d.startAngle) / 2
-
     return {
       path: arcGenerator(d),
       fill: colorScale(d.data.name),
@@ -73,13 +91,15 @@ const arcs = computed(() => {
     }
   })
 })
+
+const viewBox = computed(() => `0 0 ${width.value} ${height.value}`)
 </script>
 
 <template>
   <ChartLoader v-if="state.isLoading" />
-  <ChartErrorScreen v-if="state.isError" />
-  <div class="pie-chart" v-else>
-    <svg :width="width" :height="height">
+  <ChartErrorScreen v-else-if="state.isError" />
+  <div class="pie-chart-container" ref="chartContainer" v-else>
+    <svg :viewBox="viewBox" preserveAspectRatio="xMidYMid meet">
       <g :transform="`translate(${width / 2}, ${height / 2})`">
         <path
           v-for="(arc, i) in arcs"
@@ -107,16 +127,25 @@ const arcs = computed(() => {
 </template>
 
 <style scoped>
-.pie-chart svg {
-  display: block;
+.pie-chart-container {
+  width: 100%;
+  height: 450px;
+  max-width: 700px;
   margin: 0 auto;
 }
-.pie-chart path {
+
+.pie-chart-container svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pie-chart-container path {
   transition: all 0.3s ease-in-out;
   stroke: white;
   stroke-width: 2px;
 }
-.pie-chart path:hover {
+.pie-chart-container path:hover {
   opacity: 0.8;
 }
 </style>
