@@ -1,8 +1,9 @@
 <script setup>
 import axios from 'axios'
-import { onMounted, reactive } from 'vue'
+import { onMounted, onUnmounted, reactive } from 'vue'
 import StatsLoader from './StatsLoader.vue'
 import ChartErrorScreen from './ChartErrorScreen.vue'
+import { animate, useMotionValue, useTransform, RowValue } from 'motion-v'
 
 const props = defineProps({
   name: {
@@ -22,6 +23,11 @@ const props = defineProps({
   },
 })
 
+const count = useMotionValue(0)
+const rounded = useTransform(() => Math.round(count.get()))
+
+let controls
+
 const state = reactive({
   value: '',
   isLoading: true,
@@ -32,12 +38,17 @@ onMounted(async () => {
   try {
     const response = await axios.get(props.url)
     state.value = response.data.value
+    controls = animate(count, state.value, { duration: 1.2 })
   } catch (error) {
     state.isError = true
     console.error('Error fetching statistics data', error)
   } finally {
     state.isLoading = false
   }
+})
+
+onUnmounted(() => {
+  controls?.stop()
 })
 </script>
 
@@ -60,7 +71,7 @@ onMounted(async () => {
           class="px-5 pb-5 text-5xl w-full text-center"
           v-if="!state.isLoading && !state.isError"
         >
-          {{ state.value }}
+          <pre><RowValue :value="rounded" /></pre>
         </h3>
       </div>
     </div>
