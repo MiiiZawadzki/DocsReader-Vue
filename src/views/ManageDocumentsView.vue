@@ -42,13 +42,13 @@ onMounted(async () => {
         <PlusIcon class="h-5 me-2" />
         {{ $t('views.manage_documents.create_button') }}
       </RouterLink>
-
-      <button
-        class="flex flex-row justify-center items-center w-full border-neutral-500 border-b-2 p-2 text-nowrap"
+      <RouterLink
+        to="/manage/documents/statistics"
+        class="flex flex-row justify-center items-center w-full border-neutral-500 border-b-2 p-2 text-nowrap hover:bg-neutral-300"
       >
         <ChartPieIcon class="h-5 me-2" />
         {{ $t('views.manage_documents.statistics_button') }}
-      </button>
+      </RouterLink>
     </div>
 
     <div class="mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-5">

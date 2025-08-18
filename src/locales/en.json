@@ -18,7 +18,8 @@
             "manage_documents_preview": "Document Preview Mode",
             "manage_documents_edit": "Document Edit",
             "manage_documents_users": "Users Assignment",
-            "statistics": "Statistics"
+            "statistics": "Statistics",
+            "manage_documents_statistics": "Document Statistics"
         }
     },
     "errors": {
@@ -40,6 +41,9 @@
         },
         "chart_loader": {
             "title": "Loading chart data"
+        },
+        "stats_loader": {
+            "title": "Loading statistics"
         }
     },
     "views": {
@@ -211,6 +215,9 @@
         },
         "user_statistics": {
             "title": "Statistics"
+        },
+        "manage_statistics": {
+            "title": "Documents Statistics"
         }
     },
     "pdf_viewer": {

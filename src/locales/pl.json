@@ -17,7 +17,9 @@
             "manage_documents_preview": "Tryb Podglądu Dokumentu",
             "manage_documents_edit": "Edycja Dokumentu",
             "manage_documents_users": "Przypisywanie Użytkowników",
-            "statistics": "Statystyki"
+            "statistics": "Statystyki",
+            "manage_documents_statistics": "Statystyki Dokumentów"
+
         }
     },
     "errors": {
@@ -39,6 +41,9 @@
         },
         "chart_loader": {
             "title": "Ładowanie danych wykresów"
+        },
+        "stats_loader": {
+            "title": "Ładowanie statystyk"
         }
     },
     "views": {
@@ -210,6 +215,9 @@
         },
         "user_statistics": {
             "title": "Statystyki"
+        },
+        "manage_statistics": {
+            "title": "Statystyki Dokumentów"
         }
     },
     "pdf_viewer": {

@@ -45,7 +45,7 @@ onMounted(async () => {
     <div
       class="flex grid grid-cols-auto md:grid-cols-2 xl:grid-cols-3 my-4 mx-10 mt-16"
     >
-      <WelcomeCard cardLink="/statistics" v-if="!state.isError">
+      <WelcomeCard cardLink="documents/statistics" v-if="!state.isError">
         <h2 class="flex items-center text-3xl font-light">
           <DocumentChartBarIcon class="h-8 w-8 me-4" />
           {{ $t('views.home.cards.statistics.title') }}

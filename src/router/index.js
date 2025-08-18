@@ -14,6 +14,7 @@ import ManageUsersView from '@/views/manage/UsersView.vue'
 import SettingsView from '@/views/SettingsView.vue'
 import HistoryView from '@/views/HistoryView.vue'
 import StatisticsView from '@/views/StatisticsView.vue'
+import ManageStatisticsView from '@/views/manage/ManageStatisticsView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -54,6 +55,12 @@ const router = createRouter({
       meta: { requiresAuth: true, requiresPermission: 'manage-documents' },
     },
     {
+      path: '/manage/documents/statistics',
+      name: 'manage_documents_statistics',
+      component: ManageStatisticsView,
+      meta: { requiresAuth: true, requiresPermission: 'manage-documents' },
+    },
+    {
       path: '/manage/documents/create',
       name: 'manage_documents_create',
       component: CreateDocumentView,
@@ -84,6 +91,12 @@ const router = createRouter({
       meta: { requiresAuth: true },
     },
     {
+      path: '/documents/statistics',
+      name: 'statistics',
+      component: StatisticsView,
+      meta: { requiresAuth: true },
+    },
+    {
       path: '/documents/:uuid',
       name: 'document_preview',
       component: PreviewView,
@@ -93,12 +106,6 @@ const router = createRouter({
       path: '/settings',
       name: 'settings',
       component: SettingsView,
-      meta: { requiresAuth: true },
-    },
-    {
-      path: '/statistics',
-      name: 'statistics',
-      component: StatisticsView,
       meta: { requiresAuth: true },
     },
   ],

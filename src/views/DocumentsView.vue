@@ -33,10 +33,14 @@ onMounted(async () => {
 <template>
   <div class="p-10">
     <h1 class="text-5xl font-extralight">{{ $t('views.documents.title') }}</h1>
-    <div class="mt-5">
+    <div class="mt-5 flex flex-col lg:flex-row gap-5 w-fit">
       <AppLink :to="'/documents/history'">
         <ClockIcon class="h-5 me-2" />
         {{ $t('views.home.cards.history.title') }}
+      </AppLink>
+      <AppLink :to="'/documents/statistics'">
+        <ClockIcon class="h-5 me-2" />
+        {{ $t('views.home.cards.statistics.title') }}
       </AppLink>
     </div>
     <div class="mt-5 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-5">
