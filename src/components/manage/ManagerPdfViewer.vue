@@ -21,6 +21,8 @@ const declaration = ref('')
 let pdf = null
 let canvas = null
 let isError = ref(false)
+const isRead = ref(false)
+const confirmButtonDisabled = ref(false)
 
 onMounted(async () => {
   try {
