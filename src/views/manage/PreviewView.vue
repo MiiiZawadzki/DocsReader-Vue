@@ -8,7 +8,7 @@ import DocumentStatus from '@/components/DocumentStatus.vue'
 import LoadingScreen from '@/components/LoadingScreen.vue'
 import ErrorScreen from '@/components/ErrorScreen.vue'
 import ManagerPdfViewer from '@/components/manage/ManagerPdfViewer.vue'
-import PreviewModeBar from '@/components/manage/PreviewModeBar.vue'
+import Bar from '@/components/manage/Bar.vue'
 
 const route = useRoute()
 const documentId = route.params.uuid
@@ -46,7 +46,11 @@ onMounted(async () => {
 
 <template>
   <div class="p-10">
-    <PreviewModeBar :uuid="state.document.id" />
+    <Bar
+      :title="$t('views.manage_documents.preview.title')"
+      :uuid="state.document.id"
+      active="manage_documents_preview"
+    />
     <div
       class="flex flex-col xl:flex-row xl:items-center items-start xl:justify-between"
     >

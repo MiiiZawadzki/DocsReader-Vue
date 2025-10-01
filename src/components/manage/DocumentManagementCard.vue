@@ -55,7 +55,12 @@ const props = defineProps({
         >
           <UserPlusIcon class="h-6" />
         </DocumentActionButton>
-        <DocumentActionButton :url="{}">
+        <DocumentActionButton
+          :url="{
+            name: 'manage_documents_document_statistics',
+            params: { uuid: document.id },
+          }"
+        >
           <ChartPieIcon class="h-6" />
         </DocumentActionButton>
         <DocumentActionButton :url="{}">

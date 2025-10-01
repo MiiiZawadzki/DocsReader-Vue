@@ -4,11 +4,11 @@ import { useRoute } from 'vue-router'
 import axios from 'axios'
 import LoadingScreen from '@/components/LoadingScreen.vue'
 import ErrorScreen from '@/components/ErrorScreen.vue'
-import UsersBar from '@/components/manage/UsersBar.vue'
 import SearchButton from '@/components/SearchButton.vue'
 import { ArrowDownIcon, ArrowUpIcon } from '@heroicons/vue/24/outline'
 import UsersList from '@/components/manage/UsersList.vue'
 import EmptyDataScreen from '@/components/EmptyDataScreen.vue'
+import Bar from '@/components/manage/Bar.vue'
 
 const route = useRoute()
 const documentId = route.params.uuid
@@ -45,7 +45,11 @@ const updateUserAssignment = async () => {
 
 <template>
   <div class="p-10">
-    <UsersBar :uuid="documentId" />
+    <Bar
+      :title="$t('views.manage_documents.users.title')"
+      :uuid="documentId"
+      active="manage_documents_users"
+    />
 
     <div class="mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-5">
       <div class="flex col-span-1 md:col-span-2 xl:col-span-1">

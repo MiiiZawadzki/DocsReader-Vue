@@ -4,8 +4,8 @@ import { useRoute } from 'vue-router'
 import axios from 'axios'
 import LoadingScreen from '@/components/LoadingScreen.vue'
 import ErrorScreen from '@/components/ErrorScreen.vue'
-import EditBar from '@/components/manage/EditBar.vue'
 import EditDocumentForm from '@/components/manage/EditDocumentForm.vue'
+import Bar from '@/components/manage/Bar.vue'
 
 const route = useRoute()
 const documentId = route.params.uuid
@@ -45,7 +45,11 @@ onMounted(async () => {
 
 <template>
   <div class="p-10">
-    <EditBar :uuid="documentId" />
+    <Bar
+      :title="$t('views.manage_documents.edit.title')"
+      :uuid="documentId"
+      active="manage_documents_edit"
+    />
     <LoadingScreen v-if="state.isLoading" />
     <EditDocumentForm v-else :document="state.document" />
     <ErrorScreen v-if="state.isError" />

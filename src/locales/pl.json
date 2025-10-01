@@ -18,8 +18,8 @@
             "manage_documents_edit": "Edycja Dokumentu",
             "manage_documents_users": "Przypisywanie Użytkowników",
             "statistics": "Statystyki",
-            "manage_documents_statistics": "Statystyki Dokumentów"
-
+            "manage_documents_statistics": "Statystyki Dokumentów",
+            "manage_documents_document_statistics": "Statystyki Dokumentu"
         }
     },
     "errors": {
@@ -218,6 +218,9 @@
         },
         "manage_statistics": {
             "title": "Statystyki Dokumentów"
+        },
+        "manage_documents_document_statistics": {
+            "title": "Statystyki Dokumentu"
         }
     },
     "pdf_viewer": {

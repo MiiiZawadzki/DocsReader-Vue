@@ -19,7 +19,8 @@
             "manage_documents_edit": "Document Edit",
             "manage_documents_users": "Users Assignment",
             "statistics": "Statistics",
-            "manage_documents_statistics": "Document Statistics"
+            "manage_documents_statistics": "Document Statistics",
+            "manage_documents_document_statistics": "Document Statistics"
         }
     },
     "errors": {
@@ -218,6 +219,9 @@
         },
         "manage_statistics": {
             "title": "Documents Statistics"
+        },
+        "manage_documents_document_statistics": {
+            "title": "Document Statistics"
         }
     },
     "pdf_viewer": {

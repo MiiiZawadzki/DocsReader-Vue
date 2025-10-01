@@ -21,10 +21,19 @@ const props = defineProps({
     required: true,
     default: '',
   },
+  isDecimal: {
+    type: Boolean,
+    required: false,
+    default: false,
+  },
 })
 
 const count = useMotionValue(0)
-const rounded = useTransform(() => Math.round(count.get()))
+const rounded = useTransform(() =>
+  props.isDecimal
+    ? Math.round((count.get() + Number.EPSILON) * 100) / 100
+    : Math.round(count.get())
+)
 
 let controls
 
