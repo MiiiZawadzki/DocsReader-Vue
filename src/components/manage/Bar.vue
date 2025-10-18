@@ -4,6 +4,7 @@ import {
   ChartPieIcon,
   EyeIcon,
   PencilIcon,
+  TrashIcon,
   UserPlusIcon,
 } from '@heroicons/vue/24/outline'
 import PreviewActionButton from './PreviewActionButton.vue'
@@ -70,6 +71,16 @@ defineProps({
       >
         <ChartPieIcon class="p-0 m-0 w-h h-5 me-1" />
         <p>{{ $t('views.manage_documents.statistics_button') }}</p>
+      </PreviewActionButton>
+      <PreviewActionButton
+        :url="{
+          name: 'manage_documents_document_delete',
+          params: { uuid: uuid },
+        }"
+        :is-active="active === 'manage_documents_document_delete'"
+      >
+        <TrashIcon class="p-0 m-0 w-h h-5 me-1" />
+        <p>{{ $t('views.manage_documents.delete_button') }}</p>
       </PreviewActionButton>
     </div>
   </div>

@@ -19,7 +19,8 @@
             "manage_documents_users": "Przypisywanie Użytkowników",
             "statistics": "Statystyki",
             "manage_documents_statistics": "Statystyki Dokumentów",
-            "manage_documents_document_statistics": "Statystyki Dokumentu"
+            "manage_documents_document_statistics": "Statystyki Dokumentu",
+            "manage_documents_document_delete": "Usuń Dokument"
         }
     },
     "errors": {
@@ -111,6 +112,7 @@
             "edit_button": "Edytuj",
             "preview_button": "Podgląd",
             "users_button": "Użytkownicy",
+            "delete_button": "Usuń",
             "create": {
                 "title": "Utwórz Dokument",
                 "fields": {
@@ -221,6 +223,14 @@
         },
         "manage_documents_document_statistics": {
             "title": "Statystyki Dokumentu"
+        },
+        "manage_documents_document_delete": {
+            "title": "Usuń dokument",
+            "delete": "Usuń dokument",
+            "page_info": "Aby usunąć ten dokument, kliknij przycisk poniżej",
+            "page_warning": "Uwaga: Ta operacja jest nieodwracalna!",
+            "success_title": "Dokument został pomyślnie usunięty",
+            "success_description": "Zostaniesz przekierowany do listy dokumentów za {seconds} sekund"
         }
     },
     "pdf_viewer": {

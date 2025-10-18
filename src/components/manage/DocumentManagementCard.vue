@@ -63,7 +63,12 @@ const props = defineProps({
         >
           <ChartPieIcon class="h-6" />
         </DocumentActionButton>
-        <DocumentActionButton :url="{}">
+        <DocumentActionButton
+          :url="{
+            name: 'manage_documents_document_delete',
+            params: { uuid: document.id },
+          }"
+        >
           <TrashIcon class="h-6" />
         </DocumentActionButton>
       </div>

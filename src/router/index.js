@@ -16,6 +16,7 @@ import HistoryView from '@/views/HistoryView.vue'
 import StatisticsView from '@/views/StatisticsView.vue'
 import ManageStatisticsView from '@/views/manage/ManageStatisticsView.vue'
 import ManageDocumentStatisticsView from '@/views/manage/ManageDocumentStatisticsView.vue'
+import DeleteView from '@/views/manage/DeleteView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -89,6 +90,12 @@ const router = createRouter({
       path: '/manage/documents/:uuid/statistics',
       name: 'manage_documents_document_statistics',
       component: ManageDocumentStatisticsView,
+      meta: { requiresAuth: true, requiresPermission: 'manage-documents' },
+    },
+    {
+      path: '/manage/documents/:uuid/delete',
+      name: 'manage_documents_document_delete',
+      component: DeleteView,
       meta: { requiresAuth: true, requiresPermission: 'manage-documents' },
     },
     {

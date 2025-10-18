@@ -20,7 +20,8 @@
             "manage_documents_users": "Users Assignment",
             "statistics": "Statistics",
             "manage_documents_statistics": "Document Statistics",
-            "manage_documents_document_statistics": "Document Statistics"
+            "manage_documents_document_statistics": "Document Statistics",
+            "manage_documents_document_delete": "Delete Document"
         }
     },
     "errors": {
@@ -112,6 +113,7 @@
             "edit_button": "Edit",
             "preview_button": "Preview",
             "users_button": "Users",
+            "delete_button": "Delete",
             "create": {
                 "title": "Create Document",
                 "fields": {
@@ -222,6 +224,14 @@
         },
         "manage_documents_document_statistics": {
             "title": "Document Statistics"
+        },
+        "manage_documents_document_delete": {
+            "title": "Delete Document",
+            "delete": "Delete document",
+            "page_info": "To delete this document, please click the button below",
+            "page_warning": "Warning: This action is permanent and cannot be undone!",
+            "success_title": "Document was successfully deleted",
+            "success_description": " You will be redirected to the documents list in {seconds} seconds"
         }
     },
     "pdf_viewer": {
