@@ -9,6 +9,8 @@ const setLocale = function (event) {
 
   if (availableLocales.includes(selectedLocale)) {
     localStorage.setItem('app-locale', selectedLocale)
+
+    window.location.reload()
   }
 }
 </script>
