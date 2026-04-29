@@ -4,6 +4,7 @@ import * as d3 from 'd3'
 import axios from 'axios'
 import ChartLoader from './ChartLoader.vue'
 import ChartErrorScreen from './ChartErrorScreen.vue'
+import ChartEmptyScreen from './ChartEmptyScreen.vue'
 
 const props = defineProps({
   url: {
@@ -58,8 +59,12 @@ const colorScale = d3
   .scaleOrdinal()
   .range(['#DC6ACF', '#745C97', '#39375B', '#F5B0CB', '#C4BBB8', '#88D18A'])
 
+const total = computed(() =>
+  state.stats.reduce((sum, d) => sum + (Number(d?.value) || 0), 0),
+)
+
 const arcs = computed(() => {
-  if (!state.stats.length || width.value === 0) {
+  if (!state.stats.length || width.value === 0 || total.value === 0) {
     return []
   }
 
@@ -98,6 +103,7 @@ const viewBox = computed(() => `0 0 ${width.value} ${height.value}`)
 <template>
   <ChartLoader v-if="state.isLoading" />
   <ChartErrorScreen v-else-if="state.isError" />
+  <ChartEmptyScreen v-else-if="total === 0" />
   <div class="pie-chart-container" ref="chartContainer" v-else>
     <svg :viewBox="viewBox" preserveAspectRatio="xMidYMid meet">
       <g :transform="`translate(${width / 2}, ${height / 2})`">

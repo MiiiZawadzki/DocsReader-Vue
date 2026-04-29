@@ -36,6 +36,10 @@
             "subtitle": "Spróbuj odświeżyć stronę lub spróbuj później",
             "reloadButtonText": "Odśwież Stronę"
         },
+        "chartEmpty": {
+            "title": "Brak danych do wykresu",
+            "subtitle": "Nie ma jeszcze nic do pokazania — dane pojawią się, gdy zostanie zarejestrowana aktywność."
+        },
         "loading": {
             "title": "Ładowanie danych",
             "subtitle": "W zależności od ilości danych może to chwilę potrwać"

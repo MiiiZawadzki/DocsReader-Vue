@@ -37,6 +37,10 @@
             "subtitle": "Please try reload page or try again later",
             "reloadButtonText": "Reload Page"
         },
+        "chartEmpty": {
+            "title": "No chart data yet",
+            "subtitle": "There's nothing to visualize here — data will appear once activity is recorded."
+        },
         "loading": {
             "title": "Loading data",
             "subtitle": "Depending on the amount of data, this may take a while."
