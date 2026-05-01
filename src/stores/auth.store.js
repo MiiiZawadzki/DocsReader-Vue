@@ -6,6 +6,7 @@ import { i18n } from '@/utils/i18n';
 export const useAuthStore = defineStore('auth', {
     state: () => ({
         user: {
+            'id': null,
             'name': '',
             'email': '',
             'permissions': []

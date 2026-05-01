@@ -6,6 +6,7 @@ import {
   ExclamationCircleIcon,
 } from '@heroicons/vue/24/outline'
 import WelcomeCard from '@/components/WelcomeCard.vue'
+import UserAvatar from '@/components/UserAvatar.vue'
 import { useAuthStore } from '@/stores/auth.store'
 import { reactive, onMounted } from 'vue'
 import axios from 'axios'
@@ -36,6 +37,13 @@ onMounted(async () => {
 
 <template>
   <div class="flex col flex-col justify-center items-center mt-24">
+    <UserAvatar
+      v-if="authStore.user?.id"
+      :userId="authStore.user.id"
+      :size="72"
+      :alt="authStore.user.name"
+      class="mb-4"
+    />
     <div>
       <h1 class="text-5xl font-thin">
         {{ $t('views.home.message', { name: authStore.user.name }) }}

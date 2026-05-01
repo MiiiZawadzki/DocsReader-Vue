@@ -1,6 +1,7 @@
 <script setup>
-import { MinusIcon, PlusIcon, UserIcon } from '@heroicons/vue/24/outline'
+import { MinusIcon, PlusIcon } from '@heroicons/vue/24/outline'
 import axios from 'axios'
+import UserAvatar from '@/components/UserAvatar.vue'
 
 const props = defineProps({
   users: Object,
@@ -39,7 +40,7 @@ const checkUser = (user) => {
       >
         <div class="flex items-center gap-2">
           <input type="checkbox" v-model="user.check" @click.stop />
-          <UserIcon class="h-5 w-5 text-gray-700" />
+          <UserAvatar :userId="user.id" :size="28" :alt="user.name" />
           <span class="text-gray-700">{{ user.name }}</span>
         </div>
         <button

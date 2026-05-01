@@ -21,7 +21,7 @@ const props = defineProps({
       />
     </div>
     <div class="flex flex-row mb-2 gap-2">
-      <UserTag :user="document.userTag" />
+      <UserTag :user="document.userTag" :userId="document.authorId" />
       <DateTag :date="document.dateTag" />
     </div>
     <hr />

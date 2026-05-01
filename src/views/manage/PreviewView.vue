@@ -66,7 +66,7 @@ onMounted(async () => {
     </div>
     <hr class="my-3" />
     <div class="flex flex-row mb-2 gap-2">
-      <UserTag :user="state.document.userTag" />
+      <UserTag :user="state.document.userTag" :userId="state.document.authorId" />
       <DateTag :date="state.document.dateTag" />
     </div>
     <hr class="my-3" />
