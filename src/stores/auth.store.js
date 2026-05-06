@@ -2,6 +2,7 @@ import { defineStore } from 'pinia';
 import router from '@/router';
 import axios from 'axios';
 import { i18n } from '@/utils/i18n';
+import { createEcho, destroyEcho } from '@/echo';
 
 export const useAuthStore = defineStore('auth', {
     state: () => ({
@@ -24,6 +25,7 @@ export const useAuthStore = defineStore('auth', {
                 if (response.data.user) {
                     this.user = response.data.user;
                     this.isAuthenticated = true;
+                    createEcho();
                     router.push('/home');
                 }
 
@@ -62,10 +64,11 @@ export const useAuthStore = defineStore('auth', {
         },
         async logout() {
             const response = await axios.post('/api/logout');
+            destroyEcho();
             this.user = null;
             this.isAuthenticated = false;
             this.flash = response.data.message;
-            
+
             router.push('/login');
         },
         clearErrors() {
