@@ -5,9 +5,10 @@ import ErrorScreen from '@/components/ErrorScreen.vue'
 import LoadingScreen from '@/components/LoadingScreen.vue'
 import PieChart from '@/components/PieChart.vue'
 import axios from 'axios'
-import { onMounted, reactive } from 'vue'
+import { onMounted, onBeforeUnmount, reactive } from 'vue'
 import StatsArea from '@/components/StatsArea.vue'
 import Bar from '@/components/manage/Bar.vue'
+import { echo } from '@/echo'
 
 const route = useRoute()
 const documentId = route.params.uuid
@@ -17,23 +18,46 @@ const state = reactive({
   stats: [],
   isLoading: true,
   isError: false,
+  // Bumped on every read event. Folded into child :keys so StatsArea / PieChart
+  // remount and re-fetch their numbers — they only fetch on mount.
+  refreshToken: 0,
 })
+
+async function refresh() {
+  const [statsData, chartsData] = await Promise.all([
+    axios.get(`/api/statistics/manage/document/${documentId}/stats`),
+    axios.get(`/api/statistics/manage/document/${documentId}/charts`),
+  ])
+  state.stats = statsData.data
+  state.charts = chartsData.data
+  state.refreshToken += 1
+}
 
 onMounted(async () => {
   try {
-    const statsData = await axios.get(
-      `/api/statistics/manage/document/${documentId}/stats`
-    )
-    state.stats = statsData.data
-    const chartsData = await axios.get(
-      `/api/statistics/manage/document/${documentId}/charts`
-    )
-    state.charts = chartsData.data
+    await refresh()
   } catch (error) {
     state.isError = true
     console.error('Error fetching stats data', error)
   } finally {
     state.isLoading = false
+  }
+})
+
+const channelName = `history.documents.${documentId}`
+const echoInstance = echo()
+
+if (echoInstance) {
+  echoInstance.private(channelName).listen('.document.read', () => {
+    refresh().catch((err) =>
+      console.error('Failed to refresh stats after read event', err)
+    )
+  })
+}
+
+onBeforeUnmount(() => {
+  if (echoInstance) {
+    echoInstance.leave(channelName)
   }
 })
 </script>
@@ -53,7 +77,7 @@ onMounted(async () => {
         <StatsArea
           v-if="!state.isLoading && !state.isError"
           v-for="stat in state.stats"
-          :key="stat.name"
+          :key="`${stat.name}-${state.refreshToken}`"
           :name="stat.name"
           :description="stat.description"
           :url="stat.url"
@@ -64,7 +88,7 @@ onMounted(async () => {
         <ChartArea
           v-if="!state.isLoading && !state.isError"
           v-for="chart in state.charts"
-          :key="chart.name"
+          :key="`${chart.name}-${state.refreshToken}`"
           :name="chart.name"
           :description="chart.description"
         >

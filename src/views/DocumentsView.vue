@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, onMounted } from 'vue'
+import { reactive, onMounted, onBeforeUnmount } from 'vue'
 import axios from 'axios'
 
 import ListFilter from '@/components/ListFilter.vue'
@@ -10,14 +10,15 @@ import LoadingScreen from '@/components/LoadingScreen.vue'
 import ErrorScreen from '@/components/ErrorScreen.vue'
 import { ClockIcon } from '@heroicons/vue/24/outline'
 import AppLink from '@/components/AppLink.vue'
+import { onDocumentAssignmentChanged } from '@/composables/useGlobalRealtime'
 
 const state = reactive({
-  documents: {},
+  documents: [],
   isLoading: true,
   isError: false,
 })
 
-onMounted(async () => {
+async function fetchDocuments() {
   try {
     const response = await axios.get(`/api/documents`)
     state.documents = response.data.documents
@@ -27,7 +28,19 @@ onMounted(async () => {
   } finally {
     state.isLoading = false
   }
+}
+
+onMounted(fetchDocuments)
+
+const unsubscribe = onDocumentAssignmentChanged((payload) => {
+  if (payload.assigned) {
+    fetchDocuments()
+  } else if (Array.isArray(state.documents)) {
+    state.documents = state.documents.filter((d) => d.id !== payload.documentUuid)
+  }
 })
+
+onBeforeUnmount(unsubscribe)
 </script>
 
 <template>
