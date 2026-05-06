@@ -13,9 +13,11 @@
     "@heroicons/vue": "^2.1.5",
     "axios": "^1.7.9",
     "d3": "^7.9.0",
+    "laravel-echo": "^1.16.1",
     "motion-v": "^1.7.0",
     "pdfjs-dist": "^4.8.69",
     "pinia": "^2.2.4",
+    "pusher-js": "^8.4.0-rc2",
     "vue": "^3.5.12",
     "vue-i18n": "^10.0.4",
     "vue-router": "^4.4.5"

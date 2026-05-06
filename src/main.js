@@ -5,6 +5,7 @@ import { createPinia } from 'pinia'
 import i18nInstance from './utils/i18n.js'
 import axios from 'axios'
 import { useAuthStore } from './stores/auth.store'
+import { createEcho } from './echo'
 
 import App from './App.vue'
 import router from './router'
@@ -21,6 +22,9 @@ app.use(i18nInstance)
 app.use(createPinia())
 const authStore = useAuthStore()
 await authStore.user()
+if (authStore.isAuthenticated) {
+  createEcho()
+}
 app.use(router)
 app.use(vCan)
 
