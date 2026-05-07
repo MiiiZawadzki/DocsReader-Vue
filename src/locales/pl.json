@@ -81,13 +81,20 @@
         },
         "home": {
             "message": "Witaj, {name}",
+            "greeting": {
+                "morning": "Dzień dobry, {name}",
+                "afternoon": "Miłego popołudnia, {name}",
+                "evening": "Dobry wieczór, {name}"
+            },
             "cards": {
                 "statistics": {
                     "title": "Statystyki",
                     "total": "Dokumenty łącznie:",
                     "total_description": "Całkowita liczba dokumentów, do których zostałeś przypisany.",
                     "read": "Dokumenty przeczytane:",
-                    "read_description": "Całkowita liczba przeczytanych przez Ciebie dokumentów."
+                    "read_description": "Całkowita liczba przeczytanych przez Ciebie dokumentów.",
+                    "of_total": "z {total} dokumentów",
+                    "read_label": "Przeczytane"
                 },
                 "documents": {
                     "title": "Dokumenty",

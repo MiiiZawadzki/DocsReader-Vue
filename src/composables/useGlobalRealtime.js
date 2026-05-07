@@ -4,12 +4,19 @@ import { useToasts } from '@/composables/useToasts'
 import { echo } from '@/echo'
 
 const ASSIGNMENT_EVENT = '.document.assignment.changed'
+const READ_EVENT = '.document.read'
 
 const listeners = new Set()
+const readListeners = new Set()
 
 export function onDocumentAssignmentChanged(handler) {
   listeners.add(handler)
   return () => listeners.delete(handler)
+}
+
+export function onDocumentRead(handler) {
+  readListeners.add(handler)
+  return () => readListeners.delete(handler)
 }
 
 /**
@@ -42,6 +49,15 @@ export function useGlobalRealtime() {
             handler(payload)
           } catch (err) {
             console.error('Realtime listener failed', err)
+          }
+        })
+      })
+      .listen(READ_EVENT, (payload) => {
+        readListeners.forEach((handler) => {
+          try {
+            handler(payload)
+          } catch (err) {
+            console.error('Realtime read listener failed', err)
           }
         })
       })

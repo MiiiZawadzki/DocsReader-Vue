@@ -24,12 +24,14 @@ const showHeader = computed(() => !route.meta.guestPage)
     <div v-if="showHeader" class="flex flex-col flex-1 overflow-y-auto">
       <ResponsiveMenu />
 
-      <div class="min-w-full h-screen">
+      <div class="flex flex-col min-w-full h-screen">
         <div class="hidden items-center justify-end md:flex">
           <LocaleChanger />
           <LogoutButton />
         </div>
-        <RouterView />
+        <div class="flex-1 min-h-0">
+          <RouterView />
+        </div>
       </div>
     </div>
     <div v-else class="min-w-full">

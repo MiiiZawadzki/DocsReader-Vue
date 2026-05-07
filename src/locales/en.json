@@ -82,13 +82,20 @@
         },
         "home": {
             "message": "Welcome, {name}",
+            "greeting": {
+                "morning": "Good morning, {name}",
+                "afternoon": "Good afternoon, {name}",
+                "evening": "Good evening, {name}"
+            },
             "cards": {
                 "statistics": {
                     "title": "Statistics",
                     "total": "Total Documents:",
                     "total_description": "Total number of documents you have been assigned to.",
                     "read": "Read Documents:",
-                    "read_description": "Total number of documents you have read. "
+                    "read_description": "Total number of documents you have read. ",
+                    "of_total": "of {total} documents",
+                    "read_label": "Read"
                 },
                 "documents": {
                     "title": "Documents",

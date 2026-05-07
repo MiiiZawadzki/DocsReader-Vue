@@ -1,15 +1,12 @@
 <script setup>
-import {
-  NewspaperIcon,
-  DocumentChartBarIcon,
-  ClockIcon,
-  ExclamationCircleIcon,
-} from '@heroicons/vue/24/outline'
-import WelcomeCard from '@/components/WelcomeCard.vue'
-import UserAvatar from '@/components/UserAvatar.vue'
-import { useAuthStore } from '@/stores/auth.store'
-import { reactive, onMounted } from 'vue'
 import axios from 'axios'
+import { reactive, onMounted, onBeforeUnmount } from 'vue'
+import { NewspaperIcon, ClockIcon } from '@heroicons/vue/24/outline'
+import { useAuthStore } from '@/stores/auth.store'
+import { onDocumentRead } from '@/composables/useGlobalRealtime'
+import GreetingHeader from '@/components/home/GreetingHeader.vue'
+import HomeStatsCard from '@/components/home/HomeStatsCard.vue'
+import ActionCard from '@/components/home/ActionCard.vue'
 
 const authStore = useAuthStore()
 
@@ -22,6 +19,8 @@ const state = reactive({
   isError: false,
 })
 
+let unsubscribeRead = () => {}
+
 onMounted(async () => {
   try {
     const response = await axios.get(`/api/home`)
@@ -32,93 +31,113 @@ onMounted(async () => {
   } finally {
     state.isLoading = false
   }
+
+  unsubscribeRead = onDocumentRead(() => {
+    if (state.isError) return
+    const next = state.stats.read + 1
+    state.stats.read =
+      state.stats.total > 0 ? Math.min(next, state.stats.total) : next
+  })
 })
+
+onBeforeUnmount(() => unsubscribeRead())
 </script>
 
 <template>
-  <div class="flex col flex-col justify-center items-center mt-24">
-    <UserAvatar
-      v-if="authStore.user?.id"
-      :userId="authStore.user.id"
-      :size="72"
-      :alt="authStore.user.name"
-      class="mb-4"
+  <div class="home-bg h-full p-10 pt-16">
+    <GreetingHeader
+      :name="authStore.user?.name"
+      :userId="authStore.user?.id"
     />
-    <div>
-      <h1 class="text-5xl font-thin">
-        {{ $t('views.home.message', { name: authStore.user.name }) }}
-      </h1>
-    </div>
 
-    <div
-      class="flex grid grid-cols-auto md:grid-cols-2 xl:grid-cols-3 my-4 mx-10 mt-16"
-    >
-      <WelcomeCard cardLink="documents/statistics" v-if="!state.isError">
-        <h2 class="flex items-center text-3xl font-light">
-          <DocumentChartBarIcon class="h-8 w-8 me-4" />
-          {{ $t('views.home.cards.statistics.title') }}
-        </h2>
-        <div class="mt-4">
-          <div class="flex flex-row items-center gap-2">
-            <h2 class="flex items-center text-xl font-light">
-              {{ $t('views.home.cards.statistics.total') }}
-            </h2>
-
-            <div
-              v-if="state.isLoading"
-              class="flex rounded w-10 h-6 bg-gray-400 animate-pulse"
-            ></div>
-            <div v-else>
-              <h2 class="text-xl">{{ state.stats.total }}</h2>
-            </div>
-          </div>
-          <small class="text-neutral-600 text-xs">
-            {{ $t('views.home.cards.statistics.total_description') }}
-          </small>
-          <div class="flex flex-row items-center gap-2 mt-3">
-            <h2 class="flex items-center text-xl font-light">
-              {{ $t('views.home.cards.statistics.read') }}
-            </h2>
-            <div
-              v-if="state.isLoading"
-              class="flex rounded w-10 h-6 bg-gray-400 animate-pulse"
-            ></div>
-            <div v-else>
-              <h2 class="text-xl">{{ state.stats.read }}</h2>
-            </div>
-          </div>
-          <small class="text-neutral-600 text-xs">
-            {{ $t('views.home.cards.statistics.read_description') }}
-          </small>
-        </div>
-      </WelcomeCard>
-      <WelcomeCard v-else>
-        <h1 class="text-2xl flex justify-center text-red-800">
-          <ExclamationCircleIcon class="h-8 flex me-2" />
-          {{ $t('screens.error.title') }}
-        </h1>
-        <p class="text-gray-700 mt-4">
-          {{ $t('screens.error.subtitle') }}
-        </p>
-      </WelcomeCard>
-      <WelcomeCard cardLink="/documents">
-        <h2 class="flex items-center text-3xl font-light">
-          <NewspaperIcon class="h-8 w-8 me-4" />
-          {{ $t('views.home.cards.documents.title') }}
-        </h2>
-        <p class="mt-4">
-          {{ $t('views.home.cards.documents.description') }}
-        </p>
-      </WelcomeCard>
-      <WelcomeCard cardLink="/documents/history">
-        <h2 class="flex items-center text-3xl font-light">
-          <ClockIcon class="h-8 w-8 me-4" />
-          {{ $t('views.home.cards.history.title') }}
-        </h2>
-        <p class="mt-4">
-          {{ $t('views.home.cards.history.description') }}
-        </p>
-      </WelcomeCard>
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+      <HomeStatsCard
+        :total="state.stats.total"
+        :read="state.stats.read"
+        :is-loading="state.isLoading"
+        :is-error="state.isError"
+        class="md:col-span-2 xl:col-span-1 home-fade-in"
+        style="--delay: 0ms"
+      />
+      <ActionCard
+        to="/documents"
+        :title="$t('views.home.cards.documents.title')"
+        :description="$t('views.home.cards.documents.description')"
+        class="home-fade-in"
+        style="--delay: 80ms"
+      >
+        <template #icon>
+          <NewspaperIcon class="h-6 w-6" />
+        </template>
+      </ActionCard>
+      <ActionCard
+        to="/documents/history"
+        :title="$t('views.home.cards.history.title')"
+        :description="$t('views.home.cards.history.description')"
+        class="home-fade-in"
+        style="--delay: 160ms"
+      >
+        <template #icon>
+          <ClockIcon class="h-6 w-6" />
+        </template>
+      </ActionCard>
     </div>
   </div>
 </template>
+
+<style scoped>
+.home-bg {
+  --crosshair: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'><path d='M9 0v18M0 9h18' stroke='%230f172a' stroke-opacity='0.32' stroke-width='1'/></svg>");
+
+  background-image:
+    var(--crosshair),
+    var(--crosshair),
+    var(--crosshair),
+    var(--crosshair),
+    radial-gradient(
+      circle,
+      rgba(15, 23, 42, 0.1) 1px,
+      transparent 1px
+    );
+  background-repeat:
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    no-repeat,
+    repeat;
+  background-position:
+    24px 24px,
+    calc(100% - 24px) 24px,
+    24px calc(100% - 24px),
+    calc(100% - 24px) calc(100% - 24px),
+    0 0;
+  background-size:
+    18px 18px,
+    18px 18px,
+    18px 18px,
+    18px 18px,
+    24px 24px;
+}
+
+.home-fade-in {
+  animation: home-fade 0.45s ease-out both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes home-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-fade-in {
+    animation: none;
+  }
+}
+</style>
