@@ -76,7 +76,9 @@
             "demo": {
                 "recipients": "8 recipients",
                 "live": "Live",
-                "minutes_ago": "{n}m ago"
+                "minutes_ago": "{n}m ago",
+                "mark_read": "Mark read",
+                "mark_read_aria": "Mark another document as read"
             },
             "cta": {
                 "title": "Take the guesswork out of sharing documents.",

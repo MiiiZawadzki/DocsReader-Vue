@@ -1,6 +1,7 @@
 <script setup>
 import lines from '@/assets/lines.svg'
 import LocaleChanger from '@/components/LocaleChanger.vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import {
   ArrowRightStartOnRectangleIcon,
   ArrowRightIcon,
@@ -9,9 +10,40 @@ import {
   PaperAirplaneIcon,
   BoltIcon,
   ChartBarIcon,
+  CheckIcon,
 } from '@heroicons/vue/24/outline'
 
 const year = new Date().getFullYear()
+
+// Interactive demo: lets the visitor "mark a document as read" and watch
+// the count + progress bar tick up. Capped at total so the bar never overflows.
+const total = 30
+const readCount = ref(0)
+const percent = computed(() => Math.round((readCount.value / total) * 100))
+
+let initialInterval = null
+
+onMounted(() => {
+  // Tick from 0 up to a baseline of 12 right after the card finishes fading in.
+  setTimeout(() => {
+    initialInterval = setInterval(() => {
+      if (readCount.value < 12) {
+        readCount.value++
+      } else {
+        clearInterval(initialInterval)
+        initialInterval = null
+      }
+    }, 90)
+  }, 700)
+})
+
+onUnmounted(() => {
+  if (initialInterval) clearInterval(initialInterval)
+})
+
+const markRead = () => {
+  if (readCount.value < total) readCount.value++
+}
 </script>
 
 <template>
@@ -110,15 +142,24 @@ const year = new Date().getFullYear()
                   {{ $t('views.home.cards.statistics.title') }}
                 </h3>
               </div>
+              <button
+                type="button"
+                @click="markRead"
+                :disabled="readCount >= total"
+                :aria-label="$t('views.welcome.demo.mark_read_aria')"
+                :title="$t('views.welcome.demo.mark_read_aria')"
+                class="absolute top-5 right-5 inline-flex items-center gap-1 rounded-full bg-neutral-100 px-2.5 py-1 text-[11px] font-medium text-neutral-600 hover:bg-app-red/10 hover:text-app-red disabled:opacity-30 disabled:cursor-not-allowed transition-colors"
+              >
+                <CheckIcon class="h-3 w-3" />
+                <span>{{ $t('views.welcome.demo.mark_read') }}</span>
+              </button>
               <div class="mt-4 flex items-baseline gap-3">
                 <span
                   class="text-7xl font-extralight tabular-nums leading-none text-neutral-900"
-                  >12</span
+                  >{{ readCount }}</span
                 >
                 <span class="text-neutral-500">
-                  {{
-                    $t('views.home.cards.statistics.of_total', { total: 30 })
-                  }}
+                  {{ $t('views.home.cards.statistics.of_total', { total }) }}
                 </span>
               </div>
               <div class="mt-6">
@@ -126,15 +167,15 @@ const year = new Date().getFullYear()
                   class="h-2 w-full rounded-full bg-neutral-100 overflow-hidden"
                 >
                   <div
-                    class="h-full bg-app-red welcome-progress"
-                    style="width: 40%"
+                    class="h-full bg-app-red transition-all duration-500 ease-out"
+                    :style="{ width: percent + '%' }"
                   ></div>
                 </div>
                 <div class="mt-2 flex justify-between text-xs text-neutral-500">
                   <span>{{
                     $t('views.home.cards.statistics.read_label')
                   }}</span>
-                  <span>40%</span>
+                  <span class="tabular-nums">{{ percent }}%</span>
                 </div>
               </div>
             </div>
@@ -153,12 +194,10 @@ const year = new Date().getFullYear()
     </div>
 
     <!-- Features -->
-    <section
-      id="features"
-      class="px-8 md:px-16 xl:px-24 pt-24 pb-12 scroll-mt-12"
-    >
+    <section class="px-8 md:px-16 xl:px-24 pt-24 pb-12">
       <h2
-        class="text-3xl md:text-4xl font-extralight tracking-tight text-neutral-900 mb-12 max-w-2xl"
+        id="features"
+        class="text-3xl md:text-4xl font-extralight tracking-tight text-neutral-900 mb-12 max-w-2xl scroll-mt-12"
       >
         {{ $t('views.welcome.features_heading') }}
       </h2>
@@ -426,19 +465,6 @@ const year = new Date().getFullYear()
   animation: none;
 }
 
-.welcome-progress {
-  animation: welcome-progress 1.4s ease-out 0.7s both;
-}
-
-@keyframes welcome-progress {
-  from {
-    width: 0%;
-  }
-  to {
-    width: 40%;
-  }
-}
-
 .welcome-bounce {
   animation: welcome-bounce 1.8s ease-in-out 1.2s infinite;
 }
@@ -456,7 +482,6 @@ const year = new Date().getFullYear()
 @media (prefers-reduced-motion: reduce) {
   .welcome-fade-in,
   .welcome-float,
-  .welcome-progress,
   .welcome-bounce {
     animation: none;
   }

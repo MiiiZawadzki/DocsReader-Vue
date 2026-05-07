@@ -75,7 +75,9 @@
             "demo": {
                 "recipients": "8 odbiorców",
                 "live": "Na żywo",
-                "minutes_ago": "{n}m temu"
+                "minutes_ago": "{n}m temu",
+                "mark_read": "Oznacz",
+                "mark_read_aria": "Oznacz kolejny dokument jako przeczytany"
             },
             "cta": {
                 "title": "Koniec z niepewnością przy udostępnianiu dokumentów.",
