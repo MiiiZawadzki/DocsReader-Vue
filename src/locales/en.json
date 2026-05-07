@@ -54,9 +54,40 @@
     },
     "views": {
         "welcome": {
-            "app_description": "A document management application that allows sharing important content with users and tracking their engagement with the materials.",
+            "tagline": "Documents that get read.",
+            "app_description": "DocsReader is a document workflow tool for teams that need to make sure important materials actually reach the right people. Assign PDFs to specific recipients, watch read confirmations stream in live, and quantify engagement with built-in statistics — all in one place.",
             "details_button": "More details",
-            "sign_in": "Sign in"
+            "sign_in": "Sign in",
+            "features_heading": "What you'll get",
+            "features": {
+                "assign": {
+                    "title": "Assign & share",
+                    "description": "Hand off documents to specific people. Everyone sees what they are responsible for reading."
+                },
+                "track": {
+                    "title": "Live read tracking",
+                    "description": "See read receipts and assignment changes the moment they happen. Stay on top of who has and hasn't read without chasing anyone down."
+                },
+                "measure": {
+                    "title": "Engagement insights",
+                    "description": "Completion rates, per-document statistics, and team-wide trends — all on one dashboard."
+                }
+            },
+            "demo": {
+                "recipients": "8 recipients",
+                "live": "Live",
+                "minutes_ago": "{n}m ago"
+            },
+            "cta": {
+                "title": "Take the guesswork out of sharing documents.",
+                "subtitle": "Sign in to assign your first document and see read confirmations arrive the moment they happen."
+            },
+            "footer": {
+                "rights": "All rights reserved.",
+                "privacy": "Privacy",
+                "terms": "Terms",
+                "contact": "Contact"
+            }
         },
         "login": {
             "email": "Email",

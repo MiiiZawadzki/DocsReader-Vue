@@ -53,9 +53,40 @@
     },
     "views": {
         "welcome": {
-            "app_description": "Aplikacja do zarządzania dokumentami umożliwiająca udostępnianie użytkownikom istotnych treści i śledzenie ich interakcji z materiałami.",
+            "tagline": "Dokumenty, które zostają przeczytane.",
+            "app_description": "DocsReader to narzędzie do zarządzania dokumentami dla zespołów, które chcą mieć pewność, że ważne materiały docierają do właściwych osób. Przypisuj pliki PDF konkretnym odbiorcom, śledź potwierdzenia odczytu w czasie rzeczywistym i mierz zaangażowanie za pomocą wbudowanych statystyk — wszystko w jednym miejscu.",
             "details_button": "Zobacz więcej",
-            "sign_in": "Logowanie"
+            "sign_in": "Logowanie",
+            "features_heading": "Co dostaniesz",
+            "features": {
+                "assign": {
+                    "title": "Przypisuj i udostępniaj",
+                    "description": "Przekazuj dokumenty wybranym osobom. Każdy widzi, co powinien przeczytać."
+                },
+                "track": {
+                    "title": "Śledzenie odczytów na żywo",
+                    "description": "Zobacz potwierdzenia odczytu i zmiany przypisań w chwili, gdy się pojawiają. Wiedz, kto przeczytał, a kto nie — bez przypominania się komukolwiek."
+                },
+                "measure": {
+                    "title": "Analityka zaangażowania",
+                    "description": "Wskaźniki realizacji, statystyki dokumentów i trendy zespołowe — wszystko na jednym dashboardzie."
+                }
+            },
+            "demo": {
+                "recipients": "8 odbiorców",
+                "live": "Na żywo",
+                "minutes_ago": "{n}m temu"
+            },
+            "cta": {
+                "title": "Koniec z niepewnością przy udostępnianiu dokumentów.",
+                "subtitle": "Zaloguj się, aby przypisać pierwszy dokument i obserwować potwierdzenia odczytu na bieżąco."
+            },
+            "footer": {
+                "rights": "Wszelkie prawa zastrzeżone.",
+                "privacy": "Prywatność",
+                "terms": "Regulamin",
+                "contact": "Kontakt"
+            }
         },
         "login": {
             "email": "Email",

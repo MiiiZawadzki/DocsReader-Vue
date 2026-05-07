@@ -6,11 +6,22 @@ const authStore = useAuthStore()
 </script>
 
 <template>
-  <a
-    @click.prevent="authStore.logout()"
-    class="flex flex-row justify-center items-center text-neutral-200 md:text-neutral-800 md:w-fit h-fit border-neutral-500 cursor-pointer border-b-2 m-3 px-3 py-2 text-nowrap hover:bg-neutral-600 md:hover:bg-neutral-300"
+  <button
+    type="button"
+    @click="authStore.logout()"
+    class="group relative inline-flex items-center gap-1.5 cursor-pointer bg-transparent text-sm text-neutral-700 hover:text-app-red focus-within:text-app-red px-3 py-2 transition-colors focus:outline-none"
   >
-    <ArrowLeftStartOnRectangleIcon class="p-0 m-0 w-h h-5 me-1" />
-    <p>{{ $t('menu.items.logout') }}</p>
-  </a>
+    <ArrowLeftStartOnRectangleIcon
+      class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
+    />
+    <span>{{ $t('menu.items.logout') }}</span>
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-neutral-300"
+    ></span>
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-app-red origin-left scale-x-0 group-hover:scale-x-100 group-focus-within:scale-x-100 transition-transform duration-300 ease-out"
+    ></span>
+  </button>
 </template>

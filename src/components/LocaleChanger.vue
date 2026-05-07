@@ -17,25 +17,33 @@ const setLocale = function (event) {
 
 <template>
   <div
-    class="flex flex-row items-center md:w-fit h-fit m-3 md:mx-0 text-neutral-800"
+    class="group relative inline-flex items-center text-sm text-neutral-700 hover:text-app-red focus-within:text-app-red transition-colors"
   >
     <select
       v-model="$i18n.locale"
-      class="appearance-none w-full h-fit bg-neutral-100 hover:bg-neutral-300 border-b-2 border-neutral-500 px-3 py-2 pr-10 text-nowrap cursor-pointer"
+      aria-label="Select language"
+      class="appearance-none bg-transparent text-current cursor-pointer pl-3 pr-9 py-2 focus:outline-none"
       @change="setLocale($event)"
     >
       <option
         v-for="locale in $i18n.availableLocales"
         :key="`locale-${locale}`"
         :value="locale"
-        class="bg-white text-neutral-800 uppercase"
+        class="bg-white text-neutral-800"
       >
         {{ locale.toUpperCase() }}
       </option>
     </select>
-
-    <div class="" style="position: relative; right: 20px">
-      <ChevronDownIcon class="h-4 w-4" />
-    </div>
+    <ChevronDownIcon
+      class="absolute right-3 h-4 w-4 text-current pointer-events-none"
+    />
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-neutral-300"
+    ></span>
+    <span
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-app-red origin-left scale-x-0 group-hover:scale-x-100 group-focus-within:scale-x-100 transition-transform duration-300 ease-out"
+    ></span>
   </div>
 </template>

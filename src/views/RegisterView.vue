@@ -27,7 +27,9 @@ onMounted(async () => {
 </script>
 
 <template>
-  <div class="flex header bg-color justify-between thin-paper">
+  <div
+    class="flex header items-center justify-between gap-2 px-6 py-3 bg-color thin-paper"
+  >
     <BackButton to="/" />
     <LocaleChanger />
   </div>
