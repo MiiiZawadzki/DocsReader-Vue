@@ -236,13 +236,15 @@
         },
         "history": {
             "title": "Historia",
+            "subtitle": "Dokumenty, które już przejrzałeś",
+            "search_placeholder": "Szukaj w historii...",
             "filters": {
                 "title": "Nazwa",
                 "description": "Opis",
                 "uploaded_by": "Wgrany przez",
                 "date": "Data"
             },
-            "search_button": "Search"
+            "search_button": "Szukaj"
         },
         "settings": {
             "title": "Ustawienia",

@@ -237,6 +237,8 @@
         },
         "history": {
             "title": "History",
+            "subtitle": "Documents you've already reviewed",
+            "search_placeholder": "Search history...",
             "filters": {
                 "title": "Title",
                 "description": "Description",

@@ -11,21 +11,27 @@ import { useRouter } from 'vue-router'
 const props = defineProps({
   document: Object,
   featured: { type: Boolean, default: false },
+  clickable: { type: Boolean, default: true },
 })
 
 const router = useRouter()
 
 function goToDocument() {
+  if (!props.clickable) return
   router.push(`/documents/${props.document.id}`)
 }
 </script>
 
 <template>
-  <button
-    type="button"
+  <component
+    :is="clickable ? 'button' : 'div'"
+    :type="clickable ? 'button' : undefined"
     @click="goToDocument"
     :class="[
-      'group relative text-left w-full bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-app-red/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red overflow-hidden',
+      'group relative text-left w-full bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm overflow-hidden',
+      clickable
+        ? 'transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-app-red/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red'
+        : '',
       featured ? 'p-8' : 'p-5',
     ]"
   >
@@ -80,7 +86,8 @@ function goToDocument() {
       <!-- Title -->
       <h3
         :class="[
-          'font-medium text-neutral-900 group-hover:text-app-red transition-colors leading-snug',
+          'font-medium text-neutral-900 leading-snug',
+          clickable ? 'group-hover:text-app-red transition-colors' : '',
           featured ? 'text-2xl md:text-3xl' : 'text-lg',
         ]"
       >
@@ -128,5 +135,5 @@ function goToDocument() {
         {{ document.description }}
       </p>
     </div>
-  </button>
+  </component>
 </template>
