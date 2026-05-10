@@ -63,26 +63,23 @@ onUnmounted(() => {
 
 <template>
   <div
-    class="bg-gray-200 rounded-lg shadow-lg last:odd:col-span-full xl:last:odd:col-span-1"
+    class="bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm p-6 transition duration-200 hover:-translate-y-0.5 hover:shadow-md last:odd:col-span-full xl:last:odd:col-span-1"
   >
-    <div>
-      <div class="p-5">
-        <h3 class="text-xl">{{ name }}</h3>
-        <small class="text-gray-600">
-          {{ description }}
-        </small>
-      </div>
-      <div>
-        <StatsLoader v-if="state.isLoading" />
-        <ChartErrorScreen v-if="state.isError" />
-
-        <h3
-          class="px-5 pb-5 text-5xl w-full text-center"
-          v-if="!state.isLoading && !state.isError"
-        >
-          <pre><RowValue :value="rounded" /></pre>
-        </h3>
-      </div>
+    <p class="text-xs font-medium uppercase tracking-[0.15em] text-neutral-500">
+      {{ name }}
+    </p>
+    <div class="mt-2 min-h-[3.5rem]">
+      <StatsLoader v-if="state.isLoading" />
+      <ChartErrorScreen v-else-if="state.isError" />
+      <p
+        v-else
+        class="text-5xl font-extralight tabular-nums leading-none text-neutral-900"
+      >
+        <RowValue :value="rounded" />
+      </p>
     </div>
+    <p class="mt-3 text-xs text-neutral-500 leading-relaxed">
+      {{ description }}
+    </p>
   </div>
 </template>

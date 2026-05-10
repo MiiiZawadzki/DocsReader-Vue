@@ -163,7 +163,7 @@ const remainingDocuments = computed(() => {
 </script>
 
 <template>
-  <div class="documents-bg h-full p-10 pt-16">
+  <div class="documents-bg min-h-full p-10 pt-16">
     <!-- Hero -->
     <div
       class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"

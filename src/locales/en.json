@@ -274,7 +274,12 @@
             }
         },
         "user_statistics": {
-            "title": "Statistics"
+            "title": "Statistics",
+            "subtitle": "Your reading and engagement at a glance",
+            "sections": {
+                "overview": "Overview",
+                "breakdowns": "Breakdowns"
+            }
         },
         "manage_statistics": {
             "title": "Documents Statistics"

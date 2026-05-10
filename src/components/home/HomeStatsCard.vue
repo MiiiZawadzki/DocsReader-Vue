@@ -37,8 +37,9 @@ const percent = computed(() =>
 </script>
 
 <template>
-  <div
-    class="bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm p-6 transition duration-200 hover:-translate-y-0.5 hover:shadow-md"
+  <RouterLink
+    to="/documents/statistics"
+    class="group block bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm p-6 transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-app-red/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red"
   >
     <div class="flex items-center gap-2 text-neutral-700">
       <DocumentChartBarIcon class="h-5 w-5" />
@@ -79,13 +80,11 @@ const percent = computed(() =>
             :style="{ width: isLoading ? '0%' : percent + '%' }"
           ></div>
         </div>
-        <div
-          class="mt-2 flex justify-between text-xs text-neutral-500"
-        >
+        <div class="mt-2 flex justify-between text-xs text-neutral-500">
           <span>{{ $t('views.home.cards.statistics.read_label') }}</span>
           <span v-if="!isLoading">{{ percent }}%</span>
         </div>
       </div>
     </template>
-  </div>
+  </RouterLink>
 </template>

@@ -273,7 +273,12 @@
             }
         },
         "user_statistics": {
-            "title": "Statystyki"
+            "title": "Statystyki",
+            "subtitle": "Twoje czytanie i zaangażowanie w skrócie",
+            "sections": {
+                "overview": "Przegląd",
+                "breakdowns": "Rozkłady"
+            }
         },
         "manage_statistics": {
             "title": "Statystyki Dokumentów"

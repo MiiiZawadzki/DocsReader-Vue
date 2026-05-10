@@ -44,7 +44,7 @@ onBeforeUnmount(() => unsubscribeRead())
 </script>
 
 <template>
-  <div class="home-bg h-full p-10 pt-16">
+  <div class="home-bg min-h-full p-10 pt-16">
     <GreetingHeader :name="authStore.user?.name" :userId="authStore.user?.id" />
 
     <div class="mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">

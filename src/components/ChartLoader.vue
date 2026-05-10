@@ -1,16 +1,17 @@
-<script setup>
-import { ChartPieIcon } from '@heroicons/vue/24/outline'
-</script>
+<script setup></script>
 
 <template>
-  <div
-    class="border rounded m-5 p-5 flex flex-row items-center justify-center text-neutral-500 bg-gray-100 shadow-lg"
-  >
-    <ChartPieIcon
-      class="h-6 w-6 text-gray-500 me-3 animate-bounce [animation-delay:-0.3s]"
-    />
-    <h4 class="animate-pulse">
+  <div class="flex items-center justify-center gap-2.5 py-12">
+    <span class="sr-only">Loading...</span>
+    <span
+      class="h-2.5 w-2.5 rounded-full bg-app-red/70 animate-bounce [animation-delay:-0.3s]"
+    ></span>
+    <span
+      class="h-2.5 w-2.5 rounded-full bg-app-red/85 animate-bounce [animation-delay:-0.15s]"
+    ></span>
+    <span class="h-2.5 w-2.5 rounded-full bg-app-red animate-bounce"></span>
+    <span class="ms-2 text-sm text-neutral-500 animate-pulse">
       {{ $t('screens.chart_loader.title') }}
-    </h4>
+    </span>
   </div>
 </template>

@@ -8,17 +8,19 @@ defineProps({
 </script>
 
 <template>
-  <div class="flex col-span-full w-full items-center justify-center p-2">
+  <div
+    class="flex flex-col items-center justify-center gap-2 py-10 text-center"
+  >
     <div
-      class="flex justify-center flex-col items-center text-center p-6 w-full bg-neutral-50 border border-neutral-100 rounded-lg"
+      class="inline-flex items-center justify-center h-10 w-10 rounded-full bg-neutral-100 text-neutral-400"
     >
-      <h1 class="text-lg flex justify-center items-center text-neutral-700">
-        <ChartPieIcon class="h-6 flex me-2" />
-        {{ title ?? $t('screens.chartEmpty.title') }}
-      </h1>
-      <p class="text-sm text-neutral-500 mt-2">
-        {{ subtitle ?? $t('screens.chartEmpty.subtitle') }}
-      </p>
+      <ChartPieIcon class="h-5 w-5" />
     </div>
+    <p class="text-sm font-medium text-neutral-700">
+      {{ title ?? $t('screens.chartEmpty.title') }}
+    </p>
+    <p class="text-xs text-neutral-500">
+      {{ subtitle ?? $t('screens.chartEmpty.subtitle') }}
+    </p>
   </div>
 </template>

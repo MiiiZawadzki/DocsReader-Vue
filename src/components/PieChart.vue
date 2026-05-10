@@ -60,7 +60,7 @@ const colorScale = d3
   .range(['#DC6ACF', '#745C97', '#39375B', '#F5B0CB', '#C4BBB8', '#88D18A'])
 
 const total = computed(() =>
-  state.stats.reduce((sum, d) => sum + (Number(d?.value) || 0), 0),
+  state.stats.reduce((sum, d) => sum + (Number(d?.value) || 0), 0)
 )
 
 const arcs = computed(() => {
@@ -76,25 +76,15 @@ const arcs = computed(() => {
   const arcGenerator = d3
     .arc()
     .innerRadius(0)
-    .outerRadius(radius.value * 0.8)
-
-  const labelArcGenerator = d3
-    .arc()
-    .innerRadius(radius.value * 0.9)
-    .outerRadius(radius.value * 0.9)
+    .outerRadius(radius.value * 0.95)
 
   const pieData = pieGenerator(state.stats)
 
-  return pieData.map((d) => {
-    const midAngle = d.startAngle + (d.endAngle - d.startAngle) / 2
-    return {
-      path: arcGenerator(d),
-      fill: colorScale(d.data.name),
-      data: d.data,
-      labelPos: labelArcGenerator.centroid(d),
-      textAnchor: midAngle < Math.PI ? 'start' : 'end',
-    }
-  })
+  return pieData.map((d) => ({
+    path: arcGenerator(d),
+    fill: colorScale(d.data.name),
+    data: d.data,
+  }))
 })
 
 const viewBox = computed(() => `0 0 ${width.value} ${height.value}`)
@@ -104,31 +94,43 @@ const viewBox = computed(() => `0 0 ${width.value} ${height.value}`)
   <ChartLoader v-if="state.isLoading" />
   <ChartErrorScreen v-else-if="state.isError" />
   <ChartEmptyScreen v-else-if="total === 0" />
-  <div class="pie-chart-container" ref="chartContainer" v-else>
-    <svg :viewBox="viewBox" preserveAspectRatio="xMidYMid meet">
-      <g :transform="`translate(${width / 2}, ${height / 2})`">
-        <path
-          v-for="(arc, i) in arcs"
-          :key="`path-${i}`"
-          :d="arc.path"
-          :fill="arc.fill"
-        >
-          <title>{{ arc.data.name }}: {{ arc.data.value }}</title>
-        </path>
-
-        <g class="labels">
-          <text
+  <div v-else class="relative">
+    <div class="pie-chart-container" ref="chartContainer">
+      <svg :viewBox="viewBox" preserveAspectRatio="xMidYMid meet">
+        <g :transform="`translate(${width / 2}, ${height / 2})`">
+          <path
             v-for="(arc, i) in arcs"
-            :key="`label-${i}`"
-            :transform="`translate(${arc.labelPos})`"
-            :text-anchor="arc.textAnchor"
-            dy="0.35em"
+            :key="`path-${i}`"
+            :d="arc.path"
+            :fill="arc.fill"
           >
-            {{ arc.data.name }}: {{ arc.data.value }}
-          </text>
+            <title>{{ arc.data.name }}: {{ arc.data.value }}</title>
+          </path>
         </g>
-      </g>
-    </svg>
+      </svg>
+    </div>
+
+    <ul
+      class="mt-5 pt-5 border-t border-neutral-100 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs lg:absolute lg:top-3 lg:right-3 lg:mt-0 lg:pt-0 lg:border-t-0 lg:bg-white/95 lg:backdrop-blur-sm lg:rounded-lg lg:p-3 lg:grid-cols-1 lg:max-w-[15rem]"
+    >
+      <li
+        v-for="arc in arcs"
+        :key="`legend-${arc.data.name}`"
+        class="flex items-center gap-2 min-w-0"
+      >
+        <span
+          aria-hidden="true"
+          class="h-2 w-2 rounded-full shrink-0"
+          :style="{ backgroundColor: arc.fill }"
+        ></span>
+        <span class="text-neutral-700 truncate min-w-0">
+          {{ arc.data.name }}:
+        </span>
+        <span class="tabular-nums text-neutral-900 font-medium shrink-0">
+          {{ arc.data.value }}
+        </span>
+      </li>
+    </ul>
   </div>
 </template>
 
