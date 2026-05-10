@@ -1,6 +1,7 @@
 <script setup>
 import { ChevronDownIcon } from '@heroicons/vue/24/outline'
 import { useI18n } from 'vue-i18n'
+import UnderlineDecor from '@/components/UnderlineDecor.vue'
 
 const { availableLocales } = useI18n()
 
@@ -37,13 +38,6 @@ const setLocale = function (event) {
     <ChevronDownIcon
       class="absolute right-3 h-4 w-4 text-current pointer-events-none"
     />
-    <span
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-neutral-300"
-    ></span>
-    <span
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-app-red origin-left scale-x-0 group-hover:scale-x-100 group-focus-within:scale-x-100 transition-transform duration-300 ease-out"
-    ></span>
+    <UnderlineDecor />
   </div>
 </template>

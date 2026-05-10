@@ -148,7 +148,20 @@
                 "uploaded_by": "Uploaded by",
                 "date": "Date"
             },
-            "search_button": "Search"
+            "search_button": "Search",
+            "search_placeholder": "Search documents...",
+            "published_label": "Published",
+            "stats": {
+                "unread": "{n} waiting for you",
+                "all_read": "You're all caught up"
+            },
+            "segments": {
+                "all": "All",
+                "unread": "Unread",
+                "read": "Read"
+            },
+            "featured_label": "Up next",
+            "open": "Open"
         },
         "manage_documents": {
             "title": "Manage Documents",

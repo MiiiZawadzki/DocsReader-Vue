@@ -2,6 +2,7 @@
 import lines from '@/assets/lines.svg'
 import BackButton from '@/components/BackButton.vue'
 import LocaleChanger from '@/components/LocaleChanger.vue'
+import UnderlineButton from '@/components/UnderlineButton.vue'
 import { ArrowRightIcon } from '@heroicons/vue/24/outline'
 import { ref, onMounted } from 'vue'
 import { useAuthStore } from '@/stores/auth.store'
@@ -22,9 +23,7 @@ onMounted(async () => {
 <template>
   <div class="auth-bg flex flex-col min-h-screen">
     <!-- Top bar -->
-    <div
-      class="flex items-center justify-between gap-2 px-6 py-3"
-    >
+    <div class="flex items-center justify-between gap-2 px-6 py-3">
       <BackButton to="/" />
       <LocaleChanger />
     </div>
@@ -113,23 +112,18 @@ onMounted(async () => {
             </small>
           </div>
 
-          <button
-            type="submit"
-            class="group relative flex w-1/2 mx-auto items-center justify-center gap-2 bg-transparent text-base font-medium text-neutral-800 hover:text-app-red focus-within:text-app-red px-4 py-3 transition-colors focus:outline-none"
-          >
-            <span>{{ $t('views.login.sign_in_button') }}</span>
-            <ArrowRightIcon
-              class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
-            />
-            <span
-              aria-hidden="true"
-              class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-neutral-300"
-            ></span>
-            <span
-              aria-hidden="true"
-              class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-app-red origin-left scale-x-0 group-hover:scale-x-100 group-focus-within:scale-x-100 transition-transform duration-300 ease-out"
-            ></span>
-          </button>
+          <div class="flex justify-center">
+            <UnderlineButton
+              type="submit"
+              size="md"
+              class="w-1/2 justify-center"
+            >
+              <span>{{ $t('views.login.sign_in_button') }}</span>
+              <ArrowRightIcon
+                class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              />
+            </UnderlineButton>
+          </div>
 
           <p class="text-center text-sm text-neutral-600">
             {{ $t('views.login.register_text') }}
@@ -152,17 +146,9 @@ onMounted(async () => {
 
   background-color: #f3f4f6;
   background-image:
-    var(--crosshair),
-    var(--crosshair),
-    radial-gradient(
-      circle,
-      rgba(15, 23, 42, 0.1) 1px,
-      transparent 1px
-    );
-  background-repeat:
-    no-repeat,
-    no-repeat,
-    repeat;
+    var(--crosshair), var(--crosshair),
+    radial-gradient(circle, rgba(15, 23, 42, 0.1) 1px, transparent 1px);
+  background-repeat: no-repeat, no-repeat, repeat;
   background-position:
     24px calc(100% - 24px),
     calc(100% - 24px) calc(100% - 24px),

@@ -4,9 +4,10 @@ import { MagnifyingGlassIcon } from '@heroicons/vue/24/outline'
 
 <template>
   <button
-    class="flex flex-row justify-center items-center w-fit border-neutral-500 transition-colors duration-300 border-b-2 p-2 text-nowrap hover:bg-neutral-300"
+    type="button"
+    class="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-app-red px-5 py-2.5 text-sm font-medium text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red focus-visible:ring-offset-2"
   >
-    <MagnifyingGlassIcon class="h-5 me-2" />
-    {{ $t('views.documents.search_button') }}
+    <MagnifyingGlassIcon class="h-4 w-4" />
+    <span>{{ $t('views.documents.search_button') }}</span>
   </button>
 </template>

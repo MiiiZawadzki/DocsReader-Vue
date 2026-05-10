@@ -111,6 +111,12 @@ const router = createRouter({
       meta: { requiresAuth: true },
     },
     {
+      path: '/documents/:status(unread|read)',
+      name: 'documents_filtered',
+      component: DocumentsView,
+      meta: { requiresAuth: true, titleKey: 'documents' },
+    },
+    {
       path: '/documents/:uuid',
       name: 'document_preview',
       component: PreviewView,

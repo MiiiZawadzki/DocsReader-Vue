@@ -147,7 +147,20 @@
                 "uploaded_by": "Wgrany przez",
                 "date": "Data"
             },
-            "search_button": "Szukaj"
+            "search_button": "Szukaj",
+            "search_placeholder": "Szukaj dokumentów...",
+            "published_label": "Opublikowano",
+            "stats": {
+                "unread": "{n} czeka na Ciebie",
+                "all_read": "Masz wszystko przeczytane"
+            },
+            "segments": {
+                "all": "Wszystkie",
+                "unread": "Nieprzeczytane",
+                "read": "Przeczytane"
+            },
+            "featured_label": "Następne do przeczytania",
+            "open": "Otwórz"
         },
         "manage_documents": {
             "title": "Zarządzaj Dokumentami",

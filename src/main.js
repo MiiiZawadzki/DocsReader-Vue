@@ -37,12 +37,18 @@ axios.interceptors.request.use((config) => {
 })
 
 router.afterEach((to) => {
-  const titleKey = to.name
+  const t = i18nInstance.global.t
+  const titleKey = to.meta?.titleKey ?? to.name
+  let title = t('app_name')
 
   if (titleKey) {
-    const translatedTitle = i18nInstance.global.t(`menu.items.${titleKey}`)
-    document.title = `${i18nInstance.global.t(`app_name`)} - ${translatedTitle}`
-  } else {
-    document.title = i18nInstance.global.t(`app_name`)
+    title += ` - ${t(`menu.items.${titleKey}`)}`
   }
+
+  const status = to.params?.status
+  if (status && ['unread', 'read'].includes(status)) {
+    title += ` · ${t(`views.documents.segments.${status}`)}`
+  }
+
+  document.title = title
 })

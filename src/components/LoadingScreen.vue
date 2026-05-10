@@ -7,30 +7,23 @@ defineProps({
 
 <template>
   <div
-    class="flex col-span-full justify-center flex-col items-center text-center p-6 w-full bg-white shadow-lg rounded-lg"
+    class="col-span-full bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm p-12 text-center"
   >
-    <div class="p-10">
-      <div class="flex flex-row items-center space-x-2">
-        <div
-          class="flex space-x-2 justify-center items-center bg-white"
-          style="margin-top: 2.5%"
-        >
-          <span class="sr-only">Loading...</span>
-          <div
-            class="h-4 w-4 bg-neutral-600 rounded-full animate-bounce [animation-delay:-0.3s]"
-          ></div>
-          <div
-            class="h-4 w-4 bg-neutral-700 rounded-full animate-bounce [animation-delay:-0.15s]"
-          ></div>
-          <div class="h-4 w-4 bg-neutral-800 rounded-full animate-bounce"></div>
-        </div>
-        <h1 class="text-2xl flex justify-center items-center text-neutral-600">
-          {{ title ?? $t('screens.loading.title') }}
-        </h1>
-      </div>
-      <p class="text-neutral-700 mt-4">
-        {{ subtitle ?? $t('screens.loading.subtitle') }}
-      </p>
+    <div class="flex items-center justify-center gap-3">
+      <span class="sr-only">Loading...</span>
+      <span
+        class="h-2.5 w-2.5 rounded-full bg-app-red/70 animate-bounce [animation-delay:-0.3s]"
+      ></span>
+      <span
+        class="h-2.5 w-2.5 rounded-full bg-app-red/85 animate-bounce [animation-delay:-0.15s]"
+      ></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-app-red animate-bounce"></span>
     </div>
+    <h2 class="mt-5 text-xl font-medium text-neutral-800">
+      {{ title ?? $t('screens.loading.title') }}
+    </h2>
+    <p class="mt-2 text-sm text-neutral-600 max-w-md mx-auto">
+      {{ subtitle ?? $t('screens.loading.subtitle') }}
+    </p>
   </div>
 </template>

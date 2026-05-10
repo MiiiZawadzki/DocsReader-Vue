@@ -1,6 +1,8 @@
 <script setup>
 import lines from '@/assets/lines.svg'
 import LocaleChanger from '@/components/LocaleChanger.vue'
+import UnderlineLink from '@/components/UnderlineLink.vue'
+import PulsingDot from '@/components/PulsingDot.vue'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import {
   ArrowRightStartOnRectangleIcon,
@@ -51,23 +53,12 @@ const markRead = () => {
     <!-- Top bar -->
     <div class="flex items-center justify-end gap-2 px-6 py-3">
       <LocaleChanger />
-      <RouterLink
-        to="/login"
-        class="group relative inline-flex items-center gap-1.5 bg-transparent text-sm text-neutral-700 hover:text-app-red focus-within:text-app-red px-3 py-2 transition-colors focus:outline-none"
-      >
+      <UnderlineLink to="/login">
         <ArrowRightStartOnRectangleIcon
           class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
         />
         <span>{{ $t('views.welcome.sign_in') }}</span>
-        <span
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-neutral-300"
-        ></span>
-        <span
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] bg-app-red origin-left scale-x-0 group-hover:scale-x-100 group-focus-within:scale-x-100 transition-transform duration-300 ease-out"
-        ></span>
-      </RouterLink>
+      </UnderlineLink>
     </div>
 
     <div
@@ -267,14 +258,7 @@ const markRead = () => {
           </p>
           <div class="mt-6 pt-6 border-t border-neutral-100 space-y-2.5">
             <div class="flex items-center gap-2 text-xs">
-              <span class="relative inline-flex h-1.5 w-1.5 shrink-0">
-                <span
-                  class="absolute inset-0 rounded-full bg-app-red opacity-75 animate-ping"
-                ></span>
-                <span
-                  class="relative h-1.5 w-1.5 rounded-full bg-app-red"
-                ></span>
-              </span>
+              <PulsingDot color="app-red" :size="1.5" />
               <span class="text-neutral-800 font-medium truncate">
                 "Q3 Report"
               </span>
