@@ -53,6 +53,12 @@
         }
     },
     "views": {
+        "menu": {
+            "open_label": "Open menu",
+            "close_label": "Close menu",
+            "aria_label": "Main navigation",
+            "language_label": "Language"
+        },
         "welcome": {
             "tagline": "Documents that get read.",
             "app_description": "DocsReader is a document workflow tool for teams that need to make sure important materials actually reach the right people. Assign PDFs to specific recipients, watch read confirmations stream in live, and quantify engagement with built-in statistics — all in one place.",

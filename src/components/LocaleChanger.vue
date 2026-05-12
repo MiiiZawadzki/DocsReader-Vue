@@ -1,16 +1,11 @@
 <script setup>
-import { ChevronDownIcon } from '@heroicons/vue/24/outline'
 import { useI18n } from 'vue-i18n'
-import UnderlineDecor from '@/components/UnderlineDecor.vue'
 
 const { availableLocales } = useI18n()
 
-const setLocale = function (event) {
-  const selectedLocale = event.target.value
-
-  if (availableLocales.includes(selectedLocale)) {
-    localStorage.setItem('app-locale', selectedLocale)
-
+function changeLocale(selected) {
+  if (availableLocales.includes(selected)) {
+    localStorage.setItem('app-locale', selected)
     window.location.reload()
   }
 }
@@ -18,26 +13,23 @@ const setLocale = function (event) {
 
 <template>
   <div
-    class="group relative inline-flex items-center text-sm text-neutral-700 hover:text-app-red focus-within:text-app-red transition-colors"
+    role="group"
+    :aria-label="$t('views.menu.language_label')"
+    class="inline-flex items-center gap-0.5 bg-neutral-100 rounded-full p-0.5"
   >
-    <select
-      v-model="$i18n.locale"
-      aria-label="Select language"
-      class="appearance-none bg-transparent text-current cursor-pointer pl-3 pr-9 py-2 focus:outline-none"
-      @change="setLocale($event)"
+    <button
+      v-for="locale in $i18n.availableLocales"
+      :key="`locale-${locale}`"
+      type="button"
+      @click="changeLocale(locale)"
+      :class="[
+        'rounded-full px-3 py-1 text-xs font-medium transition tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red',
+        $i18n.locale === locale
+          ? 'bg-app-red text-white shadow-sm'
+          : 'text-neutral-600 hover:text-app-red',
+      ]"
     >
-      <option
-        v-for="locale in $i18n.availableLocales"
-        :key="`locale-${locale}`"
-        :value="locale"
-        class="bg-white text-neutral-800"
-      >
-        {{ locale.toUpperCase() }}
-      </option>
-    </select>
-    <ChevronDownIcon
-      class="absolute right-3 h-4 w-4 text-current pointer-events-none"
-    />
-    <UnderlineDecor />
+      {{ locale.toUpperCase() }}
+    </button>
   </div>
 </template>

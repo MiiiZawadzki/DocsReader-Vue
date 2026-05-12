@@ -25,7 +25,7 @@ const showHeader = computed(() => !route.meta.guestPage)
       <ResponsiveMenu />
 
       <div class="flex flex-col min-w-full h-screen">
-        <div class="hidden items-center justify-end gap-2 px-6 py-3 md:flex">
+        <div class="hidden items-center justify-end gap-4 px-6 py-3 md:flex">
           <LocaleChanger />
           <LogoutButton />
         </div>

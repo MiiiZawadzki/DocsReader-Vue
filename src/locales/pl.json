@@ -52,6 +52,12 @@
         }
     },
     "views": {
+        "menu": {
+            "open_label": "Otwórz menu",
+            "close_label": "Zamknij menu",
+            "aria_label": "Nawigacja główna",
+            "language_label": "Język"
+        },
         "welcome": {
             "tagline": "Dokumenty, które zostają przeczytane.",
             "app_description": "DocsReader to narzędzie do zarządzania dokumentami dla zespołów, które chcą mieć pewność, że ważne materiały docierają do właściwych osób. Przypisuj pliki PDF konkretnym odbiorcom, śledź potwierdzenia odczytu w czasie rzeczywistym i mierz zaangażowanie za pomocą wbudowanych statystyk — wszystko w jednym miejscu.",
