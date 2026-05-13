@@ -2,15 +2,24 @@
 import { RouterLink } from 'vue-router'
 
 defineProps({
-  url: Object,
+  to: [String, Object],
+  title: String,
+  variant: { type: String, default: 'default' },
 })
 </script>
 
 <template>
   <RouterLink
-    :to="url"
-    class="border border-neutral-300 bg-neutral-100 text-neutral-500 hover:bg-neutral-400 rounded-lg p-2 mr-2 mt-2 md:mt-0 w-full flex justify-center hover:bg-neutral-50 hover:border hover:border-[#e882b2] hover:text-[#e882b2]"
+    :to="to"
+    :title="title"
+    :aria-label="title"
+    :class="[
+      'inline-flex h-8 w-8 items-center justify-center rounded-md transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1',
+      variant === 'danger'
+        ? 'text-neutral-400 hover:bg-red-50 hover:text-red-600 focus-visible:ring-red-500'
+        : 'text-neutral-400 hover:bg-neutral-100 hover:text-app-red focus-visible:ring-app-red',
+    ]"
   >
-    <slot></slot>
+    <slot />
   </RouterLink>
 </template>

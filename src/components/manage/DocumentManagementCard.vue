@@ -1,77 +1,116 @@
 <script setup>
+import UserAvatar from '@/components/UserAvatar.vue'
 import {
   EyeIcon,
   PencilIcon,
   ChartPieIcon,
   TrashIcon,
   UserPlusIcon,
+  CalendarDaysIcon,
+  DocumentTextIcon,
 } from '@heroicons/vue/24/outline'
-import UserTag from '@/components/tags/UserTag.vue'
-import DateTag from '@/components/tags/DateTag.vue'
 import DocumentActionButton from '@/components/manage/DocumentActionButton.vue'
 
-const props = defineProps({
+defineProps({
   document: Object,
 })
 </script>
 
 <template>
   <div
-    class="rounded-xl bg-white shadow-lg rounded-lg p-5 flex flex-col md:flex-row justify-between hover:outline hover:outline-neutral-300"
+    class="group bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm overflow-hidden transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-app-red/40 flex flex-col"
   >
-    <div>
-      <div class="flex flex-col xl:flex-row justify-between">
-        <h3 class="text-2xl">{{ document.name }}</h3>
+    <RouterLink
+      :to="{
+        name: 'manage_documents_preview',
+        params: { uuid: document.id },
+      }"
+      class="block p-5 flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red rounded-t-2xl"
+    >
+      <div class="flex items-start gap-3">
+        <div
+          class="inline-flex items-center justify-center h-10 w-10 rounded-lg bg-app-red/10 text-app-red shrink-0 transition-colors group-hover:bg-app-red/15"
+        >
+          <DocumentTextIcon class="h-5 w-5" />
+        </div>
+        <h3
+          class="text-base font-medium text-neutral-900 leading-snug line-clamp-2 flex-1 min-w-0 group-hover:text-app-red transition-colors"
+        >
+          {{ document.name }}
+        </h3>
       </div>
 
-      <div class="flex flex-row my-2 gap-2">
-        <UserTag :user="document.userTag" :userId="document.authorId" />
-        <DateTag :date="document.dateTag" />
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        <span
+          class="inline-flex items-center gap-1.5 bg-neutral-100/80 ring-1 ring-neutral-200/60 px-2.5 py-1 rounded-full text-xs text-neutral-700 max-w-full"
+        >
+          <UserAvatar
+            :userId="document.authorId"
+            :size="14"
+            :alt="document.userTag"
+          />
+          <span class="truncate">{{ document.userTag }}</span>
+        </span>
+        <span
+          class="inline-flex items-center gap-1.5 bg-neutral-100/80 ring-1 ring-neutral-200/60 px-2.5 py-1 rounded-full text-xs text-neutral-700"
+        >
+          <CalendarDaysIcon class="h-3 w-3" />
+          <span class="tabular-nums">{{ document.dateTag }}</span>
+        </span>
       </div>
-    </div>
-    <div class="flex justify-center">
-      <div class="flex flex-col md:flex-row items-center h-full w-full">
-        <DocumentActionButton
-          :url="{
-            name: 'manage_documents_preview',
-            params: { uuid: document.id },
-          }"
-        >
-          <EyeIcon class="h-6" />
-        </DocumentActionButton>
-        <DocumentActionButton
-          :url="{
-            name: 'manage_documents_edit',
-            params: { uuid: document.id },
-          }"
-        >
-          <PencilIcon class="h-6" />
-        </DocumentActionButton>
-        <DocumentActionButton
-          :url="{
-            name: 'manage_documents_users',
-            params: { uuid: document.id },
-          }"
-        >
-          <UserPlusIcon class="h-6" />
-        </DocumentActionButton>
-        <DocumentActionButton
-          :url="{
-            name: 'manage_documents_document_statistics',
-            params: { uuid: document.id },
-          }"
-        >
-          <ChartPieIcon class="h-6" />
-        </DocumentActionButton>
-        <DocumentActionButton
-          :url="{
-            name: 'manage_documents_document_delete',
-            params: { uuid: document.id },
-          }"
-        >
-          <TrashIcon class="h-6" />
-        </DocumentActionButton>
-      </div>
+    </RouterLink>
+
+    <!-- Action bar -->
+    <div
+      class="border-t border-neutral-100 px-4 py-2.5 flex items-center gap-1"
+    >
+      <DocumentActionButton
+        :to="{
+          name: 'manage_documents_preview',
+          params: { uuid: document.id },
+        }"
+        :title="$t('views.manage_documents.preview_button')"
+      >
+        <EyeIcon class="h-4 w-4" />
+      </DocumentActionButton>
+      <DocumentActionButton
+        :to="{
+          name: 'manage_documents_edit',
+          params: { uuid: document.id },
+        }"
+        :title="$t('views.manage_documents.edit_button')"
+      >
+        <PencilIcon class="h-4 w-4" />
+      </DocumentActionButton>
+      <DocumentActionButton
+        :to="{
+          name: 'manage_documents_users',
+          params: { uuid: document.id },
+        }"
+        :title="$t('views.manage_documents.users_button')"
+      >
+        <UserPlusIcon class="h-4 w-4" />
+      </DocumentActionButton>
+      <DocumentActionButton
+        :to="{
+          name: 'manage_documents_document_statistics',
+          params: { uuid: document.id },
+        }"
+        :title="$t('views.manage_documents.statistics_button')"
+      >
+        <ChartPieIcon class="h-4 w-4" />
+      </DocumentActionButton>
+      <DocumentActionButton
+        class="ml-auto"
+        :to="{
+          name: 'manage_documents_document_delete',
+          params: { uuid: document.id },
+        }"
+        :title="$t('views.manage_documents.delete_button')"
+        variant="danger"
+      >
+        <TrashIcon class="h-4 w-4" />
+      </DocumentActionButton>
     </div>
   </div>
 </template>

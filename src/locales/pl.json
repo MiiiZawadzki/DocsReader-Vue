@@ -155,7 +155,6 @@
             },
             "search_button": "Szukaj",
             "search_placeholder": "Szukaj dokumentów...",
-            "published_label": "Opublikowano",
             "stats": {
                 "unread": "{n} czeka na Ciebie",
                 "all_read": "Masz wszystko przeczytane"
@@ -170,7 +169,11 @@
         },
         "manage_documents": {
             "title": "Zarządzaj Dokumentami",
+            "search_placeholder": "Szukaj dokumentów...",
             "create_button": "Utwórz nowy",
+            "stats": {
+                "documents_label": "dokumentów"
+            },
             "statistics_button": "Statystyki",
             "edit_button": "Edytuj",
             "preview_button": "Podgląd",

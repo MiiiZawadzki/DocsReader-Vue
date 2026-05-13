@@ -156,7 +156,6 @@
             },
             "search_button": "Search",
             "search_placeholder": "Search documents...",
-            "published_label": "Published",
             "stats": {
                 "unread": "{n} waiting for you",
                 "all_read": "You're all caught up"
@@ -171,7 +170,11 @@
         },
         "manage_documents": {
             "title": "Manage Documents",
+            "search_placeholder": "Search documents...",
             "create_button": "Create new",
+            "stats": {
+                "documents_label": "documents"
+            },
             "statistics_button": "Statistics",
             "edit_button": "Edit",
             "preview_button": "Preview",
