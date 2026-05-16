@@ -23,11 +23,18 @@ const chartContainer = ref(null)
 const width = ref(700)
 const height = ref(450)
 
+function parseChartData(payload) {
+  if (Array.isArray(payload?.chart_data)) return payload.chart_data
+  if (Array.isArray(payload?.data)) return payload.data
+  if (Array.isArray(payload)) return payload
+  return []
+}
+
 let resizeObserver
 onMounted(async () => {
   try {
     const response = await axios.get(props.url)
-    state.stats = response.data.chart_data
+    state.stats = parseChartData(response.data)
   } catch (error) {
     state.isError = true
     console.error('Error fetching statistics data', error)
