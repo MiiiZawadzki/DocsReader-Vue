@@ -325,7 +325,8 @@
             "title": "Statystyki Dokumentów"
         },
         "manage_documents_document_statistics": {
-            "title": "Statystyki Dokumentu"
+            "title": "Statystyki Dokumentu",
+            "subtitle": "Jak czytelnicy korzystają z tego dokumentu"
         },
         "manage_documents_document_delete": {
             "title": "Usuń dokument",

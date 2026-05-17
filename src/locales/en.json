@@ -326,7 +326,8 @@
             "title": "Documents Statistics"
         },
         "manage_documents_document_statistics": {
-            "title": "Document Statistics"
+            "title": "Document Statistics",
+            "subtitle": "How readers are engaging with this document"
         },
         "manage_documents_document_delete": {
             "title": "Delete Document",
