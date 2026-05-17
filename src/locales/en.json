@@ -184,6 +184,15 @@
             "preview_mode_hint": "Actions in this view are not recorded",
             "create": {
                 "title": "Create Document",
+                "subtitle": "Publish a new PDF and set the reading rules",
+                "sections": {
+                    "basics": "Basics",
+                    "basics_help": "Title, description and the source file",
+                    "rules": "Reading rules",
+                    "rules_help": "Optional declaration and per-page delay",
+                    "visibility": "Visibility window",
+                    "visibility_help": "Choose when the document is available to readers"
+                },
                 "fields": {
                     "title": {
                         "name": "Title",
@@ -215,6 +224,9 @@
                         "placeholder": "Date to",
                         "help": "Please enter the date until which the document will be visible in the system (leave empty for unlimited)"
                     },
+                    "date_range": {
+                        "help": "Visible between these dates. Leave the end date empty for no upper bound."
+                    },
                     "file": {
                         "name": "File",
                         "click": "Click here to select a file",
@@ -231,13 +243,14 @@
             },
             "edit": {
                 "title": "Edit Document",
+                "subtitle": "Update metadata, reading rules and the file",
                 "fields": {
                    "actual_file": {
-                        "name": "Actual file",
-                        "annotation": "If you want to change Document file, select new file below [ Note: the previous file will be overwritten ]"
-                   } 
+                        "name": "Current file",
+                        "annotation": "Upload a new file below to replace it. The previous file will be overwritten."
+                   }
                 },
-                "save_button": "Save"
+                "save_button": "Save changes"
             },
             "users": {
                 "title": "Users Assignment"

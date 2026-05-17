@@ -183,6 +183,15 @@
             "preview_mode_hint": "Działania w tym widoku nie są rejestrowane",
             "create": {
                 "title": "Utwórz Dokument",
+                "subtitle": "Opublikuj nowy PDF i ustaw zasady odczytu",
+                "sections": {
+                    "basics": "Podstawy",
+                    "basics_help": "Tytuł, opis i plik źródłowy",
+                    "rules": "Zasady odczytu",
+                    "rules_help": "Opcjonalna deklaracja i opóźnienie strony",
+                    "visibility": "Okno widoczności",
+                    "visibility_help": "Wybierz, kiedy dokument jest dostępny dla czytelników"
+                },
                 "fields": {
                     "title": {
                         "name": "Tytuł",
@@ -214,6 +223,9 @@
                         "placeholder": "Data do",
                         "help": "Wprowadź datę, do której Dokument będzie widoczny w systemie (pozostaw puste dla braku ograniczenia)"
                     },
+                    "date_range": {
+                        "help": "Widoczne między tymi datami. Pozostaw datę końcową pustą, aby nie ustawiać górnej granicy."
+                    },
                     "file": {
                         "name": "Plik",
                         "click": "Kliknij tutaj, aby wybrać plik",
@@ -230,13 +242,14 @@
             },
             "edit": {
                 "title": "Edycja Dokumentu",
+                "subtitle": "Zaktualizuj metadane, zasady odczytu i plik",
                 "fields": {
                    "actual_file": {
                         "name": "Obecny plik",
-                        "annotation": "Jeśli chcesz zmienić plik, wybierz go poniżej [Uwaga: poprzedni plik zostanie nadpisany]"
-                   } 
+                        "annotation": "Wgraj nowy plik poniżej, aby go zastąpić. Poprzedni plik zostanie nadpisany."
+                   }
                 },
-                "save_button": "Zapisz"
+                "save_button": "Zapisz zmiany"
             },
             "users": {
                 "title": "Przypisywanie Użytkowników"
