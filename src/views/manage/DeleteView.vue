@@ -1,17 +1,25 @@
 <script setup>
+import { reactive, ref, onMounted, onBeforeUnmount } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import ErrorScreen from '@/components/ErrorScreen.vue'
-import LoadingScreen from '@/components/LoadingScreen.vue'
 import axios from 'axios'
-import { reactive, ref } from 'vue'
-import Bar from '@/components/manage/Bar.vue'
+
+import LoadingScreen from '@/components/LoadingScreen.vue'
+import ErrorScreen from '@/components/ErrorScreen.vue'
+import DocumentTabs from '@/components/manage/DocumentTabs.vue'
 import DeleteScreen from '@/components/manage/DeleteScreen.vue'
 import DeleteSuccessScreen from '@/components/manage/DeleteSuccessScreen.vue'
 
 const route = useRoute()
 const router = useRouter()
-
 const documentId = route.params.uuid
+
+const state = reactive({
+  document: { id: null, name: null },
+  isLoading: true,
+  isDeleting: false,
+  isSuccess: false,
+  isError: false,
+})
 
 const countdown = ref(3)
 let timer = null
@@ -27,47 +35,95 @@ const startCountdown = () => {
   }, 1000)
 }
 
-const state = reactive({
-  isLoading: false,
-  isSuccess: false,
-  isError: false,
+const goBackNow = () => {
+  if (timer) clearInterval(timer)
+  router.push('/manage/documents')
+}
+
+onMounted(async () => {
+  try {
+    const response = await axios.get(`/api/manage/documents/${documentId}`)
+    state.document =
+      response.data.document ?? response.data.data ?? state.document
+  } catch (error) {
+    state.isError = true
+    console.error('Error fetching document', error)
+  } finally {
+    state.isLoading = false
+  }
 })
 
-const onDeleteClick = async () => {
-  state.isLoading = true
+onBeforeUnmount(() => {
+  if (timer) clearInterval(timer)
+})
+
+const onDelete = async () => {
+  state.isDeleting = true
   try {
     const response = await axios.delete(
       `/api/manage/documents/${documentId}/delete`
     )
     if (response.status === 200) {
-      startCountdown()
       state.isSuccess = true
+      startCountdown()
     }
   } catch (error) {
     state.isError = true
     console.error('Error deleting document', error)
   } finally {
-    state.isLoading = false
+    state.isDeleting = false
   }
 }
 </script>
 
 <template>
-  <div class="p-10">
-    <Bar
-      :title="$t('views.manage_documents_document_delete.title')"
-      :uuid="documentId"
-      active="manage_documents_document_delete"
-    />
+  <div class="documents-bg min-h-full p-10 pt-16">
+    <DocumentTabs :uuid="documentId" />
 
-    <div class="grid gap-5">
+    <h1
+      class="mt-8 text-3xl md:text-4xl xl:text-5xl font-extralight tracking-tight text-neutral-900 leading-tight"
+    >
+      {{ $t('views.manage_documents_document_delete.title') }}
+    </h1>
+    <p class="mt-3 text-sm text-neutral-500">
+      {{ $t('views.manage_documents_document_delete.subtitle') }}
+    </p>
+
+    <div class="mt-8">
       <LoadingScreen v-if="state.isLoading" />
-      <ErrorScreen v-if="state.isError" />
-      <DeleteSuccessScreen v-if="state.isSuccess" :countdown="countdown" />
+      <ErrorScreen v-else-if="state.isError" />
+      <DeleteSuccessScreen
+        v-else-if="state.isSuccess"
+        :countdown="countdown"
+        @back-now="goBackNow"
+      />
       <DeleteScreen
-        @delete-document="onDeleteClick"
-        v-if="!state.isError && !state.isLoading && !state.isSuccess"
+        v-else
+        :document-name="state.document?.name ?? ''"
+        :is-deleting="state.isDeleting"
+        @delete-document="onDelete"
       />
     </div>
   </div>
 </template>
+
+<style scoped>
+.documents-bg {
+  --crosshair: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'><path d='M9 0v18M0 9h18' stroke='%230f172a' stroke-opacity='0.15' stroke-width='1'/></svg>");
+
+  background-image:
+    var(--crosshair), var(--crosshair), var(--crosshair),
+    radial-gradient(circle, rgba(15, 23, 42, 0.1) 1px, transparent 1px);
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
+  background-position:
+    24px 24px,
+    24px calc(100% - 24px),
+    calc(100% - 24px) calc(100% - 24px),
+    0 0;
+  background-size:
+    18px 18px,
+    18px 18px,
+    18px 18px,
+    24px 24px;
+}
+</style>

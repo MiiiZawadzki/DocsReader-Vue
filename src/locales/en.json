@@ -1,7 +1,8 @@
 {
     "app_name": "DocsReader",
     "general": {
-        "back": "Back"
+        "back": "Back",
+        "success": "Success"
     },
     "menu": {
         "items": {
@@ -329,11 +330,24 @@
         },
         "manage_documents_document_delete": {
             "title": "Delete Document",
+            "subtitle": "This action is permanent. Read carefully before confirming.",
             "delete": "Delete document",
             "page_info": "To delete this document, please click the button below",
             "page_warning": "Warning: This action is permanent and cannot be undone!",
+            "danger_label": "Danger zone",
+            "consequences_title": "What happens when you delete this document",
+            "consequences": {
+                "file": "The PDF file is permanently removed from storage.",
+                "assignments": "All user assignments are revoked."
+            },
+            "deleting_label": "Deleting",
+            "confirm_label": "To confirm, type the document name below:",
+            "confirm_placeholder": "Type {name}",
+            "cancel_button": "Cancel",
+            "delete_forever_button": "Delete",
             "success_title": "Document was successfully deleted",
-            "success_description": " You will be redirected to the documents list in {seconds} seconds"
+            "success_description": "You will be redirected to the documents list in {seconds} seconds",
+            "back_now": "Back to documents now"
         }
     },
     "pdf_viewer": {

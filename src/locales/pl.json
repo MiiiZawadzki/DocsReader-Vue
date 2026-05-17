@@ -1,6 +1,7 @@
 {
     "general": {
-        "back": "Wróć"
+        "back": "Wróć",
+        "success": "Sukces"
     },
     "menu": {
         "items": {
@@ -328,11 +329,24 @@
         },
         "manage_documents_document_delete": {
             "title": "Usuń dokument",
+            "subtitle": "Ta operacja jest nieodwracalna. Przeczytaj uważnie przed potwierdzeniem.",
             "delete": "Usuń dokument",
             "page_info": "Aby usunąć ten dokument, kliknij przycisk poniżej",
             "page_warning": "Uwaga: Ta operacja jest nieodwracalna!",
+            "danger_label": "Strefa zagrożenia",
+            "consequences_title": "Co się stanie po usunięciu dokumentu",
+            "consequences": {
+                "file": "Plik PDF zostanie trwale usunięty z pamięci.",
+                "assignments": "Wszystkie przypisania użytkowników zostaną cofnięte."
+            },
+            "deleting_label": "Usuwasz",
+            "confirm_label": "Aby potwierdzić, wpisz poniżej nazwę dokumentu:",
+            "confirm_placeholder": "Wpisz {name}",
+            "cancel_button": "Anuluj",
+            "delete_forever_button": "Usuń",
             "success_title": "Dokument został pomyślnie usunięty",
-            "success_description": "Zostaniesz przekierowany do listy dokumentów za {seconds} sekund"
+            "success_description": "Zostaniesz przekierowany do listy dokumentów za {seconds} sekund",
+            "back_now": "Wróć do dokumentów teraz"
         }
     },
     "pdf_viewer": {
