@@ -312,6 +312,19 @@
         "declaration": "Declaration of Familiarization with the Document",
         "confirm_button": "Confirm",
         "document_confirmed": "Familiarization with the Document confirmed",
-        "confirmed_at": "Confirmation date:"
+        "confirmed_at": "Confirmation date:",
+        "verified_label": "Verified",
+        "action_required_label": "Action required",
+        "prev_page": "Previous page",
+        "next_page": "Next page",
+        "zoom_in": "Zoom in",
+        "zoom_out": "Zoom out",
+        "reset_zoom": "Reset zoom",
+        "fullscreen": "Fullscreen",
+        "exit_fullscreen": "Exit fullscreen"
+    },
+    "preview_meta": {
+        "by_label": "by",
+        "published_label": "Published"
     }
 }

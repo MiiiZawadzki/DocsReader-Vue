@@ -13,10 +13,10 @@ export function usePdf() {
         } finally { }
     };
 
-    const renderPage = async (pdf, pageNumber, canvasRef) => {
+    const renderPage = async (pdf, pageNumber, canvasRef, scale = 1.5) => {
         try {
             const page = await pdf.getPage(pageNumber);
-            const viewport = page.getViewport({ scale: 1.5 });
+            const viewport = page.getViewport({ scale });
             const canvas = canvasRef;
             const context = canvas.getContext('2d');
 

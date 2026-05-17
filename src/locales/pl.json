@@ -311,6 +311,19 @@
         "declaration": "Oświadczenie o zapoznaniu się z dokumentem",
         "confirm_button": "Potwierdzam",
         "document_confirmed": "Potwierdzono zapoznanie się z Dokumentem",
-        "confirmed_at": "Data potwierdzenia:"
+        "confirmed_at": "Data potwierdzenia:",
+        "verified_label": "Potwierdzone",
+        "action_required_label": "Wymagane działanie",
+        "prev_page": "Poprzednia strona",
+        "next_page": "Następna strona",
+        "zoom_in": "Powiększ",
+        "zoom_out": "Pomniejsz",
+        "reset_zoom": "Resetuj powiększenie",
+        "fullscreen": "Pełny ekran",
+        "exit_fullscreen": "Wyjdź z pełnego ekranu"
+    },
+    "preview_meta": {
+        "by_label": "Autor:",
+        "published_label": "Opublikowano"
     }
 }
