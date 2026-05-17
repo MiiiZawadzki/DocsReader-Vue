@@ -179,6 +179,8 @@
             "preview_button": "Podgląd",
             "users_button": "Użytkownicy",
             "delete_button": "Usuń",
+            "preview_mode_badge": "Tryb podglądu",
+            "preview_mode_hint": "Działania w tym widoku nie są rejestrowane",
             "create": {
                 "title": "Utwórz Dokument",
                 "fields": {

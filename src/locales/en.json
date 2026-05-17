@@ -180,6 +180,8 @@
             "preview_button": "Preview",
             "users_button": "Users",
             "delete_button": "Delete",
+            "preview_mode_badge": "Preview mode",
+            "preview_mode_hint": "Actions in this view are not recorded",
             "create": {
                 "title": "Create Document",
                 "fields": {

@@ -11,6 +11,7 @@ import { onMounted, ref, onUnmounted, computed } from 'vue'
 import { usePdf } from '@/composables/usePdf'
 import ErrorScreen from '@/components/ErrorScreen.vue'
 import ConfirmSection from './pdf/ConfirmSection.vue'
+import Tooltip from '@/components/Tooltip.vue'
 import axios from 'axios'
 
 const { loadPdf, renderPage } = usePdf()
@@ -219,29 +220,31 @@ const confirmButtonClicked = async () => {
       >
         <div class="flex items-center gap-1 px-4 py-2 flex-wrap">
           <!-- Page navigation -->
-          <button
-            type="button"
-            @click="prevPage"
-            :disabled="actualPage <= 1"
-            class="action-btn"
-            :title="$t('pdf_viewer.prev_page')"
-            :aria-label="$t('pdf_viewer.prev_page')"
-          >
-            <ChevronLeftIcon class="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            @click="nextPage"
-            :disabled="nextPageDelay > 0 || actualPage >= totalPageNumber"
-            class="action-btn min-w-9 px-2"
-            :title="$t('pdf_viewer.next_page')"
-            :aria-label="$t('pdf_viewer.next_page')"
-          >
-            <ChevronRightIcon v-if="!nextPageDelay" class="h-5 w-5" />
-            <span v-else class="text-xs font-medium tabular-nums">
-              {{ nextPageDelay }}s
-            </span>
-          </button>
+          <Tooltip :text="$t('pdf_viewer.prev_page')" position="bottom">
+            <button
+              type="button"
+              @click="prevPage"
+              :disabled="actualPage <= 1"
+              class="action-btn"
+              :aria-label="$t('pdf_viewer.prev_page')"
+            >
+              <ChevronLeftIcon class="h-5 w-5" />
+            </button>
+          </Tooltip>
+          <Tooltip :text="$t('pdf_viewer.next_page')" position="bottom">
+            <button
+              type="button"
+              @click="nextPage"
+              :disabled="nextPageDelay > 0 || actualPage >= totalPageNumber"
+              class="action-btn min-w-9 px-2"
+              :aria-label="$t('pdf_viewer.next_page')"
+            >
+              <ChevronRightIcon v-if="!nextPageDelay" class="h-5 w-5" />
+              <span v-else class="text-xs font-medium tabular-nums">
+                {{ nextPageDelay }}s
+              </span>
+            </button>
+          </Tooltip>
 
           <span class="text-sm text-neutral-500 ms-2">
             {{ $t('pdf_viewer.page') }}
@@ -260,56 +263,63 @@ const confirmButtonClicked = async () => {
           <div
             class="flex items-center gap-0.5 ps-2 border-l border-neutral-200"
           >
-            <button
-              type="button"
-              @click="zoomOut"
-              :disabled="scale <= ZOOM_MIN"
-              class="action-btn"
-              :title="$t('pdf_viewer.zoom_out')"
-              :aria-label="$t('pdf_viewer.zoom_out')"
-            >
-              <MagnifyingGlassMinusIcon class="h-5 w-5" />
-            </button>
-            <button
-              type="button"
-              @click="resetZoom"
-              class="text-xs font-medium text-neutral-700 hover:text-app-red transition-colors px-2 py-1 rounded-md hover:bg-neutral-100 tabular-nums min-w-[3.25rem] text-center"
-              :title="$t('pdf_viewer.reset_zoom')"
-              :aria-label="$t('pdf_viewer.reset_zoom')"
-            >
-              {{ zoomPercent }}%
-            </button>
-            <button
-              type="button"
-              @click="zoomIn"
-              :disabled="scale >= ZOOM_MAX"
-              class="action-btn"
-              :title="$t('pdf_viewer.zoom_in')"
-              :aria-label="$t('pdf_viewer.zoom_in')"
-            >
-              <MagnifyingGlassPlusIcon class="h-5 w-5" />
-            </button>
+            <Tooltip :text="$t('pdf_viewer.zoom_out')" position="bottom">
+              <button
+                type="button"
+                @click="zoomOut"
+                :disabled="scale <= ZOOM_MIN"
+                class="action-btn"
+                :aria-label="$t('pdf_viewer.zoom_out')"
+              >
+                <MagnifyingGlassMinusIcon class="h-5 w-5" />
+              </button>
+            </Tooltip>
+            <Tooltip :text="$t('pdf_viewer.reset_zoom')" position="bottom">
+              <button
+                type="button"
+                @click="resetZoom"
+                class="text-xs font-medium text-neutral-700 hover:text-app-red transition-colors px-2 py-1 rounded-md hover:bg-neutral-100 tabular-nums min-w-[3.25rem] text-center"
+                :aria-label="$t('pdf_viewer.reset_zoom')"
+              >
+                {{ zoomPercent }}%
+              </button>
+            </Tooltip>
+            <Tooltip :text="$t('pdf_viewer.zoom_in')" position="bottom">
+              <button
+                type="button"
+                @click="zoomIn"
+                :disabled="scale >= ZOOM_MAX"
+                class="action-btn"
+                :aria-label="$t('pdf_viewer.zoom_in')"
+              >
+                <MagnifyingGlassPlusIcon class="h-5 w-5" />
+              </button>
+            </Tooltip>
           </div>
 
           <!-- Fullscreen toggle -->
-          <button
-            type="button"
-            @click="toggleFullscreen"
-            class="action-btn ms-1"
-            :title="
+          <Tooltip
+            :text="
               isFullscreen
                 ? $t('pdf_viewer.exit_fullscreen')
                 : $t('pdf_viewer.fullscreen')
             "
-            :aria-label="
-              isFullscreen
-                ? $t('pdf_viewer.exit_fullscreen')
-                : $t('pdf_viewer.fullscreen')
-            "
+            position="bottom"
           >
-            <ArrowsPointingInIcon v-if="isFullscreen" class="h-5 w-5" />
-            <ArrowsPointingOutIcon v-else class="h-5 w-5" />
-          </button>
+            <button
+              type="button"
+              @click="toggleFullscreen"
+              class="action-btn ms-1"
+              :aria-label="
+                isFullscreen
+                  ? $t('pdf_viewer.exit_fullscreen')
+                  : $t('pdf_viewer.fullscreen')
+              "
+            >
+              <ArrowsPointingInIcon v-if="isFullscreen" class="h-5 w-5" />
+              <ArrowsPointingOutIcon v-else class="h-5 w-5" />
+            </button>
+          </Tooltip>
         </div>
 
         <!-- Reading progress bar -->
