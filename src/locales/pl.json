@@ -252,7 +252,21 @@
                 "save_button": "Zapisz zmiany"
             },
             "users": {
-                "title": "Przypisywanie Użytkowników"
+                "title": "Przypisywanie Użytkowników",
+                "subtitle": "Zdecyduj, kto może czytać ten dokument",
+                "search_placeholder": "Szukaj użytkowników...",
+                "filters": {
+                    "all": "Wszyscy",
+                    "assigned": "Przypisani",
+                    "unassigned": "Nieprzypisani"
+                },
+                "assigned_summary": "{count} z {total} przypisanych",
+                "assign_button": "Przypisz",
+                "unassign_button": "Cofnij przypisanie",
+                "assigned_pill": "Przypisany",
+                "unassigned_pill": "Nieprzypisany",
+                "empty_title": "Brak użytkowników",
+                "empty_subtitle": "Spróbuj innego wyszukiwania lub filtra."
             }
         },
         "preview": {

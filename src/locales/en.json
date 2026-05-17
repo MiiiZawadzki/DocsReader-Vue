@@ -253,7 +253,21 @@
                 "save_button": "Save changes"
             },
             "users": {
-                "title": "Users Assignment"
+                "title": "Users Assignment",
+                "subtitle": "Decide who can read this document",
+                "search_placeholder": "Search users...",
+                "filters": {
+                    "all": "All",
+                    "assigned": "Assigned",
+                    "unassigned": "Unassigned"
+                },
+                "assigned_summary": "{count} of {total} assigned",
+                "assign_button": "Assign",
+                "unassign_button": "Unassign",
+                "assigned_pill": "Assigned",
+                "unassigned_pill": "Not assigned",
+                "empty_title": "No users match",
+                "empty_subtitle": "Try a different search or filter."
             }
         },
         "preview": {
