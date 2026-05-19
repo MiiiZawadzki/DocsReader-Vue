@@ -14,6 +14,10 @@ env:
   IMAGE_NAME: docsreader-vue
   NAMESPACE: docsreader
   VITE_API_URL: https://api.docsreader.mzawadzki-dev.com
+  VITE_REVERB_APP_KEY: docsreader-pub-key
+  VITE_REVERB_HOST: reverb.docsreader.mzawadzki-dev.com
+  VITE_REVERB_PORT: "443"
+  VITE_REVERB_SCHEME: https
 
 jobs:
   deploy:
@@ -48,6 +52,10 @@ jobs:
           push: true
           build-args: |
             VITE_API_URL=${{ env.VITE_API_URL }}
+            VITE_REVERB_APP_KEY=${{ env.VITE_REVERB_APP_KEY }}
+            VITE_REVERB_HOST=${{ env.VITE_REVERB_HOST }}
+            VITE_REVERB_PORT=${{ env.VITE_REVERB_PORT }}
+            VITE_REVERB_SCHEME=${{ env.VITE_REVERB_SCHEME }}
           tags: |
             ${{ env.IMAGE }}:${{ github.sha }}
             ${{ env.IMAGE }}:latest
