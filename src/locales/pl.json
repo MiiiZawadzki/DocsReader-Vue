@@ -287,28 +287,43 @@
         },
         "settings": {
             "title": "Ustawienia",
+            "subtitle": "Zaktualizuj swój profil i dane bezpieczeństwa",
             "profile": {
-                "created": "Konto założone:"
+                "created": "Konto założone:",
+                "member_since": "Użytkownik od"
+            },
+            "sections": {
+                "account": "Konto",
+                "account_help": "Twój profil i dane bezpieczeństwa"
             },
             "fields": {
                 "name": {
                     "name": "Nazwa",
-                    "description": "Nazwa, która będzie używana w aplikacji"
+                    "description": "Nazwa, która będzie używana w aplikacji",
+                    "placeholder": "Twoja nazwa"
                 },
                 "email": {
                     "name": "Email",
-                    "description": "Email, który będzie używany w aplikacji"
+                    "description": "Email, który będzie używany w aplikacji",
+                    "placeholder": "ty@example.com"
                 },
                 "password": {
                     "name": "Hasło",
-                    "description": "Hasło, które będzie używane w aplikacji"
+                    "description": "Hasło, które będzie używane w aplikacji",
+                    "placeholder": "Nowe hasło",
+                    "masked_value": "••••••••"
                 },
-                "save": "Zapisz"
+                "save": "Zapisz",
+                "edit": "Edytuj",
+                "cancel": "Anuluj",
+                "no_changes": "Brak zmian"
             },
             "authorization": {
                 "title": "Wymagana autoryzacja",
+                "subtitle": "Wprowadź ponownie hasło, aby zatwierdzić zmianę",
                 "password_name": "Hasło",
                 "password_description": "Wprowadź bieżące hasło, aby autoryzować żądanie",
+                "password_placeholder": "Bieżące hasło",
                 "authorize": "Autoryzuj",
                 "cancel": "Anuluj"
             }

@@ -288,28 +288,43 @@
         },
         "settings": {
             "title": "Settings",
+            "subtitle": "Update your profile and security details",
             "profile": {
-                "created": "Account created:"
+                "created": "Account created:",
+                "member_since": "Member since"
+            },
+            "sections": {
+                "account": "Account",
+                "account_help": "Your profile and security details"
             },
             "fields": {
                 "name": {
                     "name": "Name",
-                    "description": "Name that will be used in the application"
+                    "description": "Name that will be used in the application",
+                    "placeholder": "Your name"
                 },
                 "email": {
                     "name": "Email",
-                    "description": "Email that will be used in the application"
+                    "description": "Email that will be used in the application",
+                    "placeholder": "you@example.com"
                 },
                 "password": {
                     "name": "Password",
-                    "description": "Password that will be used in the application"
+                    "description": "Password that will be used in the application",
+                    "placeholder": "New password",
+                    "masked_value": "••••••••"
                 },
-                "save": "Save"
+                "save": "Save",
+                "edit": "Edit",
+                "cancel": "Cancel",
+                "no_changes": "No changes"
             },
             "authorization": {
                 "title": "Authorization Required",
+                "subtitle": "Re-enter your password to apply this change",
                 "password_name": "Password",
                 "password_description": "Enter the current password to authorize the request",
+                "password_placeholder": "Current password",
                 "authorize": "Authorize",
                 "cancel": "Cancel"
             }
