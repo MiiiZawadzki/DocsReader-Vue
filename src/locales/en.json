@@ -58,7 +58,9 @@
             "open_label": "Open menu",
             "close_label": "Close menu",
             "aria_label": "Main navigation",
-            "language_label": "Language"
+            "language_label": "Language",
+            "section_navigation": "Navigation",
+            "section_account": "Account"
         },
         "welcome": {
             "tagline": "Documents that get read.",

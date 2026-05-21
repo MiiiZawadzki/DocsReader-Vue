@@ -57,7 +57,9 @@
             "open_label": "Otwórz menu",
             "close_label": "Zamknij menu",
             "aria_label": "Nawigacja główna",
-            "language_label": "Język"
+            "language_label": "Język",
+            "section_navigation": "Nawigacja",
+            "section_account": "Konto"
         },
         "welcome": {
             "tagline": "Dokumenty, które zostają przeczytane.",
