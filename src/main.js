@@ -14,7 +14,6 @@ import vCan from './directives/can'
 
 axios.defaults.baseURL = import.meta.env.VITE_API_URL
 axios.defaults.withCredentials = true
-axios.defaults.withXSRFToken = true
 
 const app = createApp(App)
 
@@ -35,6 +34,45 @@ axios.interceptors.request.use((config) => {
   config.headers['Accept-Language'] = locale
   return config
 })
+
+// Transparent JWT refresh: on a single 401 we try /api/refresh once and replay
+// the original request. Anything past that bubbles up so the router can punt
+// the user back to /login.
+let refreshInFlight = null
+axios.interceptors.response.use(
+  (response) => response,
+  async (error) => {
+    const original = error.config
+    const status = error.response?.status
+    const url = original?.url ?? ''
+
+    if (
+      status !== 401 ||
+      original?._retry ||
+      url.endsWith('/api/login') ||
+      url.endsWith('/api/refresh') ||
+      url.endsWith('/api/logout')
+    ) {
+      return Promise.reject(error)
+    }
+
+    original._retry = true
+    refreshInFlight = refreshInFlight ?? axios.post('/api/refresh').finally(() => {
+      refreshInFlight = null
+    })
+
+    try {
+      await refreshInFlight
+      return axios(original)
+    } catch (refreshError) {
+      const store = useAuthStore()
+      store.user = null
+      store.isAuthenticated = false
+      router.push('/login')
+      return Promise.reject(refreshError)
+    }
+  },
+)
 
 router.afterEach((to) => {
   const t = i18nInstance.global.t

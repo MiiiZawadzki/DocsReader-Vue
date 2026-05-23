@@ -19,7 +19,6 @@ export const useAuthStore = defineStore('auth', {
     actions: {
         async login(credentials) {
             try {
-                await axios.get('/sanctum/csrf-cookie');
                 const response = await axios.post('/api/login', credentials);
 
                 if (response.data.user) {
@@ -39,7 +38,6 @@ export const useAuthStore = defineStore('auth', {
         },
         async register(credentials) {
             try {
-                await axios.get('/sanctum/csrf-cookie');
                 const response = await axios.post('/api/register', credentials);
                 this.flash = response.data.message;
 
@@ -63,13 +61,15 @@ export const useAuthStore = defineStore('auth', {
             }
         },
         async logout() {
-            const response = await axios.post('/api/logout');
-            destroyEcho();
-            this.user = null;
-            this.isAuthenticated = false;
-            this.flash = response.data.message;
-
-            router.push('/login');
+            try {
+                const response = await axios.post('/api/logout');
+                this.flash = response.data?.message ?? '';
+            } finally {
+                destroyEcho();
+                this.user = null;
+                this.isAuthenticated = false;
+                router.push('/login');
+            }
         },
         clearErrors() {
             this.errors = {};

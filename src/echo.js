@@ -21,8 +21,8 @@ export function createEcho() {
     wssPort: Number(import.meta.env.VITE_REVERB_PORT) || 443,
     forceTLS: scheme === 'https',
     enabledTransports: ['ws', 'wss'],
-    // Sanctum cookie auth: hit /broadcasting/auth on the API host with credentials.
-    // axios already carries the XSRF-TOKEN header thanks to withXSRFToken.
+    // JWT cookie auth: hit /broadcasting/auth on the API host. The HttpOnly
+    // jwt_token cookie rides along thanks to axios.defaults.withCredentials.
     authorizer: (channel) => ({
       authorize: (socketId, callback) => {
         axios
