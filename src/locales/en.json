@@ -346,6 +346,42 @@
             "title": "Document Statistics",
             "subtitle": "How readers are engaging with this document"
         },
+        "engagement": {
+            "title": "Engagement",
+            "subtitle": "How long readers spend on each page, and who has completed the document",
+            "cards": {
+                "sessions": "Reading sessions",
+                "avg_time": "Avg time per session",
+                "completion": "Completion rate",
+                "skim_rate": "Skim rate"
+            },
+            "heatmap": {
+                "title": "Per-page average time",
+                "threshold": "Required per page: {seconds}s",
+                "page_label": "Page {n}",
+                "viewers": "{n} readers"
+            },
+            "sessions": {
+                "title": "Recent sessions",
+                "total_label": "{n} total",
+                "status_confirmed": "Confirmed",
+                "status_reading": "Reading",
+                "status_ended": "Ended",
+                "unknown_user": "Unknown reader",
+                "meta_started": "Started {date}",
+                "meta_active": "{time} active",
+                "meta_page": "page {page} of {total}",
+                "meta_page_no_total": "page {page}",
+                "meta_furthest_page": "reached page {page} of {total}",
+                "meta_furthest_page_no_total": "reached page {page}",
+                "confirmed_at_rel": "Confirmed {when}",
+                "last_active_rel": "Last active {when}",
+                "empty": "No reading sessions yet",
+                "page_label": "Page {current} of {last}",
+                "prev": "Previous",
+                "next": "Next"
+            }
+        },
         "manage_documents_document_delete": {
             "title": "Delete Document",
             "subtitle": "This action is permanent. Read carefully before confirming.",
@@ -382,7 +418,14 @@
         "zoom_out": "Zoom out",
         "reset_zoom": "Reset zoom",
         "fullscreen": "Fullscreen",
-        "exit_fullscreen": "Exit fullscreen"
+        "exit_fullscreen": "Exit fullscreen",
+        "engagement_required_title": "More reading time needed",
+        "engagement_required_intro": "You haven't spent the required time on every page yet.",
+        "engagement_pages_remaining": "Pages still needing attention: {pages}",
+        "engagement_min_seconds": "Minimum per page: {seconds}s",
+        "certificate_label": "Certificate of completion",
+        "certificate_copy": "Copy ID",
+        "certificate_copied": "Copied"
     },
     "preview_meta": {
         "by_label": "by",

@@ -7,8 +7,9 @@ import {
   ArrowsPointingOutIcon,
   ArrowsPointingInIcon,
 } from '@heroicons/vue/24/outline'
-import { onMounted, ref, onUnmounted, computed } from 'vue'
+import { onMounted, ref, onUnmounted, computed, watch } from 'vue'
 import { usePdf } from '@/composables/usePdf'
+import { useEngagementTracker } from '@/composables/useEngagementTracker'
 import ErrorScreen from '@/components/ErrorScreen.vue'
 import ConfirmSection from './pdf/ConfirmSection.vue'
 import Tooltip from '@/components/Tooltip.vue'
@@ -26,9 +27,29 @@ const totalPageNumber = ref(null)
 const nextPageDelay = ref(null)
 const hasDeclaration = ref(false)
 const declaration = ref('')
-const confirmButtonDisabled = ref(true)
 const isRead = ref(false)
 const readDate = ref(null)
+const certificateId = ref(null)
+const engagementBlocker = ref(null)
+
+const tracker = useEngagementTracker({
+  documentUuid: props.pdf?.id,
+  currentPageRef: actualPage,
+  totalPagesRef: totalPageNumber,
+})
+
+// Latches once the user has reached the last page. Stays true if they navigate
+// back — without this, fixing a 422-flagged page would re-disable the button
+// and force them to walk back to the end again.
+const hasReachedEnd = ref(false)
+watch([actualPage, totalPageNumber], ([page, total]) => {
+  if (total && page >= total) hasReachedEnd.value = true
+})
+
+const confirmButtonDisabled = computed(() => {
+  if (isRead.value) return true
+  return !hasReachedEnd.value
+})
 
 const BASE_SCALE = 1.5
 const scale = ref(1)
@@ -82,10 +103,20 @@ onMounted(async () => {
     totalPageNumber.value = pdf.numPages
     isRead.value = props.pdf.isRead
     readDate.value = props.pdf.readDate
-    startButtonDelay()
-    if (actualPage.value === totalPageNumber.value) {
-      confirmButtonDisabled.value = false
+    certificateId.value = props.pdf.certificateId ?? null
+
+    if (!isRead.value) {
+      await tracker.start()
+      const resume = Math.min(
+        Math.max(1, tracker.resumePage.value || 1),
+        totalPageNumber.value || 1,
+      )
+      if (resume !== actualPage.value) {
+        actualPage.value = resume
+      }
     }
+
+    startButtonDelay()
     await rerender()
   } catch (error) {
     isError.value = true
@@ -112,8 +143,6 @@ async function nextPage() {
     clearInterval(intervalId)
     nextPageDelay.value = props.pdf.delay
     startButtonDelay()
-    if (actualPage.value === totalPageNumber.value)
-      confirmButtonDisabled.value = false
     await rerender()
   }
 }
@@ -191,9 +220,22 @@ function endPan() {
 
 const confirmButtonClicked = async () => {
   try {
-    await axios.post(`/api/document-reads/${props.pdf.id}`)
+    engagementBlocker.value = null
+    const response = await axios.post(`/api/document-reads/${props.pdf.id}`, {
+      session_uuid: tracker.sessionUuid.value,
+    })
+    certificateId.value = response.data?.certificateId ?? certificateId.value
     emit('reload-pdf')
   } catch (error) {
+    const status = error?.response?.status
+    const data = error?.response?.data
+    if (status === 422 && Array.isArray(data?.missing_pages)) {
+      engagementBlocker.value = {
+        missingPages: data.missing_pages,
+        minSeconds: data.min_seconds_per_page ?? 0,
+      }
+      return
+    }
     isError.value = true
   }
 }
@@ -356,6 +398,8 @@ const confirmButtonClicked = async () => {
       :confirmButtonDisabled="confirmButtonDisabled"
       :is-read="isRead"
       :date="readDate"
+      :certificate-id="certificateId"
+      :engagement-blocker="engagementBlocker"
       @confirm-btn-clicked="confirmButtonClicked"
     />
   </div>

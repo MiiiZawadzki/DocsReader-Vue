@@ -9,6 +9,7 @@ import LoadingScreen from '@/components/LoadingScreen.vue'
 import PieChart from '@/components/PieChart.vue'
 import StatsArea from '@/components/StatsArea.vue'
 import DocumentTabs from '@/components/manage/DocumentTabs.vue'
+import DocumentEngagementSection from '@/components/manage/DocumentEngagementSection.vue'
 import { echo } from '@/echo'
 
 const route = useRoute()
@@ -98,6 +99,10 @@ onBeforeUnmount(() => {
             <PieChart :url="chart.url" />
           </ChartArea>
         </div>
+        <DocumentEngagementSection
+          :document-uuid="documentId"
+          :refresh-token="state.refreshToken"
+        />
       </template>
     </div>
   </div>

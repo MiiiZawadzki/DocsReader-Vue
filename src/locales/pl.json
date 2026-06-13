@@ -345,6 +345,42 @@
             "title": "Statystyki Dokumentu",
             "subtitle": "Jak czytelnicy korzystają z tego dokumentu"
         },
+        "engagement": {
+            "title": "Zaangażowanie",
+            "subtitle": "Ile czasu czytelnicy spędzają na każdej stronie i kto ukończył dokument",
+            "cards": {
+                "sessions": "Sesje czytania",
+                "avg_time": "Średni czas sesji",
+                "completion": "Wskaźnik ukończenia",
+                "skim_rate": "Wskaźnik przelotnego czytania"
+            },
+            "heatmap": {
+                "title": "Średni czas na stronę",
+                "threshold": "Wymagane na stronę: {seconds}s",
+                "page_label": "Strona {n}",
+                "viewers": "{n} czytelników"
+            },
+            "sessions": {
+                "title": "Ostatnie sesje",
+                "total_label": "{n} łącznie",
+                "status_confirmed": "Potwierdzona",
+                "status_reading": "Czytanie",
+                "status_ended": "Zakończona",
+                "unknown_user": "Nieznany czytelnik",
+                "meta_started": "Rozpoczęto {date}",
+                "meta_active": "{time} aktywnie",
+                "meta_page": "strona {page} z {total}",
+                "meta_page_no_total": "strona {page}",
+                "meta_furthest_page": "doszedł do strony {page} z {total}",
+                "meta_furthest_page_no_total": "doszedł do strony {page}",
+                "confirmed_at_rel": "Potwierdzono {when}",
+                "last_active_rel": "Ostatnia aktywność {when}",
+                "empty": "Brak sesji czytania",
+                "page_label": "Strona {current} z {last}",
+                "prev": "Poprzednia",
+                "next": "Następna"
+            }
+        },
         "manage_documents_document_delete": {
             "title": "Usuń dokument",
             "subtitle": "Ta operacja jest nieodwracalna. Przeczytaj uważnie przed potwierdzeniem.",
@@ -381,7 +417,14 @@
         "zoom_out": "Pomniejsz",
         "reset_zoom": "Resetuj powiększenie",
         "fullscreen": "Pełny ekran",
-        "exit_fullscreen": "Wyjdź z pełnego ekranu"
+        "exit_fullscreen": "Wyjdź z pełnego ekranu",
+        "engagement_required_title": "Wymagany dłuższy czas czytania",
+        "engagement_required_intro": "Nie spędziłeś jeszcze wymaganego czasu na każdej stronie.",
+        "engagement_pages_remaining": "Strony wymagające uwagi: {pages}",
+        "engagement_min_seconds": "Minimum na stronę: {seconds}s",
+        "certificate_label": "Certyfikat potwierdzenia",
+        "certificate_copy": "Kopiuj ID",
+        "certificate_copied": "Skopiowano"
     },
     "preview_meta": {
         "by_label": "Autor:",
