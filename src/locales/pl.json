@@ -206,6 +206,10 @@
                         "placeholder": "Opis Dokumentu",
                         "help": "Wprowadź opis Dokumentu"
                     },
+                    "requires_confirmation": {
+                        "name": "Wymagaj potwierdzenia odczytu",
+                        "help": "Czytelnicy muszą potwierdzić, że zapoznali się z dokumentem, zanim zostanie oznaczony jako ukończony"
+                    },
                     "declaration": {
                         "name": "Deklaracja",
                         "placeholder": "Deklaracja Dokumentu",
@@ -213,7 +217,7 @@
                     },
                     "delay": {
                         "name": "Opóźnienie strony [s]",
-                        "placeholder": "Opóźnienie strony",
+                        "placeholder": "0",
                         "help": "Wprowadź opóźnienie strony (minimalny czas odczytu strony w sekundach)"
                     },
                     "date_from": {
@@ -425,6 +429,9 @@
         "certificate_label": "Certyfikat potwierdzenia",
         "certificate_copy": "Kopiuj ID",
         "certificate_copied": "Skopiowano"
+    },
+    "badges": {
+        "confirmation_required": "Wymagane potwierdzenie"
     },
     "preview_meta": {
         "by_label": "Autor:",

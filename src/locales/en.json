@@ -207,6 +207,10 @@
                         "placeholder": "Document description",
                         "help": "Please enter the description of the Document"
                     },
+                    "requires_confirmation": {
+                        "name": "Require read confirmation",
+                        "help": "Readers must confirm they have read the document before it is marked as complete"
+                    },
                     "declaration": {
                         "name": "Declaration",
                         "placeholder": "Document declaration",
@@ -214,7 +218,7 @@
                     },
                     "delay": {
                         "name": "Page delay [s]",
-                        "placeholder": "Document delay",
+                        "placeholder": "0",
                         "help": "Please enter the page delay (minimum page read time in seconds)"
                     },
                     "date_from": {
@@ -426,6 +430,9 @@
         "certificate_label": "Certificate of completion",
         "certificate_copy": "Copy ID",
         "certificate_copied": "Copied"
+    },
+    "badges": {
+        "confirmation_required": "Confirmation required"
     },
     "preview_meta": {
         "by_label": "by",

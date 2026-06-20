@@ -17,7 +17,7 @@ const state = reactive({
     description: null,
     status: {},
     fileUrl: null,
-    hasDeclaration: null,
+    requiresConfirmation: null,
     declaration: null,
     delay: null,
     userTag: null,

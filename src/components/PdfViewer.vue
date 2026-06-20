@@ -25,7 +25,7 @@ const emit = defineEmits(['reload-pdf'])
 const actualPage = ref(1)
 const totalPageNumber = ref(null)
 const nextPageDelay = ref(null)
-const hasDeclaration = ref(false)
+const requiresConfirmation = ref(false)
 const declaration = ref('')
 const isRead = ref(false)
 const readDate = ref(null)
@@ -99,7 +99,7 @@ onMounted(async () => {
     pdf = await loadPdf(props.pdf.fileUrl)
     nextPageDelay.value = props.pdf.delay
     declaration.value = props.pdf.declaration
-    hasDeclaration.value = props.pdf.hasDeclaration
+    requiresConfirmation.value = props.pdf.requiresConfirmation
     totalPageNumber.value = pdf.numPages
     isRead.value = props.pdf.isRead
     readDate.value = props.pdf.readDate
@@ -109,7 +109,7 @@ onMounted(async () => {
       await tracker.start()
       const resume = Math.min(
         Math.max(1, tracker.resumePage.value || 1),
-        totalPageNumber.value || 1,
+        totalPageNumber.value || 1
       )
       if (resume !== actualPage.value) {
         actualPage.value = resume
@@ -393,7 +393,7 @@ const confirmButtonClicked = async () => {
     </div>
 
     <ConfirmSection
-      v-if="hasDeclaration"
+      v-if="requiresConfirmation"
       :declaration="declaration"
       :confirmButtonDisabled="confirmButtonDisabled"
       :is-read="isRead"

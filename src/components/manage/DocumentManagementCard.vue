@@ -8,6 +8,7 @@ import {
   UserPlusIcon,
   CalendarDaysIcon,
   DocumentTextIcon,
+  LockClosedIcon,
 } from '@heroicons/vue/24/outline'
 import DocumentActionButton from '@/components/manage/DocumentActionButton.vue'
 
@@ -33,11 +34,20 @@ defineProps({
         >
           <DocumentTextIcon class="h-5 w-5" />
         </div>
-        <h3
-          class="text-base font-medium text-neutral-900 leading-snug line-clamp-2 flex-1 min-w-0 group-hover:text-app-red transition-colors"
-        >
-          {{ document.name }}
-        </h3>
+        <div class="flex-1 min-w-0">
+          <h3
+            class="text-base font-medium text-neutral-900 leading-snug line-clamp-2 group-hover:text-app-red transition-colors"
+          >
+            {{ document.name }}
+          </h3>
+          <span
+            v-if="document.requiresConfirmation"
+            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-app-red/10 text-app-red text-xs font-medium mt-1"
+          >
+            <LockClosedIcon class="h-3 w-3" />
+            {{ $t('badges.confirmation_required') }}
+          </span>
+        </div>
       </div>
 
       <div class="mt-4 flex flex-wrap items-center gap-2">

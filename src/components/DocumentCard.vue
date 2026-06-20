@@ -5,6 +5,7 @@ import {
   CheckIcon,
   CalendarDaysIcon,
   ArrowRightIcon,
+  LockClosedIcon,
 } from '@heroicons/vue/24/outline'
 import { useRouter } from 'vue-router'
 
@@ -70,6 +71,13 @@ function goToDocument() {
           >
             <PulsingDot color="app-red" :size="1.5" />
             {{ document.status?.name ?? $t('views.documents.segments.unread') }}
+          </span>
+          <span
+            v-if="document.requiresConfirmation"
+            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-app-red/10 text-app-red text-xs font-medium"
+          >
+            <LockClosedIcon class="h-3 w-3" />
+            {{ $t('badges.confirmation_required') }}
           </span>
         </div>
         <span

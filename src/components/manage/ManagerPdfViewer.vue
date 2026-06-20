@@ -21,7 +21,7 @@ const props = defineProps({
 const actualPage = ref(1)
 const totalPageNumber = ref(null)
 const nextPageDelay = ref(null)
-const hasDeclaration = ref(false)
+const requiresConfirmation = ref(false)
 const declaration = ref('')
 const confirmButtonDisabled = ref(true)
 
@@ -69,7 +69,7 @@ onMounted(async () => {
     pdf = await loadPdf(props.pdf.fileUrl)
     nextPageDelay.value = props.pdf.delay
     declaration.value = props.pdf.declaration
-    hasDeclaration.value = props.pdf.hasDeclaration
+    requiresConfirmation.value = props.pdf.requiresConfirmation
     totalPageNumber.value = pdf.numPages
     startButtonDelay()
     if (actualPage.value === totalPageNumber.value) {
@@ -333,7 +333,7 @@ const confirmButtonClicked = () => {
     </div>
 
     <ConfirmSection
-      v-if="hasDeclaration"
+      v-if="requiresConfirmation"
       :declaration="declaration"
       :confirmButtonDisabled="confirmButtonDisabled"
       :is-read="false"

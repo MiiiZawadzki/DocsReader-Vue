@@ -15,6 +15,7 @@ const { t } = useI18n()
 const document = ref({
   title: '',
   description: '',
+  requires_confirmation: false,
   declaration: '',
   delay: 0,
   date_from: '',
@@ -46,6 +47,10 @@ const submit = async () => {
     const bodyFormData = new FormData()
     bodyFormData.append('title', document.value.title)
     bodyFormData.append('description', document.value.description)
+    bodyFormData.append(
+      'requires_confirmation',
+      document.value.requires_confirmation ? '1' : '0'
+    )
     bodyFormData.append('declaration', document.value.declaration)
     bodyFormData.append('delay', document.value.delay)
     bodyFormData.append('date_from', document.value.date_from)
@@ -70,6 +75,7 @@ const reset = () => {
   document.value = {
     title: '',
     description: '',
+    requires_confirmation: false,
     declaration: '',
     delay: 0,
     date_from: '',
@@ -208,22 +214,91 @@ const reset = () => {
       </header>
 
       <div class="grid grid-cols-1 xl:grid-cols-2 gap-6">
-        <div class="flex flex-col">
-          <label for="declaration" class="form-label">
-            {{ $t('views.manage_documents.create.fields.declaration.name') }}
-          </label>
-          <textarea
-            id="declaration"
-            rows="3"
-            class="form-input resize-y"
-            v-model="document.declaration"
-            :placeholder="
-              $t('views.manage_documents.create.fields.declaration.placeholder')
+        <div class="flex flex-col xl:col-span-2">
+          <label
+            class="block p-4 rounded-xl border transition-colors cursor-pointer"
+            :class="
+              document.requires_confirmation
+                ? 'bg-app-red/5 border-app-red/20'
+                : 'bg-white border-neutral-200 hover:border-neutral-300'
             "
-          ></textarea>
-          <small class="form-help">
-            {{ $t('views.manage_documents.create.fields.declaration.help') }}
-          </small>
+          >
+            <div class="flex items-center gap-3">
+              <div class="relative flex items-center">
+                <input
+                  id="requires_confirmation"
+                  type="checkbox"
+                  class="peer sr-only"
+                  v-model="document.requires_confirmation"
+                />
+                <div
+                  class="h-5 w-5 rounded border-2 transition-all duration-150 flex items-center justify-center"
+                  :class="
+                    document.requires_confirmation
+                      ? 'bg-app-red border-app-red'
+                      : 'bg-white border-neutral-300 peer-hover:border-neutral-400'
+                  "
+                >
+                  <svg
+                    v-if="document.requires_confirmation"
+                    class="h-3.5 w-3.5 text-white"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    stroke-width="3"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      d="M5 13l4 4L19 7"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <span
+                class="text-sm font-semibold text-neutral-900 transition-colors"
+                :class="document.requires_confirmation ? 'text-app-red' : ''"
+              >
+                {{
+                  $t(
+                    'views.manage_documents.create.fields.requires_confirmation.name'
+                  )
+                }}
+              </span>
+            </div>
+            <small
+              class="block mt-1 ms-8 text-xs text-neutral-500 leading-relaxed"
+            >
+              {{
+                $t(
+                  'views.manage_documents.create.fields.requires_confirmation.help'
+                )
+              }}
+            </small>
+          </label>
+
+          <div
+            v-if="document.requires_confirmation"
+            class="mt-3 ms-8 ps-4 border-s-2 border-app-red/20 flex flex-col transition-all duration-300 ease-out"
+          >
+            <label for="declaration" class="form-label">
+              {{ $t('views.manage_documents.create.fields.declaration.name') }}
+            </label>
+            <textarea
+              id="declaration"
+              rows="3"
+              class="form-input resize-y"
+              v-model="document.declaration"
+              :placeholder="
+                $t(
+                  'views.manage_documents.create.fields.declaration.placeholder'
+                )
+              "
+            ></textarea>
+            <small class="form-help">
+              {{ $t('views.manage_documents.create.fields.declaration.help') }}
+            </small>
+          </div>
         </div>
 
         <div class="flex flex-col">
