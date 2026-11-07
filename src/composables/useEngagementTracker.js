@@ -72,25 +72,15 @@ export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesR
     pageActiveSeconds.value = next
   }
 
-  const flush = async ({ keepalive = false } = {}) => {
+  const flush = async () => {
     if (!sessionUuid.value || buffer.length === 0) return
-
-    const url = `/api/reading-sessions/${sessionUuid.value}/ticks`
-
-    // The page is going away, so don't wait for an in-flight request: send whatever is buffered now
-    if (keepalive) {
-      sendBeacon(url, { ticks: buffer })
-      buffer = []
-      return
-    }
-
     if (inFlightFlush) return inFlightFlush
 
     const batch = buffer
     buffer = []
 
     inFlightFlush = axios
-      .post(url, { ticks: batch })
+      .post(`/api/reading-sessions/${sessionUuid.value}/ticks`, { ticks: batch })
       .catch(() => {
         // Re-queue at the head so retries are ordered. Drop overflow
         buffer = [...batch, ...buffer].slice(0, MAX_BUFFER_TICKS)
@@ -109,9 +99,13 @@ export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesR
     }
   }
 
-  const onBeforeUnload = () => {
-    flush({ keepalive: true })
-    if (sessionUuid.value) sendBeacon(`/api/reading-sessions/${sessionUuid.value}/end`)
+  // The page is going away: one beacon ends the session and carries whatever is still buffered, so the
+  // last ticks can't race a separate end request. It doesn't wait for an in-flight flush
+  const endWithBeacon = () => {
+    if (!sessionUuid.value) return
+    const ticks = buffer
+    buffer = []
+    sendBeacon(`/api/reading-sessions/${sessionUuid.value}/end`, ticks.length ? { ticks } : undefined)
   }
 
   watch(currentPageRef, (page, prev) => {
@@ -154,8 +148,8 @@ export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesR
         document.addEventListener('visibilitychange', onVisibilityChange)
       }
       if (typeof window !== 'undefined') {
-        window.addEventListener('beforeunload', onBeforeUnload)
-        window.addEventListener('pagehide', onBeforeUnload)
+        window.addEventListener('beforeunload', endWithBeacon)
+        window.addEventListener('pagehide', endWithBeacon)
       }
     } catch (e) {
       // If session start fails the viewer still works — confirm just falls back to legacy behavior, gated by the backward-compat branch in the backend.
@@ -172,11 +166,10 @@ export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesR
       document.removeEventListener('visibilitychange', onVisibilityChange)
     }
     if (typeof window !== 'undefined') {
-      window.removeEventListener('beforeunload', onBeforeUnload)
-      window.removeEventListener('pagehide', onBeforeUnload)
+      window.removeEventListener('beforeunload', endWithBeacon)
+      window.removeEventListener('pagehide', endWithBeacon)
     }
-    flush({ keepalive: true })
-    if (sessionUuid.value) sendBeacon(`/api/reading-sessions/${sessionUuid.value}/end`)
+    endWithBeacon()
     isStarted.value = false
   }
 
