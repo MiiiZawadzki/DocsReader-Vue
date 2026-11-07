@@ -8,6 +8,22 @@ const FLUSH_BUFFER_THRESHOLD = 6
 // Server-side cap is 15s; staying well under means a stalled flush doesn't lose ticks to the cap when it finally drains
 const MAX_BUFFER_TICKS = 100
 
+// sendBeacon ignores axios' baseURL, so beacon URLs must point at the API host explicitly
+const apiUrl = (path) => `${(import.meta.env.VITE_API_URL ?? '').replace(/\/$/, '')}${path}`
+
+// text/plain is CORS-safelisted, so the cross-origin beacon goes out without a preflight. The API decodes it back to JSON
+const sendBeacon = (path, payload) => {
+  if (typeof navigator === 'undefined' || !navigator.sendBeacon) return
+  try {
+    const body = payload === undefined
+      ? undefined
+      : new Blob([JSON.stringify(payload)], { type: 'text/plain;charset=UTF-8' })
+    navigator.sendBeacon(apiUrl(path), body)
+  } catch (e) {
+    // best-effort
+  }
+}
+
 export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesRef }) {
   const sessionUuid = ref(null)
   const resumePage = ref(1)
@@ -58,24 +74,20 @@ export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesR
 
   const flush = async ({ keepalive = false } = {}) => {
     if (!sessionUuid.value || buffer.length === 0) return
+
+    const url = `/api/reading-sessions/${sessionUuid.value}/ticks`
+
+    // The page is going away, so don't wait for an in-flight request: send whatever is buffered now
+    if (keepalive) {
+      sendBeacon(url, { ticks: buffer })
+      buffer = []
+      return
+    }
+
     if (inFlightFlush) return inFlightFlush
 
     const batch = buffer
     buffer = []
-
-    const url = `/api/reading-sessions/${sessionUuid.value}/ticks`
-
-    if (keepalive && typeof navigator !== 'undefined' && navigator.sendBeacon) {
-      try {
-        const blob = new Blob([JSON.stringify({ ticks: batch })], {
-          type: 'application/json',
-        })
-        navigator.sendBeacon(url, blob)
-      } catch (e) {
-        // best-effort
-      }
-      return
-    }
 
     inFlightFlush = axios
       .post(url, { ticks: batch })
@@ -99,13 +111,7 @@ export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesR
 
   const onBeforeUnload = () => {
     flush({ keepalive: true })
-    if (sessionUuid.value && typeof navigator !== 'undefined' && navigator.sendBeacon) {
-      try {
-        navigator.sendBeacon(`/api/reading-sessions/${sessionUuid.value}/end`)
-      } catch (e) {
-        // best-effort
-      }
-    }
+    if (sessionUuid.value) sendBeacon(`/api/reading-sessions/${sessionUuid.value}/end`)
   }
 
   watch(currentPageRef, (page, prev) => {
@@ -170,13 +176,7 @@ export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesR
       window.removeEventListener('pagehide', onBeforeUnload)
     }
     flush({ keepalive: true })
-    if (sessionUuid.value && typeof navigator !== 'undefined' && navigator.sendBeacon) {
-      try {
-        navigator.sendBeacon(`/api/reading-sessions/${sessionUuid.value}/end`)
-      } catch (e) {
-        // best-effort
-      }
-    }
+    if (sessionUuid.value) sendBeacon(`/api/reading-sessions/${sessionUuid.value}/end`)
     isStarted.value = false
   }
 
