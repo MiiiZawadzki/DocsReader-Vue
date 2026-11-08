@@ -2,6 +2,9 @@ import { ref, computed, watch, onUnmounted } from 'vue'
 import axios from 'axios'
 import { ulid } from 'ulid'
 
+// Reading time is sampled every second, so the page countdown moves with the time that's actually credited
+const SAMPLE_INTERVAL_MS = 1000
+// ...and sent as a tick once it reaches 5s on one page, or sooner when the page changes
 const TICK_INTERVAL_MS = 5000
 const FLUSH_INTERVAL_MS = 10000
 const FLUSH_BUFFER_THRESHOLD = 6
@@ -28,14 +31,17 @@ export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesR
   const sessionUuid = ref(null)
   const resumePage = ref(1)
   const minSecondsPerPage = ref(0)
-  // Mirror of server-side document_page_progress for user, incremented locally as ticks fire. Drives canConfirm without a server round-trip
+  // Mirror of server-side document_page_progress for user, incremented locally every sampled second. Drives the page
+  // countdown and canConfirm without a server round-trip
   const pageActiveSeconds = ref(new Map())
   const isStarted = ref(false)
 
-  let tickTimer = null
+  let sampleTimer = null
   let flushTimer = null
   let buffer = []
   let inFlightFlush = null
+  // Reading time on one page that hasn't been turned into a tick yet
+  let pending = null
 
   // Pages that haven't had the minimum reading time yet, by the same rule the server applies on confirm
   const pagesNeedingTime = computed(() => {
@@ -59,23 +65,32 @@ export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesR
     document.visibilityState === 'visible' &&
     document.hasFocus()
 
-  const pushTick = () => {
-    if (!isStarted.value) return
+  const commitPending = () => {
+    if (pending && pending.ms > 0 && buffer.length < MAX_BUFFER_TICKS) {
+      buffer.push({
+        clientEventId: ulid(),
+        pageNumber: pending.page,
+        activeMs: pending.ms,
+        occurredAt: new Date().toISOString(),
+      })
+    }
+    pending = null
+  }
+
+  const sample = () => {
+    if (!isStarted.value || !isCountable()) return
     const page = currentPageRef.value
     if (!page || page < 1) return
-    if (buffer.length >= MAX_BUFFER_TICKS) return
 
-    buffer.push({
-      clientEventId: ulid(),
-      pageNumber: page,
-      activeMs: TICK_INTERVAL_MS,
-      occurredAt: new Date().toISOString(),
-    })
+    if (pending && pending.page !== page) commitPending()
+    pending = pending ?? { page, ms: 0 }
+    pending.ms += SAMPLE_INTERVAL_MS
 
-    const seconds = TICK_INTERVAL_MS / 1000
     const next = new Map(pageActiveSeconds.value)
-    next.set(page, (next.get(page) ?? 0) + seconds)
+    next.set(page, (next.get(page) ?? 0) + SAMPLE_INTERVAL_MS / 1000)
     pageActiveSeconds.value = next
+
+    if (pending.ms >= TICK_INTERVAL_MS) commitPending()
   }
 
   const flush = async () => {
@@ -100,6 +115,7 @@ export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesR
 
   // Get everything recorded so far to the server, including ticks buffered while another flush was in flight
   const flushAll = async () => {
+    commitPending()
     if (inFlightFlush) await inFlightFlush
     await flush()
   }
@@ -115,14 +131,18 @@ export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesR
   // last ticks can't race a separate end request. It doesn't wait for an in-flight flush
   const endWithBeacon = () => {
     if (!sessionUuid.value) return
+    commitPending()
     const ticks = buffer
     buffer = []
     sendBeacon(`/api/reading-sessions/${sessionUuid.value}/end`, ticks.length ? { ticks } : undefined)
   }
 
   watch(currentPageRef, (page, prev) => {
-    // Force an immediate flush so the server's last_page advances right after the user navigates
-    if (page !== prev) flush()
+    // Close the previous page's tick and flush at once, so the server's last_page advances right after the user navigates
+    if (page !== prev) {
+      commitPending()
+      flush()
+    }
   })
 
   const start = async () => {
@@ -147,9 +167,7 @@ export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesR
 
       isStarted.value = true
 
-      tickTimer = setInterval(() => {
-        if (isCountable()) pushTick()
-      }, TICK_INTERVAL_MS)
+      sampleTimer = setInterval(sample, SAMPLE_INTERVAL_MS)
 
       flushTimer = setInterval(() => {
         if (buffer.length >= FLUSH_BUFFER_THRESHOLD) flush()
@@ -170,9 +188,9 @@ export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesR
   }
 
   const stop = () => {
-    if (tickTimer) clearInterval(tickTimer)
+    if (sampleTimer) clearInterval(sampleTimer)
     if (flushTimer) clearInterval(flushTimer)
-    tickTimer = null
+    sampleTimer = null
     flushTimer = null
     if (typeof document !== 'undefined') {
       document.removeEventListener('visibilitychange', onVisibilityChange)
@@ -194,6 +212,7 @@ export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesR
     resumePage,
     minSecondsPerPage,
     pageActiveSeconds,
+    isStarted,
     pagesNeedingTime,
     canConfirm,
     flushAll,

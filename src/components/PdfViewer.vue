@@ -24,7 +24,6 @@ const emit = defineEmits(['reload-pdf'])
 
 const actualPage = ref(1)
 const totalPageNumber = ref(null)
-const nextPageDelay = ref(null)
 const requiresConfirmation = ref(false)
 const declaration = ref('')
 const isRead = ref(false)
@@ -44,6 +43,14 @@ const tracker = useEngagementTracker({
 const hasReachedEnd = ref(false)
 watch([actualPage, totalPageNumber], ([page, total]) => {
   if (total && page >= total) hasReachedEnd.value = true
+})
+
+// Seconds the tracker still has to credit on this page. It pauses with the tracker (hidden tab, window not
+// focused) and is already zero on pages read before, so it can't run ahead of what the server will count
+const nextPageDelay = computed(() => {
+  if (isRead.value || !tracker.isStarted.value) return 0
+  const credited = tracker.pageActiveSeconds.value.get(actualPage.value) ?? 0
+  return Math.max(0, tracker.minSecondsPerPage.value - credited)
 })
 
 const isConfirming = ref(false)
@@ -77,7 +84,6 @@ const canvasContainerRef = ref(null)
 const isPanning = ref(false)
 let panState = null
 
-let intervalId = null
 let pdf = null
 let canvas = null
 let isError = ref(false)
@@ -89,20 +95,6 @@ const progress = computed(() => {
 
 const zoomPercent = computed(() => Math.round(scale.value * 100))
 
-const startButtonDelay = () => {
-  if (!isRead.value) {
-    intervalId = setInterval(() => {
-      if (nextPageDelay.value > 0) {
-        nextPageDelay.value--
-      } else {
-        clearInterval(intervalId)
-      }
-    }, 1000)
-  } else {
-    nextPageDelay.value = 0
-  }
-}
-
 const rerender = async () => {
   await renderPage(pdf, actualPage.value, canvas, scale.value * BASE_SCALE)
 }
@@ -111,7 +103,6 @@ onMounted(async () => {
   try {
     canvas = document.getElementById('the-canvas')
     pdf = await loadPdf(props.pdf.fileUrl)
-    nextPageDelay.value = props.pdf.delay
     declaration.value = props.pdf.declaration
     requiresConfirmation.value = props.pdf.requiresConfirmation
     totalPageNumber.value = pdf.numPages
@@ -130,7 +121,6 @@ onMounted(async () => {
       }
     }
 
-    startButtonDelay()
     await rerender()
   } catch (error) {
     isError.value = true
@@ -141,7 +131,6 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
-  clearInterval(intervalId)
   document.removeEventListener('fullscreenchange', handleFullscreenChange)
   window.removeEventListener('mousemove', onPan)
   window.removeEventListener('mouseup', endPan)
@@ -154,9 +143,6 @@ function handleFullscreenChange() {
 async function nextPage() {
   if (actualPage.value < totalPageNumber.value && nextPageDelay.value <= 0) {
     actualPage.value++
-    clearInterval(intervalId)
-    nextPageDelay.value = props.pdf.delay
-    startButtonDelay()
     await rerender()
   }
 }
@@ -164,8 +150,6 @@ async function nextPage() {
 async function prevPage() {
   if (actualPage.value > 1) {
     actualPage.value--
-    clearInterval(intervalId)
-    nextPageDelay.value = 0
     await rerender()
   }
 }
