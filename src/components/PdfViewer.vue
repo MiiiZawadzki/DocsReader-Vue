@@ -46,9 +46,23 @@ watch([actualPage, totalPageNumber], ([page, total]) => {
   if (total && page >= total) hasReachedEnd.value = true
 })
 
+const isConfirming = ref(false)
+
+// Mirrors the server's reading rule, so the button only enables once the confirmation can go through
 const confirmButtonDisabled = computed(() => {
-  if (isRead.value) return true
-  return !hasReachedEnd.value
+  if (isRead.value || isConfirming.value) return true
+  return !hasReachedEnd.value || !tracker.canConfirm.value
+})
+
+// Once at the end, say up front which pages still need time instead of waiting for the server to refuse
+const confirmBlocker = computed(() => {
+  if (engagementBlocker.value) return engagementBlocker.value
+  if (!hasReachedEnd.value || isRead.value || tracker.canConfirm.value) return null
+  return {
+    missingPages: tracker.pagesNeedingTime.value,
+    minSeconds: tracker.minSecondsPerPage.value,
+    message: null,
+  }
 })
 
 const BASE_SCALE = 1.5
@@ -219,8 +233,12 @@ function endPan() {
 }
 
 const confirmButtonClicked = async () => {
+  if (isConfirming.value) return
+  isConfirming.value = true
   try {
     engagementBlocker.value = null
+    // Up to ~10s of reading is still buffered locally; the server judges the confirmation on what it has received
+    await tracker.flushAll()
     const response = await axios.post(`/api/document-reads/${props.pdf.id}`, {
       session_uuid: tracker.sessionUuid.value,
     })
@@ -233,10 +251,14 @@ const confirmButtonClicked = async () => {
       engagementBlocker.value = {
         missingPages: data.missing_pages,
         minSeconds: data.min_seconds_per_page ?? 0,
+        // Refusals that aren't about pages (unknown page count, outside the validity window) only carry a message
+        message: data.missing_pages.length ? null : data.message,
       }
       return
     }
     isError.value = true
+  } finally {
+    isConfirming.value = false
   }
 }
 </script>
@@ -399,7 +421,7 @@ const confirmButtonClicked = async () => {
       :is-read="isRead"
       :date="readDate"
       :certificate-id="certificateId"
-      :engagement-blocker="engagementBlocker"
+      :engagement-blocker="confirmBlocker"
       @confirm-btn-clicked="confirmButtonClicked"
     />
   </div>

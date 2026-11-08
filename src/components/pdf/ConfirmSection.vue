@@ -151,31 +151,38 @@ const confirmButtonClicked = () => {
 
       <div
         v-if="engagementBlocker"
+        role="status"
+        aria-live="polite"
         class="mt-5 rounded-xl bg-app-red/5 ring-1 ring-app-red/20 p-4 text-sm text-app-red"
       >
-        <p class="font-semibold">
-          {{ $t('pdf_viewer.engagement_required_title') }}
+        <p v-if="engagementBlocker.message" class="text-neutral-700">
+          {{ engagementBlocker.message }}
         </p>
-        <p class="mt-1 text-neutral-700">
-          {{ $t('pdf_viewer.engagement_required_intro') }}
-        </p>
-        <p class="mt-2 text-neutral-700 tabular-nums">
-          {{
-            $t('pdf_viewer.engagement_pages_remaining', {
-              pages: engagementBlocker.missingPages.join(', '),
-            })
-          }}
-        </p>
-        <p
-          v-if="engagementBlocker.minSeconds"
-          class="text-neutral-500 tabular-nums"
-        >
-          {{
-            $t('pdf_viewer.engagement_min_seconds', {
-              seconds: engagementBlocker.minSeconds,
-            })
-          }}
-        </p>
+        <template v-else>
+          <p class="font-semibold">
+            {{ $t('pdf_viewer.engagement_required_title') }}
+          </p>
+          <p class="mt-1 text-neutral-700">
+            {{ $t('pdf_viewer.engagement_required_intro') }}
+          </p>
+          <p class="mt-2 text-neutral-700 tabular-nums">
+            {{
+              $t('pdf_viewer.engagement_pages_remaining', {
+                pages: engagementBlocker.missingPages.join(', '),
+              })
+            }}
+          </p>
+          <p
+            v-if="engagementBlocker.minSeconds"
+            class="text-neutral-500 tabular-nums"
+          >
+            {{
+              $t('pdf_viewer.engagement_min_seconds', {
+                seconds: engagementBlocker.minSeconds,
+              })
+            }}
+          </p>
+        </template>
       </div>
 
       <div class="mt-6">

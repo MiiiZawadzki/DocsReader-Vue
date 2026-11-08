@@ -37,15 +37,21 @@ export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesR
   let buffer = []
   let inFlightFlush = null
 
+  // Pages that haven't had the minimum reading time yet, by the same rule the server applies on confirm
+  const pagesNeedingTime = computed(() => {
+    const total = totalPagesRef.value
+    if (!total || total < 1 || !minSecondsPerPage.value) return []
+    const pages = []
+    for (let p = 1; p <= total; p++) {
+      if ((pageActiveSeconds.value.get(p) ?? 0) < minSecondsPerPage.value) pages.push(p)
+    }
+    return pages
+  })
+
   const canConfirm = computed(() => {
     const total = totalPagesRef.value
     if (!total || total < 1) return false
-    if (!minSecondsPerPage.value) return true
-    for (let p = 1; p <= total; p++) {
-      const seconds = pageActiveSeconds.value.get(p) ?? 0
-      if (seconds < minSecondsPerPage.value) return false
-    }
-    return true
+    return pagesNeedingTime.value.length === 0
   })
 
   const isCountable = () =>
@@ -90,6 +96,12 @@ export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesR
       })
 
     return inFlightFlush
+  }
+
+  // Get everything recorded so far to the server, including ticks buffered while another flush was in flight
+  const flushAll = async () => {
+    if (inFlightFlush) await inFlightFlush
+    await flush()
   }
 
   const onVisibilityChange = () => {
@@ -182,6 +194,8 @@ export function useEngagementTracker({ documentUuid, currentPageRef, totalPagesR
     resumePage,
     minSecondsPerPage,
     pageActiveSeconds,
+    pagesNeedingTime,
     canConfirm,
+    flushAll,
   }
 }
