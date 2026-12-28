@@ -27,24 +27,9 @@ env:
 jobs:
   # Gate: the image is only built and the GitOps tag only bumped when the suite passes.
   test:
-    runs-on: ubuntu-latest
     permissions:
       contents: read
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Set up Node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-          cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Run unit tests
-        run: npx vitest run
+    uses: ./.github/workflows/tests.yml
 
   deploy:
     needs: test
