@@ -3,6 +3,7 @@ import lines from '@/assets/lines.svg'
 import LocaleChanger from '@/components/LocaleChanger.vue'
 import UnderlineLink from '@/components/UnderlineLink.vue'
 import PulsingDot from '@/components/PulsingDot.vue'
+import AudienceSection from '@/components/welcome/AudienceSection.vue'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import {
   ArrowRightStartOnRectangleIcon,
@@ -105,7 +106,7 @@ const markRead = () => {
               />
             </RouterLink>
             <a
-              href="#features"
+              href="#audience"
               class="group inline-flex items-center gap-1 text-neutral-700 hover:text-app-red transition"
             >
               {{ $t('views.welcome.details_button') }}
@@ -176,13 +177,16 @@ const markRead = () => {
 
       <!-- Scroll cue -->
       <a
-        href="#features"
-        aria-label="Scroll to features"
+        href="#audience"
+        aria-label="Scroll to details"
         class="hidden md:flex absolute bottom-14 left-1/2 -translate-x-1/2 text-neutral-500 hover:text-app-red transition welcome-bounce"
       >
         <ArrowDownIcon class="h-5 w-5" />
       </a>
     </div>
+
+    <!-- Reader and manager -->
+    <AudienceSection />
 
     <!-- Features -->
     <section class="px-8 md:px-16 xl:px-24 pt-24 pb-12">
@@ -366,23 +370,12 @@ const markRead = () => {
 
     <!-- Footer -->
     <footer
-      class="mt-auto px-8 md:px-16 xl:px-24 pt-12 pb-6 flex flex-col md:flex-row items-center justify-between gap-3 text-sm text-neutral-500"
+      class="mt-auto px-8 md:px-16 xl:px-24 pt-12 pb-6 text-center md:text-left text-sm text-neutral-500"
     >
       <p>
         © {{ year }} {{ $t('app_name') }}.
         {{ $t('views.welcome.footer.rights') }}
       </p>
-      <nav class="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <a href="#" class="hover:text-app-red transition">
-          {{ $t('views.welcome.footer.privacy') }}
-        </a>
-        <a href="#" class="hover:text-app-red transition">
-          {{ $t('views.welcome.footer.terms') }}
-        </a>
-        <a href="#" class="hover:text-app-red transition">
-          {{ $t('views.welcome.footer.contact') }}
-        </a>
-      </nav>
     </footer>
   </div>
 </template>
