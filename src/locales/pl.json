@@ -66,6 +66,47 @@
             "app_description": "DocsReader to narzędzie do zarządzania dokumentami dla zespołów, które chcą mieć pewność, że ważne materiały docierają do właściwych osób. Przypisuj pliki PDF konkretnym odbiorcom, śledź potwierdzenia odczytu w czasie rzeczywistym i mierz zaangażowanie za pomocą wbudowanych statystyk — wszystko w jednym miejscu.",
             "details_button": "Zobacz więcej",
             "sign_in": "Logowanie",
+            "audience": {
+                "reader": {
+                    "label": "Dla czytelników",
+                    "title": "Każda strona ma swój czas",
+                    "image_alt": "Czytnik dokumentu na stronie 3 z 4 z odliczaniem do następnej strony",
+                    "countdown_label": "Jeszcze 6 sekund",
+                    "points": {
+                        "countdown": {
+                            "title": "Odliczanie na każdej stronie",
+                            "description": "Gdy się skończy, odblokuje się następna strona."
+                        },
+                        "pause": {
+                            "title": "Liczy się tylko prawdziwe czytanie",
+                            "description": "Po przejściu do innej karty licznik się zatrzymuje."
+                        },
+                        "confirm": {
+                            "title": "Potwierdzenie na końcu",
+                            "description": "Dostępne, gdy każda strona dostała swój czas."
+                        }
+                    }
+                },
+                "manager": {
+                    "label": "Dla menedżerów",
+                    "title": "Zobacz, kto naprawdę przeczytał",
+                    "image_alt": "Średni czas czytania każdej strony i lista sesji czytania z datami potwierdzeń",
+                    "points": {
+                        "pages": {
+                            "title": "Czas spędzony na każdej stronie",
+                            "description": "Zobacz, gdzie czytelnicy zwalniają, a które strony tylko przeglądają."
+                        },
+                        "sessions": {
+                            "title": "Każda sesja czytania",
+                            "description": "Kto otworzył dokument, dokąd dotarł i jak długo czytał."
+                        },
+                        "dates": {
+                            "title": "Potwierdzenia z datą",
+                            "description": "Wiesz, kto potwierdził przeczytanie i kiedy."
+                        }
+                    }
+                }
+            },
             "features_heading": "Co dostaniesz",
             "features": {
                 "assign": {
@@ -93,10 +134,7 @@
                 "subtitle": "Zaloguj się, aby przypisać pierwszy dokument i obserwować potwierdzenia odczytu na bieżąco."
             },
             "footer": {
-                "rights": "Wszelkie prawa zastrzeżone.",
-                "privacy": "Prywatność",
-                "terms": "Regulamin",
-                "contact": "Kontakt"
+                "rights": "Wszelkie prawa zastrzeżone."
             }
         },
         "login": {

@@ -67,6 +67,47 @@
             "app_description": "DocsReader is a document workflow tool for teams that need to make sure important materials actually reach the right people. Assign PDFs to specific recipients, watch read confirmations stream in live, and quantify engagement with built-in statistics — all in one place.",
             "details_button": "More details",
             "sign_in": "Sign in",
+            "audience": {
+                "reader": {
+                    "label": "For readers",
+                    "title": "Every page gets its time",
+                    "image_alt": "Document reader on page 3 of 4, with a countdown to the next page",
+                    "countdown_label": "6 seconds left",
+                    "points": {
+                        "countdown": {
+                            "title": "A countdown on each page",
+                            "description": "The next page unlocks when it ends."
+                        },
+                        "pause": {
+                            "title": "Only real reading counts",
+                            "description": "Switch tabs and the timer pauses."
+                        },
+                        "confirm": {
+                            "title": "Confirm at the end",
+                            "description": "Unlocked once every page has had its time."
+                        }
+                    }
+                },
+                "manager": {
+                    "label": "For managers",
+                    "title": "See who actually read it",
+                    "image_alt": "Average reading time per page and a list of reading sessions with confirmation dates",
+                    "points": {
+                        "pages": {
+                            "title": "Time spent on each page",
+                            "description": "See where readers slow down and which pages they only skim."
+                        },
+                        "sessions": {
+                            "title": "Every reading session",
+                            "description": "Who opened the document, how far they got and how long they read."
+                        },
+                        "dates": {
+                            "title": "Confirmations with a date",
+                            "description": "Know who confirmed reading, and when."
+                        }
+                    }
+                }
+            },
             "features_heading": "What you'll get",
             "features": {
                 "assign": {
@@ -94,10 +135,7 @@
                 "subtitle": "Sign in to assign your first document and see read confirmations arrive the moment they happen."
             },
             "footer": {
-                "rights": "All rights reserved.",
-                "privacy": "Privacy",
-                "terms": "Terms",
-                "contact": "Contact"
+                "rights": "All rights reserved."
             }
         },
         "login": {
