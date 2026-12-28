@@ -1,6 +1,19 @@
+<img src="docs/logo.png" alt="DocsReader logo" width="96">
+
 # DocsReader Vue
 
 This project is the frontend of the **DocsReader** app, built with Vue 3. DocsReader is used to share PDF documents with people and confirm that they have actually read them. The backend lives in a separate repository: [DocsReader-Laravel](https://github.com/MiiiZawadzki/DocsReader-Laravel).
+
+## Screenshots
+
+![Document reader showing page 3 of 4 and a countdown](docs/screenshots/reading.png)
+*Reading a document: the next page unlocks when the countdown next to the page number ends*
+
+![Statistics with the average time per page and a list of reading sessions](docs/screenshots/statistics.png)
+*Manager statistics: time spent on each page and who has confirmed reading*
+
+![Document list with read and unread documents](docs/screenshots/documents.png)
+*Document list: what is still waiting and what has been read*
 
 ## Features
 
