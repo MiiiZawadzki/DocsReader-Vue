@@ -26,7 +26,6 @@ env:
 
 jobs:
   # Gate: the image is only built and the GitOps tag only bumped when the suite passes.
-  # Drop --passWithNoTests once the first spec files exist.
   test:
     runs-on: ubuntu-latest
     permissions:
@@ -45,7 +44,7 @@ jobs:
         run: npm ci
 
       - name: Run unit tests
-        run: npx vitest run --passWithNoTests
+        run: npx vitest run
 
   deploy:
     needs: test
