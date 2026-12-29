@@ -1,4 +1,6 @@
 <script setup>
+import { ArrowRightIcon } from '@heroicons/vue/24/outline'
+
 defineProps({
   to: { type: String, required: true },
   title: { type: String, default: '' },
@@ -16,12 +18,9 @@ defineProps({
         <slot name="icon" />
         <h3 class="text-lg font-medium">{{ title }}</h3>
       </div>
-      <span
-        aria-hidden="true"
-        class="text-neutral-400 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-app-red"
-      >
-        →
-      </span>
+      <ArrowRightIcon
+        class="h-4 w-4 text-neutral-400 transition-transform duration-200 group-hover:translate-x-1 group-hover:text-app-red"
+      />
     </div>
     <p class="mt-3 text-sm leading-relaxed text-neutral-600 line-clamp-3">
       {{ description }}

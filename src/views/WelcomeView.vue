@@ -110,11 +110,9 @@ const markRead = () => {
               class="group inline-flex items-center gap-1 text-neutral-700 hover:text-app-red transition"
             >
               {{ $t('views.welcome.details_button') }}
-              <span
-                aria-hidden="true"
-                class="transition-transform duration-200 group-hover:translate-x-1"
-                >→</span
-              >
+              <ArrowRightIcon
+                class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+              />
             </a>
           </div>
         </div>
