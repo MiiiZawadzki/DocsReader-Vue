@@ -12,5 +12,10 @@ dist
 npm-debug.log*
 Dockerfile
 .dockerignore
+playwright.config.js
+e2e
+.e2e-dist
+playwright-report
+test-results
 README.md
 docs

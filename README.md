@@ -40,7 +40,7 @@ The interface is available in English and Polish, and updates in real time over 
 
 ## Setup
 
-You need Node.js 20 and a running [DocsReader API](https://github.com/MiiiZawadzki/DocsReader-Laravel).
+You need Node.js 22 and a running [DocsReader API](https://github.com/MiiiZawadzki/DocsReader-Laravel).
 
 1. Copy the `.env.example` file to `.env` and set the API and Reverb addresses
 
@@ -61,6 +61,14 @@ Run unit tests using:
 ```bash
 npm run test:unit
 ```
+
+End-to-end tests run in Playwright against a production build, with every API call mocked. They also compare each view with a saved screenshot, so they have to run in the Playwright container:
+```bash
+docker run --rm --ipc=host -v "$PWD":/app -v docsreader-e2e:/app/node_modules -w /app \
+  mcr.microsoft.com/playwright:v1.66.1-noble sh -c "npm ci && npm run test:e2e"
+```
+
+After an intended visual change, add `-- --update-snapshots` to `npm run test:e2e` and commit the new images from `e2e/__screenshots__`.
 
 ## Build
 Create a production build in the `dist` directory:
