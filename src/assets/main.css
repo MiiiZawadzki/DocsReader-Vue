@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
 
 /* Without this, `dark:` classes would follow the system preference */
 @custom-variant dark (&:is(.dark *));
@@ -43,6 +44,8 @@
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #404040;
   --sidebar-ring: #c72772;
+
+  --dot: rgb(15 23 42 / 0.1);
 }
 
 .dark {
@@ -67,6 +70,8 @@
   --sidebar: #1c1c1c;
   --sidebar-accent: #333333;
   --sidebar-border: #333333;
+
+  --dot: rgb(255 255 255 / 0.09);
 }
 
 @theme inline {
@@ -106,14 +111,29 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Dotted page background. Set --glow to add a gradient beneath the dots. */
+@utility bg-dots {
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(circle, var(--dot) 1px, transparent 1px), var(--glow, none);
+  background-size:
+    24px 24px,
+    100% 100%;
+}
+
 /* Tailwind 3 defaults the app still relies on */
 @layer base {
+  body {
+    background-color: var(--canvas);
+    color: var(--foreground);
+  }
+
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentcolor);
+    border-color: var(--border);
   }
 
   button:not(:disabled) {

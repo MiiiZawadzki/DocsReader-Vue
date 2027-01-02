@@ -15,18 +15,19 @@ function changeLocale(selected) {
   <div
     role="group"
     :aria-label="$t('views.menu.language_label')"
-    class="inline-flex items-center gap-0.5 bg-neutral-100 rounded-full p-0.5"
+    class="inline-flex items-center rounded-lg bg-border p-0.5"
   >
     <button
       v-for="locale in $i18n.availableLocales"
       :key="`locale-${locale}`"
       type="button"
+      :aria-pressed="$i18n.locale === locale"
       @click="changeLocale(locale)"
       :class="[
-        'rounded-full px-3 py-1 text-xs font-medium transition tabular-nums focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red',
+        'rounded-md px-2.5 py-1 text-xs font-medium transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring',
         $i18n.locale === locale
-          ? 'bg-app-red text-white shadow-xs'
-          : 'text-neutral-600 hover:text-app-red',
+          ? 'bg-background text-foreground shadow-xs'
+          : 'text-muted-foreground hover:text-foreground',
       ]"
     >
       {{ locale.toUpperCase() }}

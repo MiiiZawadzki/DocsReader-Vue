@@ -1,4 +1,5 @@
 {
+    "app_name": "DocsReader",
     "general": {
         "back": "Wróć",
         "success": "Sukces"
@@ -54,12 +55,11 @@
     },
     "views": {
         "menu": {
-            "open_label": "Otwórz menu",
             "close_label": "Zamknij menu",
             "aria_label": "Nawigacja główna",
             "language_label": "Język",
-            "section_navigation": "Nawigacja",
-            "section_account": "Konto"
+            "toggle_label": "Zwiń lub rozwiń menu",
+            "breadcrumbs_label": "Ścieżka nawigacji"
         },
         "welcome": {
             "tagline": "Dokumenty, które zostają przeczytane.",

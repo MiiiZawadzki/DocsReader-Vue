@@ -20,6 +20,14 @@ import DeleteView from '@/views/manage/DeleteView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
+  scrollBehavior: (to, from, savedPosition) => {
+    if (savedPosition) return savedPosition
+    if (to.hash) return { el: to.hash }
+
+    // Filters change the URL too, but shouldn't move the list
+    const view = (route) => route.matched[0]?.components.default
+    return view(to) === view(from) ? false : { top: 0 }
+  },
   routes: [
     {
       path: '/',
@@ -60,55 +68,83 @@ const router = createRouter({
       path: '/manage/documents/statistics',
       name: 'manage_documents_statistics',
       component: ManageStatisticsView,
-      meta: { requiresAuth: true, requiresPermission: 'manage-documents' },
+      meta: {
+        parent: 'manage_documents',
+        requiresAuth: true,
+        requiresPermission: 'manage-documents',
+      },
     },
     {
       path: '/manage/documents/create',
       name: 'manage_documents_create',
       component: CreateDocumentView,
-      meta: { requiresAuth: true, requiresPermission: 'manage-documents' },
+      meta: {
+        parent: 'manage_documents',
+        requiresAuth: true,
+        requiresPermission: 'manage-documents',
+      },
     },
     {
       path: '/manage/documents/:uuid',
       name: 'manage_documents_preview',
       component: ManagePreviewView,
-      meta: { requiresAuth: true, requiresPermission: 'manage-documents' },
+      meta: {
+        parent: 'manage_documents',
+        requiresAuth: true,
+        requiresPermission: 'manage-documents',
+      },
     },
     {
       path: '/manage/documents/:uuid/edit',
       name: 'manage_documents_edit',
       component: ManageEditView,
-      meta: { requiresAuth: true, requiresPermission: 'manage-documents' },
+      meta: {
+        parent: 'manage_documents',
+        requiresAuth: true,
+        requiresPermission: 'manage-documents',
+      },
     },
     {
       path: '/manage/documents/:uuid/users',
       name: 'manage_documents_users',
       component: ManageUsersView,
-      meta: { requiresAuth: true, requiresPermission: 'manage-documents' },
+      meta: {
+        parent: 'manage_documents',
+        requiresAuth: true,
+        requiresPermission: 'manage-documents',
+      },
     },
     {
       path: '/manage/documents/:uuid/statistics',
       name: 'manage_documents_document_statistics',
       component: ManageDocumentStatisticsView,
-      meta: { requiresAuth: true, requiresPermission: 'manage-documents' },
+      meta: {
+        parent: 'manage_documents',
+        requiresAuth: true,
+        requiresPermission: 'manage-documents',
+      },
     },
     {
       path: '/manage/documents/:uuid/delete',
       name: 'manage_documents_document_delete',
       component: DeleteView,
-      meta: { requiresAuth: true, requiresPermission: 'manage-documents' },
+      meta: {
+        parent: 'manage_documents',
+        requiresAuth: true,
+        requiresPermission: 'manage-documents',
+      },
     },
     {
       path: '/documents/history',
       name: 'document_history',
       component: HistoryView,
-      meta: { requiresAuth: true },
+      meta: { parent: 'documents', requiresAuth: true },
     },
     {
       path: '/documents/statistics',
       name: 'statistics',
       component: StatisticsView,
-      meta: { requiresAuth: true },
+      meta: { parent: 'documents', requiresAuth: true },
     },
     {
       path: '/documents/:status(unread|read)',
@@ -120,7 +156,7 @@ const router = createRouter({
       path: '/documents/:uuid',
       name: 'document_preview',
       component: PreviewView,
-      meta: { requiresAuth: true },
+      meta: { parent: 'documents', requiresAuth: true },
     },
     {
       path: '/settings',
