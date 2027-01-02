@@ -51,7 +51,7 @@ const isActive = (name) => route.name === name
   <div class="flex flex-wrap items-center gap-1 border-b border-neutral-200">
     <RouterLink
       :to="'/manage/documents'"
-      class="inline-flex items-center gap-2 px-3 py-3 text-sm font-medium text-neutral-500 hover:text-app-red border-b-2 -mb-px border-transparent transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red rounded-t me-2"
+      class="inline-flex items-center gap-2 px-3 py-3 text-sm font-medium text-neutral-500 hover:text-app-red border-b-2 -mb-px border-transparent transition-colors whitespace-nowrap focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red rounded-t me-2"
       :title="$t('menu.items.manage_documents')"
       :aria-label="$t('menu.items.manage_documents')"
     >
@@ -71,7 +71,7 @@ const isActive = (name) => route.name === name
       :key="tab.name"
       :to="{ name: tab.name, params: { uuid } }"
       :class="[
-        'inline-flex items-center gap-2 px-3 py-3 text-sm font-medium border-b-2 -mb-px transition-colors whitespace-nowrap focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red rounded-t',
+        'inline-flex items-center gap-2 px-3 py-3 text-sm font-medium border-b-2 -mb-px transition-colors whitespace-nowrap focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red rounded-t',
         isActive(tab.name)
           ? tab.danger
             ? 'border-red-500 text-red-600'

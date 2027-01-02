@@ -68,7 +68,7 @@ const reloadPdf = async () => {
         class="mt-4 flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-6"
       >
         <h1
-          class="text-3xl md:text-4xl xl:text-5xl font-extralight tracking-tight text-neutral-900 leading-tight min-w-0"
+          class="text-3xl md:text-4xl xl:text-5xl font-extralight tracking-tight text-neutral-900 leading-tight md:leading-10 xl:leading-none min-w-0"
         >
           {{ state.document.name }}
         </h1>

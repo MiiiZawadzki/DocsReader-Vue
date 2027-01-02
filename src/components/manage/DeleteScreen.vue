@@ -37,12 +37,12 @@ const onDelete = () => {
 
 <template>
   <div
-    class="relative overflow-hidden rounded-2xl bg-white ring-1 ring-red-200/70 shadow-sm"
+    class="relative overflow-hidden rounded-2xl bg-white ring-1 ring-red-200/70 shadow-xs"
   >
     <!-- top accent strip -->
     <div
       aria-hidden="true"
-      class="h-0.5 bg-gradient-to-r from-red-400/60 via-red-500 to-red-400/60"
+      class="h-0.5 bg-linear-to-r from-red-400/60 via-red-500 to-red-400/60"
     ></div>
 
     <div class="p-6 md:p-8">
@@ -144,7 +144,7 @@ const onDelete = () => {
           type="button"
           @click="onDelete"
           :disabled="!canDelete"
-          class="group relative inline-flex items-center gap-1.5 bg-transparent px-3 py-2 text-sm text-red-600 hover:text-red-700 focus-within:text-red-700 transition-colors focus:outline-none disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none"
+          class="group relative inline-flex items-center gap-1.5 bg-transparent px-3 py-2 text-sm text-red-600 hover:text-red-700 focus-within:text-red-700 transition-colors focus:outline-hidden disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none"
         >
           <span
             v-if="isDeleting"

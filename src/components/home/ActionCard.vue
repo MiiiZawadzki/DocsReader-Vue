@@ -11,7 +11,7 @@ defineProps({
 <template>
   <RouterLink
     :to="to"
-    class="group flex flex-col bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm p-6 transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-app-red/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red"
+    class="group flex flex-col bg-white rounded-2xl ring-1 ring-neutral-200 shadow-xs p-6 transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-app-red/40 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red"
   >
     <div class="flex items-center justify-between">
       <div class="flex items-center gap-3 text-neutral-800">

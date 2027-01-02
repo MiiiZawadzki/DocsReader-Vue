@@ -222,7 +222,7 @@ const remainingDocuments = computed(() => {
           :class="[
             'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 transition',
             filterMode === seg
-              ? 'bg-neutral-900 text-white shadow-sm'
+              ? 'bg-neutral-900 text-white shadow-xs'
               : 'text-neutral-600 hover:text-app-red',
           ]"
         >
@@ -246,7 +246,7 @@ const remainingDocuments = computed(() => {
           type="text"
           v-model="searchQuery"
           :placeholder="$t('views.documents.search_placeholder')"
-          class="w-full bg-white ring-1 ring-neutral-200 rounded-full pl-10 pr-9 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-app-red/40 transition"
+          class="w-full bg-white ring-1 ring-neutral-200 rounded-full pl-10 pr-9 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-app-red/40 transition"
         />
         <span
           v-if="state.isRefetching"

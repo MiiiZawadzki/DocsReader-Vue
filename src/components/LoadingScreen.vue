@@ -7,7 +7,7 @@ defineProps({
 
 <template>
   <div
-    class="col-span-full bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm p-12 text-center"
+    class="col-span-full bg-white rounded-2xl ring-1 ring-neutral-200 shadow-xs p-12 text-center"
   >
     <div class="flex items-center justify-center gap-3">
       <span class="sr-only">Loading...</span>

@@ -111,7 +111,7 @@ watch(
     </header>
 
     <ul
-      class="bg-white ring-1 ring-neutral-200 rounded-2xl shadow-sm divide-y divide-neutral-100 overflow-hidden"
+      class="bg-white ring-1 ring-neutral-200 rounded-2xl shadow-xs divide-y divide-neutral-100 overflow-hidden"
     >
       <li v-for="field in fields" :key="field.key" class="px-5 py-4 md:px-6">
         <!-- Display row -->

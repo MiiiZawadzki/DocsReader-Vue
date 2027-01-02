@@ -29,9 +29,9 @@ function goToDocument() {
     :type="clickable ? 'button' : undefined"
     @click="goToDocument"
     :class="[
-      'group relative text-left w-full bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm overflow-hidden',
+      'group relative text-left w-full bg-white rounded-2xl ring-1 ring-neutral-200 shadow-xs overflow-hidden',
       clickable
-        ? 'transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-app-red/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red'
+        ? 'transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-app-red/40 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red'
         : '',
       featured ? 'p-8' : 'p-5',
     ]"
@@ -96,7 +96,7 @@ function goToDocument() {
         :class="[
           'font-medium text-neutral-900 leading-snug',
           clickable ? 'group-hover:text-app-red transition-colors' : '',
-          featured ? 'text-2xl md:text-3xl' : 'text-lg',
+          featured ? 'text-2xl md:text-3xl md:leading-9' : 'text-lg',
         ]"
       >
         <CheckIcon

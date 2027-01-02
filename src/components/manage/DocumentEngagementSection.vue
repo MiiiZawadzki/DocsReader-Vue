@@ -204,9 +204,9 @@ onMounted(() => loadAll())
             <span class="text-xs text-neutral-600 tabular-nums w-20 shrink-0">
               {{ $t('views.engagement.heatmap.page_label', { n: row.page_number }) }}
             </span>
-            <div class="flex-1 h-2 bg-neutral-100 rounded">
+            <div class="flex-1 h-2 bg-neutral-100 rounded-sm">
               <div
-                class="h-full rounded"
+                class="h-full rounded-sm"
                 :class="
                   state.heatmap.min_seconds_per_page &&
                   row.avg_seconds < state.heatmap.min_seconds_per_page

@@ -63,12 +63,12 @@ onUnmounted(() => {
 
 <template>
   <div
-    class="bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm p-6 transition duration-200 hover:-translate-y-0.5 hover:shadow-md last:odd:col-span-full xl:last:odd:col-span-1"
+    class="bg-white rounded-2xl ring-1 ring-neutral-200 shadow-xs p-6 transition duration-200 hover:-translate-y-0.5 hover:shadow-md last:odd:col-span-full xl:last:odd:col-span-1"
   >
     <p class="text-xs font-medium uppercase tracking-[0.15em] text-neutral-500">
       {{ name }}
     </p>
-    <div class="mt-2 min-h-[3.5rem]">
+    <div class="mt-2 min-h-14">
       <StatsLoader v-if="state.isLoading" />
       <ChartErrorScreen v-else-if="state.isError" />
       <p

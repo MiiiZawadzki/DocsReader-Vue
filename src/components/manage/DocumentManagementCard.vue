@@ -19,14 +19,14 @@ defineProps({
 
 <template>
   <div
-    class="group bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm overflow-hidden transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-app-red/40 flex flex-col"
+    class="group bg-white rounded-2xl ring-1 ring-neutral-200 shadow-xs overflow-hidden transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-app-red/40 flex flex-col"
   >
     <RouterLink
       :to="{
         name: 'manage_documents_preview',
         params: { uuid: document.id },
       }"
-      class="block p-5 flex-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red rounded-t-2xl"
+      class="block p-5 flex-1 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red rounded-t-2xl"
     >
       <div class="flex items-start gap-3">
         <div

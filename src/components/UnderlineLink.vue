@@ -12,7 +12,7 @@ defineProps({
   <RouterLink
     :to="to"
     :class="[
-      'group relative inline-flex items-center gap-1.5 bg-transparent text-sm text-neutral-700 hover:text-app-red focus-within:text-app-red px-3 py-2 transition-colors focus:outline-none',
+      'group relative inline-flex items-center gap-1.5 bg-transparent text-sm text-neutral-700 hover:text-app-red focus-within:text-app-red px-3 py-2 transition-colors focus:outline-hidden',
       fullWidth ? 'w-full justify-center' : '',
     ]"
   >

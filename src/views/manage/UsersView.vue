@@ -137,7 +137,7 @@ const onAssignmentToggled = (userId, assign) => {
     <DocumentTabs :uuid="documentId" />
 
     <h1
-      class="mt-8 text-3xl md:text-4xl xl:text-5xl font-extralight tracking-tight text-neutral-900 leading-tight"
+      class="mt-8 text-3xl md:text-4xl xl:text-5xl font-extralight tracking-tight text-neutral-900 leading-tight md:leading-10 xl:leading-none"
     >
       {{ $t('views.manage_documents.users.title') }}
     </h1>
@@ -172,7 +172,7 @@ const onAssignmentToggled = (userId, assign) => {
           type="text"
           v-model="searchQuery"
           :placeholder="$t('views.manage_documents.users.search_placeholder')"
-          class="w-full bg-white ring-1 ring-neutral-200 rounded-full pl-10 pr-9 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-app-red/40 transition"
+          class="w-full bg-white ring-1 ring-neutral-200 rounded-full pl-10 pr-9 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-app-red/40 transition"
         />
         <span
           v-if="state.isRefetching"
@@ -202,9 +202,9 @@ const onAssignmentToggled = (userId, assign) => {
           :aria-selected="filter === opt"
           @click="filter = opt"
           :class="[
-            'px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red/40',
+            'px-3.5 py-1.5 text-xs font-medium rounded-full transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red/40',
             filter === opt
-              ? 'bg-app-red text-white shadow-sm'
+              ? 'bg-app-red text-white shadow-xs'
               : 'text-neutral-600 hover:text-neutral-900',
           ]"
         >

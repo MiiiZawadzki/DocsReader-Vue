@@ -15,7 +15,7 @@ defineProps({
 
 <template>
   <div
-    class="bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm overflow-hidden transition duration-200 hover:shadow-md last:odd:col-span-full"
+    class="bg-white rounded-2xl ring-1 ring-neutral-200 shadow-xs overflow-hidden transition duration-200 hover:shadow-md last:odd:col-span-full"
   >
     <div class="p-6 border-b border-neutral-100">
       <h3 class="text-sm font-medium uppercase tracking-wide text-neutral-700">

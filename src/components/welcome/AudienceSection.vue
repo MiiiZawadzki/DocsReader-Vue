@@ -110,7 +110,7 @@ const rows = computed(() => {
             width="1440"
             height="1000"
             loading="lazy"
-            class="w-full h-auto aspect-square sm:aspect-[36/25] object-cover object-left-top"
+            class="w-full h-auto aspect-square sm:aspect-36/25 object-cover object-top-left"
           />
           <!-- The countdown is small in the real toolbar, so it's pointed out -->
           <span

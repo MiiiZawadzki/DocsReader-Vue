@@ -11,7 +11,7 @@ defineProps({
   <div v-if="showHeader" class="hidden md:flex flex-col w-16 bg-neutral-800">
     <div class="flex items-center justify-center h-16 bg-neutral-800">
       <span class="text-white font-bold uppercase">
-        <img :src="logo" alt="" class="h-8 rounded" />
+        <img :src="logo" alt="" class="h-8 rounded-sm" />
       </span>
     </div>
     <hr class="mx-3 border-[#e882b2]" />

@@ -232,7 +232,7 @@ const reset = () => {
                   v-model="document.requires_confirmation"
                 />
                 <div
-                  class="h-5 w-5 rounded border-2 transition-all duration-150 flex items-center justify-center"
+                  class="h-5 w-5 rounded-sm border-2 transition-all duration-150 flex items-center justify-center"
                   :class="
                     document.requires_confirmation
                       ? 'bg-app-red border-app-red'
@@ -385,7 +385,7 @@ const reset = () => {
         <button
           type="submit"
           :disabled="!canSubmit"
-          class="group inline-flex items-center gap-2 rounded-full bg-app-red px-7 py-3 text-white shadow-sm transition hover:shadow-md hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red focus-visible:ring-offset-2 disabled:bg-neutral-300 disabled:text-neutral-500 disabled:shadow-none disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none"
+          class="group inline-flex items-center gap-2 rounded-full bg-app-red px-7 py-3 text-white shadow-xs transition hover:shadow-md hover:-translate-y-0.5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red focus-visible:ring-offset-2 disabled:bg-neutral-300 disabled:text-neutral-500 disabled:shadow-none disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none"
         >
           {{ $t('views.manage_documents.create.create_button') }}
           <ArrowRightIcon

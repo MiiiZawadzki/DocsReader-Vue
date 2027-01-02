@@ -74,7 +74,7 @@ const markRead = () => {
             {{ $t('views.welcome.tagline') }}
           </p>
           <h1
-            class="text-6xl md:text-7xl xl:text-8xl font-extralight tracking-tight text-neutral-900 leading-[0.95] welcome-fade-in"
+            class="text-6xl md:text-7xl xl:text-8xl font-extralight tracking-tight text-neutral-900 leading-[0.95] md:leading-none welcome-fade-in"
             style="--delay: 80ms"
           >
             {{ $t('app_name') }}
@@ -98,7 +98,7 @@ const markRead = () => {
           >
             <RouterLink
               to="/login"
-              class="group inline-flex items-center gap-2 rounded-full bg-app-red px-7 py-3 text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red focus-visible:ring-offset-2"
+              class="group inline-flex items-center gap-2 rounded-full bg-app-red px-7 py-3 text-white shadow-xs hover:shadow-md hover:-translate-y-0.5 transition focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red focus-visible:ring-offset-2"
             >
               {{ $t('views.welcome.sign_in') }}
               <ArrowRightIcon
@@ -124,7 +124,7 @@ const markRead = () => {
               class="pointer-events-none absolute -inset-12 bg-app-red/15 blur-3xl rounded-full"
             ></div>
             <div
-              class="relative bg-white rounded-2xl ring-1 ring-neutral-200 shadow-lg p-8 w-[22rem] -rotate-2 transition-transform duration-500 hover:rotate-0 welcome-float"
+              class="relative bg-white rounded-2xl ring-1 ring-neutral-200 shadow-lg p-8 w-88 -rotate-2 transition-transform duration-500 hover:rotate-0 welcome-float"
             >
               <div class="flex items-center gap-2 text-neutral-700">
                 <DocumentChartBarIcon class="h-5 w-5" />
@@ -197,7 +197,7 @@ const markRead = () => {
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- Assign card -->
         <div
-          class="bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm p-8 transition duration-200 hover:-translate-y-0.5 hover:shadow-md welcome-fade-in"
+          class="bg-white rounded-2xl ring-1 ring-neutral-200 shadow-xs p-8 transition duration-200 hover:-translate-y-0.5 hover:shadow-md welcome-fade-in"
           style="--delay: 480ms"
         >
           <div
@@ -244,7 +244,7 @@ const markRead = () => {
 
         <!-- Track card -->
         <div
-          class="bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm p-8 transition duration-200 hover:-translate-y-0.5 hover:shadow-md welcome-fade-in"
+          class="bg-white rounded-2xl ring-1 ring-neutral-200 shadow-xs p-8 transition duration-200 hover:-translate-y-0.5 hover:shadow-md welcome-fade-in"
           style="--delay: 560ms"
         >
           <div
@@ -286,7 +286,7 @@ const markRead = () => {
 
         <!-- Measure card -->
         <div
-          class="bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm p-8 transition duration-200 hover:-translate-y-0.5 hover:shadow-md welcome-fade-in"
+          class="bg-white rounded-2xl ring-1 ring-neutral-200 shadow-xs p-8 transition duration-200 hover:-translate-y-0.5 hover:shadow-md welcome-fade-in"
           style="--delay: 640ms"
         >
           <div
@@ -338,11 +338,11 @@ const markRead = () => {
     <!-- Final CTA -->
     <section class="px-8 md:px-16 xl:px-24 py-12">
       <div
-        class="relative max-w-3xl mx-auto bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm p-10 md:p-14 text-center overflow-hidden"
+        class="relative max-w-3xl mx-auto bg-white rounded-2xl ring-1 ring-neutral-200 shadow-xs p-10 md:p-14 text-center overflow-hidden"
       >
         <div
           aria-hidden="true"
-          class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 h-56 w-[28rem] bg-app-red/15 blur-3xl rounded-full"
+          class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 h-56 w-md bg-app-red/15 blur-3xl rounded-full"
         ></div>
         <h2
           class="relative text-3xl md:text-4xl font-extralight tracking-tight text-neutral-900"
@@ -355,7 +355,7 @@ const markRead = () => {
         <div class="relative mt-8 flex justify-center">
           <RouterLink
             to="/login"
-            class="group inline-flex items-center gap-2 rounded-full bg-app-red px-7 py-3 text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red focus-visible:ring-offset-2"
+            class="group inline-flex items-center gap-2 rounded-full bg-app-red px-7 py-3 text-white shadow-xs hover:shadow-md hover:-translate-y-0.5 transition focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red focus-visible:ring-offset-2"
           >
             {{ $t('views.welcome.sign_in') }}
             <ArrowRightIcon
