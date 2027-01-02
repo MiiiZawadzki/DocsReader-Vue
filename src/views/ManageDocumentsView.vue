@@ -149,7 +149,7 @@ const isUnsearched = computed(() => !searchQuery.value.trim())
           type="text"
           v-model="searchQuery"
           :placeholder="$t('views.manage_documents.search_placeholder')"
-          class="w-full bg-white ring-1 ring-neutral-200 rounded-full pl-10 pr-9 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-app-red/40 transition"
+          class="w-full bg-white ring-1 ring-neutral-200 rounded-full pl-10 pr-9 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-app-red/40 transition"
         />
         <span
           v-if="state.isRefetching"
@@ -186,7 +186,7 @@ const isUnsearched = computed(() => !searchQuery.value.trim())
     >
       <RouterLink
         to="/manage/documents/create"
-        class="group flex flex-col items-center justify-center gap-3 rounded-2xl bg-white/40 ring-1 ring-dashed ring-neutral-300 text-neutral-500 transition duration-200 hover:ring-app-red hover:bg-app-red/5 hover:text-app-red hover:-translate-y-0.5 hover:shadow-md focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red min-h-[12rem]"
+        class="group flex flex-col items-center justify-center gap-3 rounded-2xl bg-white/40 ring-1 ring-dashed ring-neutral-300 text-neutral-500 transition duration-200 hover:ring-app-red hover:bg-app-red/5 hover:text-app-red hover:-translate-y-0.5 hover:shadow-md focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red min-h-48"
       >
         <div
           class="inline-flex items-center justify-center h-10 w-10 rounded-lg bg-app-red/10 text-app-red transition-colors group-hover:bg-app-red/15"

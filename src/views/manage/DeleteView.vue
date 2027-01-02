@@ -81,7 +81,7 @@ const onDelete = async () => {
     <DocumentTabs :uuid="documentId" />
 
     <h1
-      class="mt-8 text-3xl md:text-4xl xl:text-5xl font-extralight tracking-tight text-neutral-900 leading-tight"
+      class="mt-8 text-3xl md:text-4xl xl:text-5xl font-extralight tracking-tight text-neutral-900 leading-tight md:leading-10 xl:leading-none"
     >
       {{ $t('views.manage_documents_document_delete.title') }}
     </h1>

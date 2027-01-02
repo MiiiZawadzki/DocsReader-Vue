@@ -10,11 +10,11 @@ defineEmits(['back-now'])
 
 <template>
   <div
-    class="relative overflow-hidden rounded-2xl bg-white ring-1 ring-emerald-200/60 shadow-sm"
+    class="relative overflow-hidden rounded-2xl bg-white ring-1 ring-emerald-200/60 shadow-xs"
   >
     <div
       aria-hidden="true"
-      class="h-0.5 bg-gradient-to-r from-emerald-400 via-emerald-500 to-emerald-400"
+      class="h-0.5 bg-linear-to-r from-emerald-400 via-emerald-500 to-emerald-400"
     ></div>
 
     <div

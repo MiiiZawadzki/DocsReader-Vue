@@ -118,7 +118,7 @@ const viewBox = computed(() => `0 0 ${width.value} ${height.value}`)
     </div>
 
     <ul
-      class="mt-5 pt-5 border-t border-neutral-100 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs lg:absolute lg:top-3 lg:right-3 lg:mt-0 lg:pt-0 lg:border-t-0 lg:bg-white/95 lg:backdrop-blur-sm lg:rounded-lg lg:p-3 lg:grid-cols-1 lg:max-w-[15rem]"
+      class="mt-5 pt-5 border-t border-neutral-100 grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-1.5 text-xs lg:absolute lg:top-3 lg:right-3 lg:mt-0 lg:pt-0 lg:border-t-0 lg:bg-white/95 lg:backdrop-blur-xs lg:rounded-lg lg:p-3 lg:grid-cols-1 lg:max-w-60"
     >
       <li
         v-for="arc in arcs"

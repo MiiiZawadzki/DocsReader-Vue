@@ -31,7 +31,7 @@ onMounted(async () => {
     <!-- Centered form card -->
     <div class="flex-1 flex items-center justify-center px-4 py-10">
       <div
-        class="w-full max-w-md bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm p-8 md:p-10"
+        class="w-full max-w-md bg-white rounded-2xl ring-1 ring-neutral-200 shadow-xs p-8 md:p-10"
       >
         <!-- Brand mark -->
         <div class="mb-8">
@@ -85,7 +85,7 @@ onMounted(async () => {
               v-model="email"
               :placeholder="$t('views.login.email')"
               required
-              class="w-full bg-white ring-1 ring-neutral-200 rounded-lg px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-app-red/40 transition"
+              class="w-full bg-white ring-1 ring-neutral-200 rounded-lg px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-app-red/40 transition"
             />
             <small class="block mt-1.5 text-xs text-neutral-500">
               {{ $t('views.login.email_help') }}
@@ -105,7 +105,7 @@ onMounted(async () => {
               v-model="password"
               :placeholder="$t('views.login.password')"
               required
-              class="w-full bg-white ring-1 ring-neutral-200 rounded-lg px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-app-red/40 transition"
+              class="w-full bg-white ring-1 ring-neutral-200 rounded-lg px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-app-red/40 transition"
             />
             <small class="block mt-1.5 text-xs text-neutral-500">
               {{ $t('views.login.password_help') }}

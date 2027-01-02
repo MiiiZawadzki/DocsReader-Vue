@@ -253,7 +253,7 @@ const confirmButtonClicked = async () => {
     <div
       ref="cardRef"
       :class="[
-        'bg-white shadow-sm',
+        'bg-white shadow-xs',
         isFullscreen
           ? 'overflow-hidden rounded-none ring-0'
           : 'rounded-2xl ring-1 ring-neutral-200',
@@ -262,7 +262,7 @@ const confirmButtonClicked = async () => {
       <!-- Sticky toolbar + progress bar -->
       <div
         :class="[
-          'sticky top-14 md:top-0 z-10 bg-white/95 backdrop-blur border-b border-neutral-200',
+          'sticky top-14 md:top-0 z-10 bg-white/95 backdrop-blur-sm border-b border-neutral-200',
           isFullscreen ? '' : 'rounded-t-2xl',
         ]"
       >
@@ -326,7 +326,7 @@ const confirmButtonClicked = async () => {
               <button
                 type="button"
                 @click="resetZoom"
-                class="text-xs font-medium text-neutral-700 hover:text-app-red transition-colors px-2 py-1 rounded-md hover:bg-neutral-100 tabular-nums min-w-[3.25rem] text-center"
+                class="text-xs font-medium text-neutral-700 hover:text-app-red transition-colors px-2 py-1 rounded-md hover:bg-neutral-100 tabular-nums min-w-13 text-center"
                 :aria-label="$t('pdf_viewer.reset_zoom')"
               >
                 {{ zoomPercent }}%
@@ -393,7 +393,7 @@ const confirmButtonClicked = async () => {
       >
         <canvas
           id="the-canvas"
-          class="bg-white shadow-md rounded-sm block mx-auto pointer-events-none"
+          class="bg-white shadow-md rounded-xs block mx-auto pointer-events-none"
         ></canvas>
       </div>
     </div>

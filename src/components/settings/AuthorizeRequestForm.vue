@@ -26,11 +26,11 @@ const authorizeClicked = () => {
 
 <template>
   <div
-    class="relative overflow-hidden rounded-2xl bg-white ring-1 ring-app-red/30 shadow-sm max-w-xl"
+    class="relative overflow-hidden rounded-2xl bg-white ring-1 ring-app-red/30 shadow-xs max-w-xl"
   >
     <div
       aria-hidden="true"
-      class="h-0.5 bg-gradient-to-r from-app-red/60 via-app-red to-app-red/60"
+      class="h-0.5 bg-linear-to-r from-app-red/60 via-app-red to-app-red/60"
     ></div>
 
     <div class="p-6 md:p-8">
@@ -94,7 +94,7 @@ const authorizeClicked = () => {
           type="button"
           @click="authorizeClicked"
           :disabled="!canAuthorize"
-          class="group inline-flex items-center gap-2 rounded-full bg-app-red px-7 py-3 text-white shadow-sm transition hover:shadow-md hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red focus-visible:ring-offset-2 disabled:bg-neutral-300 disabled:text-neutral-500 disabled:shadow-none disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none"
+          class="group inline-flex items-center gap-2 rounded-full bg-app-red px-7 py-3 text-white shadow-xs transition hover:shadow-md hover:-translate-y-0.5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red focus-visible:ring-offset-2 disabled:bg-neutral-300 disabled:text-neutral-500 disabled:shadow-none disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:hover:shadow-none"
         >
           {{ $t('views.settings.authorization.authorize') }}
           <ArrowRightIcon

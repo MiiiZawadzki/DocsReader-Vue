@@ -39,7 +39,7 @@ onMounted(async () => {
     <!-- Centered form card -->
     <div class="flex-1 flex items-center justify-center px-4 py-10">
       <div
-        class="w-full max-w-2xl bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm p-8 md:p-10"
+        class="w-full max-w-2xl bg-white rounded-2xl ring-1 ring-neutral-200 shadow-xs p-8 md:p-10"
       >
         <!-- Brand mark -->
         <div class="mb-8">
@@ -86,7 +86,7 @@ onMounted(async () => {
                 v-model="name"
                 :placeholder="$t('views.register.name')"
                 required
-                class="w-full bg-white ring-1 ring-neutral-200 rounded-lg px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-app-red/40 transition"
+                class="w-full bg-white ring-1 ring-neutral-200 rounded-lg px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-app-red/40 transition"
               />
               <small class="block mt-1.5 text-xs text-neutral-500">
                 {{ $t('views.register.name_help') }}
@@ -106,7 +106,7 @@ onMounted(async () => {
                 v-model="email"
                 :placeholder="$t('views.register.email')"
                 required
-                class="w-full bg-white ring-1 ring-neutral-200 rounded-lg px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-app-red/40 transition"
+                class="w-full bg-white ring-1 ring-neutral-200 rounded-lg px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-app-red/40 transition"
               />
               <small class="block mt-1.5 text-xs text-neutral-500">
                 {{ $t('views.register.email_help') }}
@@ -126,7 +126,7 @@ onMounted(async () => {
                 v-model="password"
                 :placeholder="$t('views.register.password')"
                 required
-                class="w-full bg-white ring-1 ring-neutral-200 rounded-lg px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-app-red/40 transition"
+                class="w-full bg-white ring-1 ring-neutral-200 rounded-lg px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-app-red/40 transition"
               />
               <small class="block mt-1.5 text-xs text-neutral-500">
                 {{ $t('views.register.password_help') }}
@@ -146,7 +146,7 @@ onMounted(async () => {
                 v-model="password_confirmation"
                 :placeholder="$t('views.register.password_confirmation')"
                 required
-                class="w-full bg-white ring-1 ring-neutral-200 rounded-lg px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-app-red/40 transition"
+                class="w-full bg-white ring-1 ring-neutral-200 rounded-lg px-3.5 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-app-red/40 transition"
               />
               <small class="block mt-1.5 text-xs text-neutral-500">
                 {{ $t('views.register.password_confirmation_help') }}

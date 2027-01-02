@@ -28,7 +28,7 @@ onMounted(async () => {
 <template>
   <div class="documents-bg min-h-full p-10 pt-16">
     <h1
-      class="text-3xl md:text-4xl xl:text-5xl font-extralight tracking-tight text-neutral-900 leading-tight"
+      class="text-3xl md:text-4xl xl:text-5xl font-extralight tracking-tight text-neutral-900 leading-tight md:leading-10 xl:leading-none"
     >
       {{ $t('views.settings.title') }}
     </h1>

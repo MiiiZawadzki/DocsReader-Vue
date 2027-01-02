@@ -139,7 +139,7 @@ onBeforeUnmount(() => {
           type="text"
           v-model="searchQuery"
           :placeholder="$t('views.history.search_placeholder')"
-          class="w-full bg-white ring-1 ring-neutral-200 rounded-full pl-10 pr-9 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-none focus:ring-2 focus:ring-app-red/40 transition"
+          class="w-full bg-white ring-1 ring-neutral-200 rounded-full pl-10 pr-9 py-2.5 text-sm text-neutral-900 placeholder:text-neutral-400 focus:outline-hidden focus:ring-2 focus:ring-app-red/40 transition"
         />
         <span
           v-if="state.isRefetching"

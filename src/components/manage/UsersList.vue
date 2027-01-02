@@ -36,7 +36,7 @@ const toggleAssignment = async (user) => {
 
 <template>
   <div
-    class="bg-white ring-1 ring-neutral-200 rounded-2xl shadow-sm overflow-hidden"
+    class="bg-white ring-1 ring-neutral-200 rounded-2xl shadow-xs overflow-hidden"
   >
     <ul class="divide-y divide-neutral-100">
       <li
@@ -69,10 +69,10 @@ const toggleAssignment = async (user) => {
           @click="toggleAssignment(user)"
           :disabled="pending.has(user.id)"
           :class="[
-            'inline-flex items-center gap-1.5 rounded-full text-xs font-medium px-3 py-1.5 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed',
+            'inline-flex items-center gap-1.5 rounded-full text-xs font-medium px-3 py-1.5 transition focus:outline-hidden focus-visible:ring-2 focus-visible:ring-offset-1 disabled:opacity-50 disabled:cursor-not-allowed',
             user.assign
               ? 'text-neutral-600 ring-1 ring-neutral-200 hover:text-red-600 hover:ring-red-200 focus-visible:ring-red-400'
-              : 'bg-app-red text-white shadow-sm hover:shadow-md hover:-translate-y-0.5 focus-visible:ring-app-red',
+              : 'bg-app-red text-white shadow-xs hover:shadow-md hover:-translate-y-0.5 focus-visible:ring-app-red',
           ]"
         >
           <span

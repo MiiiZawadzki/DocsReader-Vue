@@ -23,9 +23,9 @@ function changeLocale(selected) {
       type="button"
       @click="changeLocale(locale)"
       :class="[
-        'rounded-full px-3 py-1 text-xs font-medium transition tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red',
+        'rounded-full px-3 py-1 text-xs font-medium transition tabular-nums focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red',
         $i18n.locale === locale
-          ? 'bg-app-red text-white shadow-sm'
+          ? 'bg-app-red text-white shadow-xs'
           : 'text-neutral-600 hover:text-app-red',
       ]"
     >

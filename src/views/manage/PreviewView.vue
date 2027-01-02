@@ -54,7 +54,7 @@ onMounted(async () => {
       class="mt-8 flex flex-col gap-3 md:flex-row md:items-start md:justify-between md:gap-6"
     >
       <h1
-        class="text-3xl md:text-4xl xl:text-5xl font-extralight tracking-tight text-neutral-900 leading-tight min-w-0"
+        class="text-3xl md:text-4xl xl:text-5xl font-extralight tracking-tight text-neutral-900 leading-tight md:leading-10 xl:leading-none min-w-0"
       >
         {{ state.document.name }}
       </h1>
@@ -65,7 +65,7 @@ onMounted(async () => {
         >
           <span
             tabindex="0"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 ring-1 ring-amber-200/70 text-sm text-amber-700 font-medium cursor-help focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-400"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-50 ring-1 ring-amber-200/70 text-sm text-amber-700 font-medium cursor-help focus:outline-hidden focus-visible:ring-2 focus-visible:ring-amber-400"
           >
             <EyeIcon class="h-4 w-4" />
             {{ $t('views.manage_documents.preview_mode_badge') }}

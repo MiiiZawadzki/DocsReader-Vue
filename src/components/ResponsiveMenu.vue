@@ -110,7 +110,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown))
   >
     <RouterLink
       to="/home"
-      class="inline-flex items-center text-app-red focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red rounded"
+      class="inline-flex items-center text-app-red focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red rounded-sm"
       aria-label="DocsReader"
     >
       <svg
@@ -135,7 +135,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown))
       :aria-label="$t('views.menu.open_label')"
       aria-controls="mobile-drawer"
       :aria-expanded="open"
-      class="inline-flex h-10 w-10 items-center justify-center rounded-full text-neutral-300 hover:text-app-red hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red transition-colors"
+      class="inline-flex h-10 w-10 items-center justify-center rounded-full text-neutral-300 hover:text-app-red hover:bg-white/5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red transition-colors"
     >
       <Bars3Icon class="h-6 w-6" />
     </button>
@@ -146,7 +146,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown))
       <div
         v-if="open"
         aria-hidden="true"
-        class="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm md:hidden"
+        class="fixed inset-0 z-40 bg-black/60 backdrop-blur-xs md:hidden"
         @click="closeDrawer"
       ></div>
     </Transition>
@@ -196,7 +196,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown))
             type="button"
             @click="closeDrawer"
             :aria-label="$t('views.menu.close_label')"
-            class="inline-flex h-10 w-10 items-center justify-center rounded-full text-neutral-300 hover:text-app-red hover:bg-white/5 focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red transition-colors shrink-0"
+            class="inline-flex h-10 w-10 items-center justify-center rounded-full text-neutral-300 hover:text-app-red hover:bg-white/5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red transition-colors shrink-0"
           >
             <XMarkIcon class="h-5 w-5" />
           </button>
@@ -255,7 +255,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', handleKeydown))
                 type="button"
                 @click="changeLocale(locale)"
                 :class="[
-                  'rounded-full px-3 py-1 text-xs font-medium transition tabular-nums focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red/60',
+                  'rounded-full px-3 py-1 text-xs font-medium transition tabular-nums focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red/60',
                   $i18n.locale === locale
                     ? 'bg-app-red text-white'
                     : 'text-neutral-400 hover:text-neutral-200',

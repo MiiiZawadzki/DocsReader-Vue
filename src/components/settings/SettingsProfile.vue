@@ -14,7 +14,7 @@ const initial = computed(
 
 <template>
   <aside
-    class="rounded-2xl bg-white ring-1 ring-neutral-200 shadow-sm p-6 md:p-8 lg:sticky lg:top-24 text-center"
+    class="rounded-2xl bg-white ring-1 ring-neutral-200 shadow-xs p-6 md:p-8 lg:sticky lg:top-24 text-center"
   >
     <div class="flex justify-center">
       <UserAvatar

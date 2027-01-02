@@ -39,7 +39,7 @@ const percent = computed(() =>
 <template>
   <RouterLink
     to="/documents/statistics"
-    class="group block bg-white rounded-2xl ring-1 ring-neutral-200 shadow-sm p-6 transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-app-red/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-app-red"
+    class="group block bg-white rounded-2xl ring-1 ring-neutral-200 shadow-xs p-6 transition duration-200 hover:-translate-y-0.5 hover:shadow-md hover:ring-app-red/40 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-app-red"
   >
     <div class="flex items-center gap-2 text-neutral-700">
       <DocumentChartBarIcon class="h-5 w-5" />
@@ -60,7 +60,7 @@ const percent = computed(() =>
         >
           <span
             v-if="isLoading"
-            class="inline-block h-12 w-20 rounded bg-neutral-200 animate-pulse align-middle"
+            class="inline-block h-12 w-20 rounded-sm bg-neutral-200 animate-pulse align-middle"
           ></span>
           <RowValue v-else :value="rounded" />
         </span>
