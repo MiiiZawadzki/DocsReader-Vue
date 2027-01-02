@@ -3,10 +3,10 @@ import { expect, json, test } from './support/fixtures'
 const DOC = '/manage/documents/doc-microwave'
 
 const views = [
-  { name: 'welcome', path: '/', guest: true },
+  { name: 'welcome', path: '/', guest: true, counter: '40%' },
   { name: 'login', path: '/login', guest: true },
   { name: 'register', path: '/register', guest: true },
-  { name: 'home', path: '/home', ready: '33%' },
+  { name: 'home', path: '/home', ready: /^1$/ },
   { name: 'documents', path: '/documents', ready: 'Up next' },
   { name: 'history', path: '/documents/history', ready: 'Margaret Pyle' },
   { name: 'reader', path: '/documents/doc-microwave', pdf: true },
@@ -57,6 +57,10 @@ for (const view of views) {
     if (view.ready) {
       const ready = page.getByText(view.ready).filter({ visible: true })
       await expect(ready.first()).toBeVisible()
+    }
+    if (view.counter) {
+      // Where the animated counter stops; phones don't show it
+      await expect(page.getByText(view.counter)).toBeAttached()
     }
     if (view.pdf) {
       // The canvas gets the page's size once pdf.js draws it

@@ -44,7 +44,7 @@ onBeforeUnmount(() => unsubscribeRead())
 </script>
 
 <template>
-  <div class="home-bg min-h-full p-10 pt-16">
+  <div>
     <GreetingHeader :name="authStore.user?.name" :userId="authStore.user?.id" />
 
     <div class="mt-10 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
@@ -83,25 +83,6 @@ onBeforeUnmount(() => unsubscribeRead())
 </template>
 
 <style scoped>
-.home-bg {
-  --crosshair: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'><path d='M9 0v18M0 9h18' stroke='%230f172a' stroke-opacity='0.15' stroke-width='1'/></svg>");
-
-  background-image:
-    var(--crosshair), var(--crosshair), var(--crosshair),
-    radial-gradient(circle, rgba(15, 23, 42, 0.1) 1px, transparent 1px);
-  background-repeat: no-repeat, no-repeat, no-repeat, repeat;
-  background-position:
-    24px 24px,
-    24px calc(100% - 24px),
-    calc(100% - 24px) calc(100% - 24px),
-    0 0;
-  background-size:
-    18px 18px,
-    18px 18px,
-    18px 18px,
-    24px 24px;
-}
-
 .home-fade-in {
   animation: home-fade 0.45s ease-out both;
   animation-delay: var(--delay, 0ms);

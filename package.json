@@ -13,6 +13,7 @@
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.1",
     "@heroicons/vue": "^2.1.5",
+    "@vueuse/core": "^15.1.0",
     "axios": "^1.7.9",
     "class-variance-authority": "^0.7.1",
     "cn": "^0.5.2",
@@ -23,6 +24,7 @@
     "pinia": "^2.2.4",
     "pusher-js": "^8.4.0-rc2",
     "reka-ui": "^2.13.3",
+    "tw-animate-css": "^1.5.0",
     "ulid": "^2.3.0",
     "vue": "^3.5.49",
     "vue-i18n": "^10.0.4",

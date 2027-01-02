@@ -55,12 +55,11 @@
     },
     "views": {
         "menu": {
-            "open_label": "Open menu",
             "close_label": "Close menu",
             "aria_label": "Main navigation",
             "language_label": "Language",
-            "section_navigation": "Navigation",
-            "section_account": "Account"
+            "toggle_label": "Toggle menu",
+            "breadcrumbs_label": "Breadcrumbs"
         },
         "welcome": {
             "tagline": "Documents that get read.",

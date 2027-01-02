@@ -1,12 +1,9 @@
 <script setup>
 import lines from '@/assets/lines.svg'
-import LocaleChanger from '@/components/LocaleChanger.vue'
-import UnderlineLink from '@/components/UnderlineLink.vue'
 import PulsingDot from '@/components/PulsingDot.vue'
 import AudienceSection from '@/components/welcome/AudienceSection.vue'
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import {
-  ArrowRightStartOnRectangleIcon,
   ArrowRightIcon,
   ArrowDownIcon,
   DocumentChartBarIcon,
@@ -50,18 +47,7 @@ const markRead = () => {
 </script>
 
 <template>
-  <div class="welcome-bg min-h-screen flex flex-col">
-    <!-- Top bar -->
-    <div class="flex items-center justify-end gap-2 px-6 py-3">
-      <LocaleChanger />
-      <UnderlineLink to="/login">
-        <ArrowRightStartOnRectangleIcon
-          class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5"
-        />
-        <span>{{ $t('views.welcome.sign_in') }}</span>
-      </UnderlineLink>
-    </div>
-
+  <div class="flex flex-1 flex-col">
     <div
       class="relative min-h-[calc(100vh-4.5rem)] flex items-center px-8 md:px-16 xl:px-24 py-10"
     >
@@ -379,33 +365,6 @@ const markRead = () => {
 </template>
 
 <style scoped>
-.welcome-bg {
-  --crosshair: url("data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 18 18'><path d='M9 0v18M0 9h18' stroke='%230f172a' stroke-opacity='0.15' stroke-width='1'/></svg>");
-
-  background-color: #f3f4f6;
-  background-image:
-    var(--crosshair), var(--crosshair), var(--crosshair),
-    radial-gradient(circle, rgba(15, 23, 42, 0.1) 1px, transparent 1px),
-    radial-gradient(
-      ellipse 90% 55% at 50% 0%,
-      rgba(199, 39, 114, 0.14),
-      transparent 70%
-    );
-  background-repeat: no-repeat, no-repeat, no-repeat, repeat, no-repeat;
-  background-position:
-    24px 24px,
-    24px calc(100% - 24px),
-    calc(100% - 24px) calc(100% - 24px),
-    0 0,
-    top center;
-  background-size:
-    18px 18px,
-    18px 18px,
-    18px 18px,
-    24px 24px,
-    100% 100%;
-}
-
 .welcome-fade-in {
   animation: welcome-fade 0.6s ease-out both;
   animation-delay: var(--delay, 0ms);

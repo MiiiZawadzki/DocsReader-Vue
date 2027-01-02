@@ -23,8 +23,7 @@ export default defineConfig({
     timezoneId: 'Europe/Warsaw',
     trace: 'retain-on-failure',
   },
-  // The app scrolls inside its own container, so a full-page screenshot would
-  // stop at the viewport. Tall viewports capture whole views instead.
+  // Tall viewports capture whole views without scrolling.
   projects: [
     {
       name: 'desktop',
